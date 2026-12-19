@@ -8,6 +8,7 @@ Site (once GitHub Pages is on): `https://wanderingcloudclaudeai.github.io/shoppi
 | Version | Look | Folder / address | What it is |
 |---|---|---|---|
 | 1.0.4.1.1 | Small tiles | `v1.0.4.1.1/shopping_price_checker.html` | Small square Home tiles; menu as a strip of coloured tiles |
+| 1.0.4.1.2 | Small tiles, high contrast | `v1.0.4.1.2/shopping_price_checker.html` | Small tiles with high contrast on by default (black/white, thick borders, AAA colours); switch High / Normal / Device |
 | 1.0.4.2.1 | Large tiles | `v1.0.4.2.1/shopping_price_checker.html` | Large Home tiles with a description and a live figure; bigger text and controls |
 | 1.0.4.3.1 | Side menu | `v1.0.4.3.1/shopping_price_checker.html` | Coloured side bar on wide screens, ☰ drawer on phones |
 | 1.0.4 | Baseline (revision backup) | `v1.0.4/shopping_price_checker.html` | The source app v1.0.4 without tiles, with its own data |
@@ -15,7 +16,7 @@ Site (once GitHub Pages is on): `https://wanderingcloudclaudeai.github.io/shoppi
 
 **Version numbers** (brief 4.1): primary app version · look · variation. `1.0.4.1.2` would be a variation of Small tiles; `1.0.4.2.1` is a different look. Shared tooling uses look 0 (`1.0.4.0.1`).
 
-**Themes** (brief 1.4): the header button switches System → Light → Dark, and Settings → Appearance does the same. The choice is saved on the device and applies to every look.
+**Themes** (brief 1.4): the header button switches System → Light → Dark, and Settings → Appearance does the same. The choice is saved on the device and applies to every look. 1.0.4.1.2 adds a Contrast switch (High → Normal → Device); its choice is saved separately.
 
 **Data**: all looks share one store on the device (IndexedDB `spt-tiles`), so you can switch looks and keep your records. That store is separate from the source app's site and from the v1.0.4 baseline. To move data between them, use Data → ZIP export and import.
 
@@ -23,8 +24,9 @@ Site (once GitHub Pages is on): `https://wanderingcloudclaudeai.github.io/shoppi
 
 ## How the looks are built
 The source release is kept unchanged in `upstream/`. `tools/build-looks.js` copies it into each look folder and adds:
-- `skin/tiles.css`: themes, colours and the rules for each look (`html[data-look=…]`)
-- `skin/tiles.js`: Home screen, menu tiles, theme switch, drawer, Appearance card
+- `skin/v<skin version>/tiles.css`: themes, colours and the rules for each look (`html[data-look=…]`, `html[data-contrast=high]`)
+- `skin/v<skin version>/tiles.js`: Home screen, menu tiles, theme and contrast switches, drawer, Appearance card
+- Each look names its skin folder in `tools/looks.json`. A new look gets a new skin version, so released looks never change.
 - its own storage name, service worker cache (`sptt-<version>`) and manifest
 
 The app's own code is not edited. Every replacement the build makes must match exactly once, or the build stops; this catches a source update that moved something. Looks are listed in `tools/looks.json`, which the build, tests, launcher checks and Pages workflow all read.
@@ -38,9 +40,9 @@ npm run build
 ```bash
 npm test
 ```
-`npm test` runs the source app's test suite on every look (120 checks each) and then `tests/tiles.test.js` (66 checks).
+`npm test` runs the source app's test suite on every look (120 checks each) and then `tests/tiles.test.js` (106 checks).
 
-To redo all this for a new primary version, follow `docs/Tiles-Prompt-Summary_v1.0.4.0.1_2026-12-19T152126Z.md` (brief 1.6).
+To redo all this for a new primary version, follow `docs/Tiles-Prompt-Summary_v1.0.4.0.2_2026-12-19T165439Z.md` (brief 1.6).
 
 ## File checksums
 `CHECKSUMS.sha256` holds the SHA-256 of every file in the repository. Rebuild it after changing files; GitHub Actions checks it before the tests:
@@ -58,10 +60,10 @@ One-time setup: **Settings → Pages → Build and deployment → Source: GitHub
 ## Files
 - `index.html`: launcher
 - `starter_v1.0.0.html`, `css/`, `js/`, `archive/`, `.nojekyll`: starter page from PR #1 and its backup
-- `v1.0.4.1.1/`, `v1.0.4.2.1/`, `v1.0.4.3.1/`: the looks (built, committed, published)
+- `v1.0.4.1.1/`, `v1.0.4.1.2/`, `v1.0.4.2.1/`, `v1.0.4.3.1/`: the looks (built, committed, published)
 - `v1.0.4/`: source baseline (revision backup)
 - `upstream/`: the untouched source release
-- `skin/`, `tools/build-looks.js`, `tools/looks.json`: the build
+- `skin/v1.0.4.0.1/`, `skin/v1.0.4.0.2/`, `tools/build-looks.js`, `tools/looks.json`: the build
 - `tools/checksums.js`, `CHECKSUMS.sha256`: file checksums
 - `releases/`: single-file copies of each look
 - `tests/`: browser tests

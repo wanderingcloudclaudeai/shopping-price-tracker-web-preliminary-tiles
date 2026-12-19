@@ -2,8 +2,9 @@
   "_file_start": "2026-12-19T15:21:26Z",
   "_copyright": "Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)",
   "_about": "Look definitions: the one list that tools/build-looks.js, the tests, index.html and the Pages workflow all read. Version = <primary app version>.<look number>.<variation>. Add a new look or variation here, then run npm run build.",
-  "_version": "1.0.4.0.1",
+  "_version": "1.0.4.0.2",
   "_version_history": [
+    "1.0.4.0.2 (2026-12-19T16:54:39Z) Look 1.0.4.1.2 (Small tiles, high contrast); every look names its skin folder; contrast_key.",
     "1.0.4.0.1 (2026-12-19T15:21:26Z) First version: looks 1.0.4.1.1, 1.0.4.2.1, 1.0.4.3.1 and the v1.0.4 source baseline."
   ],
   "primary": {
@@ -17,7 +18,8 @@
     "_about": "All tile looks share one data store, so you can switch looks and keep your data. It is separate from the source app's data on the same github.io site.",
     "indexeddb": "spt-tiles",
     "settings_key": "spt_tiles_settings",
-    "theme_key": "spt_tiles_theme"
+    "theme_key": "spt_tiles_theme",
+    "contrast_key": "spt_tiles_contrast"
   },
   "baseline": {
     "folder": "v1.0.4",
@@ -33,7 +35,18 @@
       "look": "small",
       "short_name": "Small tiles",
       "description": "Home screen of small, square, colour-coded tiles (icon + name). The menu becomes a strip of small coloured tiles. Cards get rounded corners and a colour stripe for the screen they belong to.",
-      "released": "2026-12-19T15:21:26Z"
+      "released": "2026-12-19T15:21:26Z",
+      "skin": "skin/v1.0.4.0.1"
+    },
+    {
+      "version": "1.0.4.1.2",
+      "folder": "v1.0.4.1.2",
+      "look": "small",
+      "short_name": "Small tiles, high contrast",
+      "description": "Small tiles with a high contrast theme, on by default: black on white (or white on black in dark mode), thick borders, solid colours, no shadows or see-through layers, underlined links and a heavy focus ring. Tile colours reach WCAG AAA (7:1). A Contrast switch (High / Normal / System) sits next to the theme switch.",
+      "released": "2026-12-19T16:54:39Z",
+      "skin": "skin/v1.0.4.0.2",
+      "contrast": "high"
     },
     {
       "version": "1.0.4.2.1",
@@ -41,7 +54,8 @@
       "look": "large",
       "short_name": "Large tiles",
       "description": "Home screen of large tiles with an icon, a one-line description and a live figure (records, stores, last price). The menu becomes a row of medium tiles, and text and controls are larger for touch screens.",
-      "released": "2026-12-19T15:21:26Z"
+      "released": "2026-12-19T15:21:26Z",
+      "skin": "skin/v1.0.4.0.1"
     },
     {
       "version": "1.0.4.3.1",
@@ -49,8 +63,9 @@
       "look": "side",
       "short_name": "Side menu",
       "description": "Menu as a coloured side bar of tiles on wide screens, and a slide-out drawer (☰) on phones. Home screen of medium tiles with descriptions.",
-      "released": "2026-12-19T15:21:26Z"
+      "released": "2026-12-19T15:21:26Z",
+      "skin": "skin/v1.0.4.0.1"
     }
   ],
-  "_file_end": "2026-12-19T15:21:26Z"
+  "_file_end": "2026-12-19T16:54:39Z"
 }

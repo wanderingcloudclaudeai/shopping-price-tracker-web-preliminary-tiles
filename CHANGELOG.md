@@ -2,6 +2,15 @@
 # Changelog
 All times are UTC (ISO 8601). Brief = "Shopping-Price-Tracker-Tiles-ProjectSpecifications-Brief-[AlwaysUpdated]". Version = primary app version + look + variation (brief 4.1).
 
+## 1.0.4.1.2 — 2026-12-19T16:54:39Z (Small tiles, high contrast)
+### Added
+- **1.0.4.1.2** (`v1.0.4.1.2/`): Small tiles with a high contrast theme, on by default. Light: black on white; dark (Dark theme or a dark device): white on black. 2–3 px borders, solid colours, no shadows or see-through layers, underlined links, 4 px focus ring, tile colours at WCAG AAA (7:1), Windows contrast themes respected.
+- Contrast switch (High → Normal → Device) in the header and in Settings → Appearance, saved in `spt_tiles_contrast`. Device follows the "more contrast" setting.
+- Proposal USE CASES [2.7] (high contrast variation) done.
+### Changed (tooling only)
+- Skin versioned: `skin/v1.0.4.0.1/` (moved, unchanged, used by the three released looks) and `skin/v1.0.4.0.2/` (new). `tools/build-looks.js` 1.0.4.0.2 reads each look's skin folder from `tools/looks.json`, and a look only links to looks released by its own date. Released folders and `releases/` were checked byte-for-byte unchanged.
+- Launcher 1.0.4.0.3: tile for 1.0.4.1.2. Tile tests 1.0.4.0.3: 106 checks; 586 checks in all.
+
 ## Merge with main — 2026-12-19T15:45:00Z
 - Merged PR #1's starter site (other session): `css/`, `js/`, `archive/`, `.nojekyll` and `docs/GitHub-Pages-Publish-Procedure_2026-12-19T15-03-27Z.md` kept unchanged.
 - Both added `index.html`: the tile launcher stays as the home page; the starter page is kept as `starter_v1.0.0.html` (same content, same `css/` and `js/` links) with a tile on the launcher (launcher 1.0.4.0.2).

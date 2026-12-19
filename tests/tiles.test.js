@@ -1,10 +1,14 @@
 // ============================================================================
-// FILE START: 2026-12-19T15:21:26Z
+// FILE START: 2026-12-19T16:54:39Z
 // tests/tiles.test.js — browser tests for the tile skin (every look)
-// Version 1.0.4.0.2
+// Version 1.0.4.0.3
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // Run:  node tests/tiles.test.js        (npm test runs it after the app suite)
 // VERSION HISTORY
+// - 1.0.4.0.3 (2026-12-19T16:54:39Z) Skin versions in skin/v*/; each look links only to
+//         the looks released by its date; high contrast (1.0.4.1.2): default on,
+//         switch High → Normal → Device, saved, device "more contrast", 21:1 text,
+//         AAA tile colours, older looks leave the contrast choice alone.
 // - 1.0.4.0.2 (2026-12-19T15:45:00Z) Launcher links the starter page, and the file exists.
 // - 1.0.4.0.1 (2026-12-19T15:21:26Z) First version: Home tiles, theme switch
 //         (System / Light / Dark, saved), colour contrast, side drawer, links
@@ -36,11 +40,19 @@ function contrastWhite(hex) {
   const block = async ctx => ctx.route(/^https?:\/\//, r => r.fulfill({ contentType: 'application/json', body: '{}' }));
 
   console.log('Tile colours (WCAG AA)');
-  const css = fs.readFileSync(path.join(ROOT, 'skin', 'tiles.css'), 'utf8');
-  const cols = [...css.matchAll(/\{ --c:(#[0-9a-f]{6}); \}/gi)].map(m => m[1]);
-  check('12 or more screen colours defined', cols.length >= 12, String(cols.length));
-  const low = cols.filter(c => contrastWhite(c) < 4.5);
-  check('white text on every tile colour is at least 4.5:1', low.length === 0, low.map(c => c + ' ' + contrastWhite(c).toFixed(2)).join(', '));
+  const SKINS = [...new Set(CFG.looks.map(L => L.skin))];
+  for (const sk of SKINS) {
+    const css = fs.readFileSync(path.join(ROOT, sk, 'tiles.css'), 'utf8');
+    const cols = [...css.matchAll(/\{ --c:(#[0-9a-f]{6}); \}/gi)].map(m => m[1]);
+    check(sk + ': 12 or more screen colours defined', cols.length >= 12, String(cols.length));
+    const low = cols.filter(c => contrastWhite(c) < 4.5);
+    check(sk + ': white text on every tile colour is at least 4.5:1', low.length === 0, low.map(c => c + ' ' + contrastWhite(c).toFixed(2)).join(', '));
+    const hc = [...css.matchAll(/html\[data-contrast="high"\] \[data-screen="[a-z]+"\][^{]*\{ --c:(#[0-9a-f]{6}); \}/gi)].map(m => m[1]);
+    if (hc.length) {
+      const lowHc = hc.filter(c => contrastWhite(c) < 7);
+      check(sk + ': high contrast tile colours (13) are at least 7:1 (AAA)', hc.length === 13 && lowHc.length === 0, hc.length + ' ' + lowHc.join(', '));
+    }
+  }
 
   for (const L of CFG.looks) {
     console.log(`Look ${L.version} (${L.short_name})`);
@@ -60,25 +72,68 @@ function contrastWhite(hex) {
 
     // Theme: System → Light → Dark, saved on the device
     const bg = () => p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
-    check('System theme with a light device is light', !(await p.evaluate(() => document.documentElement.dataset.theme)) && await bg() === '#eef2f8');
+    // Expected page colours: a look with high contrast on by default uses white / black
+    const LIGHT = L.contrast === 'high' ? '#ffffff' : '#eef2f8', DARK = L.contrast === 'high' ? '#000000' : '#0d1220';
+    check('System theme with a light device is light', !(await p.evaluate(() => document.documentElement.dataset.theme)) && await bg() === LIGHT);
     await p.click('#themeBtn');
     check('theme button → Light', await p.evaluate(() => document.documentElement.dataset.theme) === 'light');
     await p.click('#themeBtn');
-    check('theme button → Dark (dark colours on a light device)', await p.evaluate(() => document.documentElement.dataset.theme) === 'dark' && await bg() === '#0d1220');
+    check('theme button → Dark (dark colours on a light device)', await p.evaluate(() => document.documentElement.dataset.theme) === 'dark' && await bg() === DARK);
     await p.reload(); await p.waitForTimeout(400);
-    check('Dark theme is remembered after reload', await p.evaluate(() => document.documentElement.dataset.theme) === 'dark' && await bg() === '#0d1220');
+    check('Dark theme is remembered after reload', await p.evaluate(() => document.documentElement.dataset.theme) === 'dark' && await bg() === DARK);
     await p.click('nav [data-screen=settings]'); await p.waitForTimeout(150);
     check('Settings has an Appearance card with the theme pressed', await p.evaluate(() => document.querySelector('#tilesThemeSeg [data-theme=dark]').getAttribute('aria-pressed') === 'true'));
     await p.click('#tilesThemeSeg [data-theme=system]');
     check('Appearance → System removes the forced theme', await p.evaluate(() => !document.documentElement.dataset.theme && localStorage.getItem('spt_tiles_theme') === 'system'));
     const links = await p.evaluate(() => [...document.querySelectorAll('#tilesAppearance a')].map(a => a.getAttribute('href')));
     check('Appearance links to the other looks and the baseline, and the files exist',
-      links.length === CFG.looks.length &&
+      links.length === CFG.looks.filter(o => o.released <= L.released).length &&
       links.every(h => fs.existsSync(path.join(ROOT, L.folder, h))), links.join(' '));
     const dark = await browser.newContext({ viewport: { width: 1100, height: 850 }, colorScheme: 'dark' }); await block(dark);
     const pd = await dark.newPage(); await pd.goto(url(`${L.folder}/shopping_price_checker.html`)); await pd.waitForTimeout(300);
-    check('System theme with a dark device is dark', await pd.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()) === '#0d1220');
+    check('System theme with a dark device is dark', await pd.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()) === DARK);
     await dark.close();
+
+    if (L.contrast) {
+      // High contrast (1.0.4.1.2): on by default, switch, saved, device setting
+      const ev = fn => p.evaluate(fn);
+      const hcOn = () => ev(() => document.documentElement.dataset.contrast === 'high');
+      await ev(() => localStorage.removeItem('spt_tiles_contrast')); await p.reload(); await p.waitForTimeout(400);
+      check('high contrast is on by default', await hcOn() && await bg() === '#ffffff');
+      check('body text is black on white (21:1)', await ev(() => getComputedStyle(document.body).color) === 'rgb(0, 0, 0)');
+      check('no shadows on cards or tiles', await ev(() => [...document.querySelectorAll('.card, .tile')].every(e => getComputedStyle(e).boxShadow === 'none')));
+      check('tiles have a solid 3 px border', await ev(() => [...document.querySelectorAll('#screen-home .tile')].every(e => getComputedStyle(e).borderTopWidth === '3px')));
+      check('links to other looks are white on their tile', await ev(() => [...document.querySelectorAll('#screen-home a.tile')].every(a => getComputedStyle(a).color === 'rgb(255, 255, 255)')));
+      check('contrast button is in the header and pressed', await ev(() => { const b = document.querySelector('header #contrastBtn'); return b && b.getAttribute('aria-pressed') === 'true' && b.title.startsWith('High contrast'); }));
+      await p.click('#contrastBtn');
+      check('contrast button → Normal turns it off', !(await hcOn()) && await ev(() => localStorage.getItem('spt_tiles_contrast')) === 'normal' && await bg() === '#eef2f8');
+      await p.click('#contrastBtn');
+      check('contrast button → Device (normal device: off)', !(await hcOn()) && await ev(() => localStorage.getItem('spt_tiles_contrast')) === 'system');
+      await p.click('#contrastBtn');
+      check('contrast button → High again', await hcOn());
+      await p.click('#themeBtn'); await p.click('#themeBtn');
+      check('high contrast dark: white on black', await ev(() => document.documentElement.dataset.theme) === 'dark' && await bg() === '#000000' && await ev(() => getComputedStyle(document.body).color) === 'rgb(255, 255, 255)');
+      await p.click('#themeBtn');
+      await p.reload(); await p.waitForTimeout(400);
+      check('high contrast is remembered after reload (set before first paint)', await hcOn());
+      await p.click('nav [data-screen=settings]'); await p.waitForTimeout(150);
+      check('Appearance has a Contrast switch with High pressed', await ev(() => document.querySelector('#tilesContrastSeg [data-contrast=high]').getAttribute('aria-pressed') === 'true'));
+      await p.click('#tilesContrastSeg [data-contrast=normal]');
+      check('Appearance → Normal turns it off', !(await hcOn()));
+      await p.click('#tilesContrastSeg [data-contrast=system]');
+      const mc = await browser.newContext({ viewport: { width: 1100, height: 850 }, colorScheme: 'dark', contrast: 'more' }); await block(mc);
+      const pm = await mc.newPage(); await pm.goto(url(`${L.folder}/shopping_price_checker.html`)); await pm.waitForTimeout(300);
+      await pm.evaluate(() => localStorage.setItem('spt_tiles_contrast', 'system')); await pm.reload(); await pm.waitForTimeout(300);
+      check('Device: a device asking for more contrast gets high contrast (dark)', await pm.evaluate(() => document.documentElement.dataset.contrast === 'high' && getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() === '#000000'));
+      // An older look must not overwrite the contrast choice
+      await pm.evaluate(() => localStorage.setItem('spt_tiles_contrast', 'high'));
+      await pm.goto(url(`${CFG.looks[0].folder}/shopping_price_checker.html`)); await pm.waitForTimeout(300);
+      check('opening 1.0.4.1.1 leaves the contrast choice alone and shows no contrast switch', await pm.evaluate(() => localStorage.getItem('spt_tiles_contrast') === 'high' && !document.querySelector('#contrastBtn') && !document.documentElement.dataset.contrast));
+      await mc.close();
+      await p.click('nav [data-screen=home]');
+    } else {
+      check('no contrast switch in this look', await p.evaluate(() => !document.querySelector('#contrastBtn')));
+    }
 
     // Phone width: no sideways scroll; side look uses a drawer
     await p.click('nav [data-screen=home]');
@@ -120,7 +175,7 @@ function contrastWhite(hex) {
   await lc.close();
 
   console.log('Copyright notices (6.2)');
-  const files = ['skin/tiles.css', 'skin/tiles.js', 'tools/build-looks.js', 'index.html', ...CFG.looks.flatMap(L => [`${L.folder}/shopping_price_checker.html`, `${L.folder}/sw.js`])];
+  const files = [...new Set(CFG.looks.map(L => L.skin))].flatMap(sk => [`${sk}/tiles.css`, `${sk}/tiles.js`]).concat(['tools/build-looks.js', 'index.html']).concat([ ...CFG.looks.flatMap(L => [`${L.folder}/shopping_price_checker.html`, `${L.folder}/sw.js`])]);
   const bad = files.filter(f => { const s = fs.readFileSync(path.join(ROOT, f), 'utf8'); return !(s.slice(0, 700).includes('Copyright ©') && s.slice(-500).includes('Copyright ©')); });
   check('copyright at the start and end of every built and skin file', bad.length === 0, bad.join(', '));
 
@@ -129,6 +184,6 @@ function contrastWhite(hex) {
   process.exit(failed ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
 // ============================================================================
-// FILE END: 2026-12-19T15:21:26Z
+// FILE END: 2026-12-19T16:54:39Z
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // ============================================================================

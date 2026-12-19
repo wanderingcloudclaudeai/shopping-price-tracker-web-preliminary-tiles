@@ -2,15 +2,20 @@
 // FILE START: 2026-12-19T15:21:26Z
 // tools/build-looks.js — builds every tile look (and the source baseline)
 // from the untouched source app in upstream/
-// Version 1.0.4.0.1
+// Version 1.0.4.0.2
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // VERSION HISTORY
+// - 1.0.4.0.2 (2026-12-19T16:54:39Z) Skin is versioned: each look names its skin
+//             folder (skin/v<skin version>/) in tools/looks.json, so a new skin
+//             never changes a released look. A look links only to the looks
+//             released by its own date (its list is frozen with it). Optional
+//             "contrast" default per look (high contrast theme, 1.0.4.1.2).
 // - 1.0.4.0.1 (2026-12-19T15:21:26Z) First version: looks 1.0.4.1.1 (small
 //             tiles), 1.0.4.2.1 (large tiles), 1.0.4.3.1 (side menu) and the
 //             v1.0.4 source baseline in v1.0.4/.
 // ----------------------------------------------------------------------------
 // Usage:   node tools/build-looks.js        (npm run build)
-// Reads:   tools/looks.json, upstream/<source file>, skin/tiles.css, skin/tiles.js, icon.svg
+// Reads:   tools/looks.json, upstream/<source file>, skin/v<version>/tiles.css + tiles.js, icon.svg
 // Writes:  <look folder>/shopping_price_checker.html, sw.js, manifest.webmanifest, icon.svg
 //          v1.0.4/ (source baseline, its own storage)
 //          releases/shopping_price_checker_tiles_v<version>_<released>.html (first build only)
@@ -111,9 +116,12 @@ function manifest(id, name, short, desc, color, stamp) {
 
 // ---- 4. One tile look ----
 function buildLook(L) {
-  const css = rd('skin/tiles.css'), js = rd('skin/tiles.js');
+  const css = rd(`${L.skin}/tiles.css`), js = rd(`${L.skin}/tiles.js`);
+  // Frozen link list: only looks released by this look's own date
+  const known = CFG.looks.filter(o => o.released <= L.released);
   const conf = { version: L.version, look: L.look, shortName: L.short_name, primary: CFG.primary.version, themeKey: CFG.storage.theme_key,
-    baselineFolder: CFG.baseline.folder, looks: CFG.looks.map(({ version, folder, look, short_name }) => ({ version, folder, look, short_name })) };
+    baselineFolder: CFG.baseline.folder, looks: known.map(({ version, folder, look, short_name }) => ({ version, folder, look, short_name })) };
+  if (L.contrast) { conf.contrastKey = CFG.storage.contrast_key; conf.contrastDefault = L.contrast; }
   let h = storage(source, CFG.storage.indexeddb, CFG.storage.settings_key);
   h = baselineLinks(h);
   h = once(h, '<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + banner(`FILE START: ${L.released}`, [
@@ -132,7 +140,7 @@ function buildLook(L) {
   h = once(h, '<html lang="en">', `<html lang="en" data-look="${L.look}">`, 'html tag');
   h = once(h, '<title>Shopping Price Tracker</title>', `<title>Shopping Price Tracker — Tiles ${L.version} (${L.short_name})</title>
 <script>/* Theme before first paint (no flash). ${COPY} */
-try { var t = localStorage.getItem('${CFG.storage.theme_key}'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>`, 'title');
+try { var t = localStorage.getItem('${CFG.storage.theme_key}'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;${L.contrast ? ` var c = localStorage.getItem('${CFG.storage.contrast_key}') || '${L.contrast}'; if (c === 'high' || (c === 'system' && matchMedia('(prefers-contrast: more)').matches)) document.documentElement.dataset.contrast = 'high';` : ''} } catch (e) {}</script>`, 'title');
   h = once(h, '</style>\n</head>', `</style>\n<style id="tiles-skin">\n${css}</style>\n</head>`, 'end of app style');
   h = once(h, '<h1>🛒 Shopping Price Tracker</h1>', `<h1><button type="button" id="drawerBtn" aria-label="Open the menu" title="Open the menu" aria-controls="menu" aria-expanded="false">☰</button><span class="tiles-title">🛒 Shopping Price Tracker</span> <span class="tiles-badge" title="Tiles look and version">${L.short_name} · ${L.version}</span> <button type="button" id="themeBtn"><span aria-hidden="true">🖥️</span><span class="tl"> System</span></button></h1>`, 'heading');
   h = once(h, '<div id="footerVersion">Shopping Price Tracker · version 1.0.4</div>', `<div id="footerVersion">Shopping Price Tracker · version ${L.version} (${L.short_name})</div>`, 'footer version');
