@@ -1,10 +1,11 @@
 // ============================================================================
 // FILE START: 2026-12-19T15:21:26Z
 // tests/tiles.test.js — browser tests for the tile skin (every look)
-// Version 1.0.4.0.1
+// Version 1.0.4.0.2
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // Run:  node tests/tiles.test.js        (npm test runs it after the app suite)
 // VERSION HISTORY
+// - 1.0.4.0.2 (2026-12-19T15:45:00Z) Launcher links the starter page, and the file exists.
 // - 1.0.4.0.1 (2026-12-19T15:21:26Z) First version: Home tiles, theme switch
 //         (System / Light / Dark, saved), colour contrast, side drawer, links
 //         between looks, shared data, launcher page, copyright notices.
@@ -113,6 +114,7 @@ function contrastWhite(hex) {
   await l.goto(url('index.html')); await l.waitForTimeout(200);
   const hrefs = await l.evaluate(() => [...document.querySelectorAll('a.look')].map(a => a.getAttribute('href')));
   check('launcher links every look and the baseline', CFG.looks.every(L => hrefs.includes(`${L.folder}/shopping_price_checker.html`)) && hrefs.includes('v1.0.4/shopping_price_checker.html'), hrefs.join(' '));
+  check('launcher links the starter page from PR #1', hrefs.includes('starter_v1.0.0.html') && fs.existsSync(path.join(ROOT, 'starter_v1.0.0.html')));
   check('launcher shows the copyright', (await l.textContent('footer')).includes('Copyright © 2026 Naresh Seegobin'));
   check('launcher has no page errors', lerr.length === 0, lerr.join(' | '));
   await lc.close();

@@ -11,6 +11,7 @@ Site (once GitHub Pages is on): `https://wanderingcloudclaudeai.github.io/shoppi
 | 1.0.4.2.1 | Large tiles | `v1.0.4.2.1/shopping_price_checker.html` | Large Home tiles with a description and a live figure; bigger text and controls |
 | 1.0.4.3.1 | Side menu | `v1.0.4.3.1/shopping_price_checker.html` | Coloured side bar on wide screens, ☰ drawer on phones |
 | 1.0.4 | Baseline (revision backup) | `v1.0.4/shopping_price_checker.html` | The source app v1.0.4 without tiles, with its own data |
+| 1.0.0 | Starter page (PR #1) | `starter_v1.0.0.html` (+ `css/`, `js/`) | The first simple tile page: add an item and a target price. Backup in `archive/` |
 
 **Version numbers** (brief 4.1): primary app version · look · variation. `1.0.4.1.2` would be a variation of Small tiles; `1.0.4.2.1` is a different look. Shared tooling uses look 0 (`1.0.4.0.1`).
 
@@ -52,10 +53,11 @@ npm run checksums:check
 It also works with `sha256sum -c CHECKSUMS.sha256`. The site has a copy at `…/CHECKSUMS.sha256`.
 
 ## GitHub Pages
-One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. After that, every push to `main` that passes the checks is published (`.github/workflows/test-and-pages.yml`).
+One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions** (not "Deploy from a branch"; see Method B in `docs/GitHub-Pages-Publish-Procedure_2026-12-19T15-03-27Z.md`). After that, every push to `main` that passes the checks is published (`.github/workflows/test-and-pages.yml`).
 
 ## Files
 - `index.html`: launcher
+- `starter_v1.0.0.html`, `css/`, `js/`, `archive/`, `.nojekyll`: starter page from PR #1 and its backup
 - `v1.0.4.1.1/`, `v1.0.4.2.1/`, `v1.0.4.3.1/`: the looks (built, committed, published)
 - `v1.0.4/`: source baseline (revision backup)
 - `upstream/`: the untouched source release
