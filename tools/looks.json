@@ -1,0 +1,56 @@
+{
+  "_file_start": "2026-12-19T15:21:26Z",
+  "_copyright": "Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)",
+  "_about": "Look definitions: the one list that tools/build-looks.js, the tests, index.html and the Pages workflow all read. Version = <primary app version>.<look number>.<variation>. Add a new look or variation here, then run npm run build.",
+  "_version": "1.0.4.0.1",
+  "_version_history": [
+    "1.0.4.0.1 (2026-12-19T15:21:26Z) First version: looks 1.0.4.1.1, 1.0.4.2.1, 1.0.4.3.1 and the v1.0.4 source baseline."
+  ],
+  "primary": {
+    "version": "1.0.4",
+    "source_repo": "https://github.com/wanderingcloudclaudeai/shopping-price-tracker-web-preliminary",
+    "source_file": "upstream/shopping_price_checker_v1.0.4_2026-12-16T172127Z.html",
+    "source_released": "2026-12-16T17:21:27Z",
+    "source_sha256": "60065f9d2aa97bea5acd01d5e902bf45b5edf1d683c8710170dab7d4a62594a1"
+  },
+  "storage": {
+    "_about": "All tile looks share one data store, so you can switch looks and keep your data. It is separate from the source app's data on the same github.io site.",
+    "indexeddb": "spt-tiles",
+    "settings_key": "spt_tiles_settings",
+    "theme_key": "spt_tiles_theme"
+  },
+  "baseline": {
+    "folder": "v1.0.4",
+    "version": "1.0.4",
+    "indexeddb": "spt-tiles-v104",
+    "settings_key": "spt_tiles_v104_settings",
+    "cache": "sptt-baseline-1.0.4"
+  },
+  "looks": [
+    {
+      "version": "1.0.4.1.1",
+      "folder": "v1.0.4.1.1",
+      "look": "small",
+      "short_name": "Small tiles",
+      "description": "Home screen of small, square, colour-coded tiles (icon + name). The menu becomes a strip of small coloured tiles. Cards get rounded corners and a colour stripe for the screen they belong to.",
+      "released": "2026-12-19T15:21:26Z"
+    },
+    {
+      "version": "1.0.4.2.1",
+      "folder": "v1.0.4.2.1",
+      "look": "large",
+      "short_name": "Large tiles",
+      "description": "Home screen of large tiles with an icon, a one-line description and a live figure (records, stores, last price). The menu becomes a row of medium tiles, and text and controls are larger for touch screens.",
+      "released": "2026-12-19T15:21:26Z"
+    },
+    {
+      "version": "1.0.4.3.1",
+      "folder": "v1.0.4.3.1",
+      "look": "side",
+      "short_name": "Side menu",
+      "description": "Menu as a coloured side bar of tiles on wide screens, and a slide-out drawer (☰) on phones. Home screen of medium tiles with descriptions.",
+      "released": "2026-12-19T15:21:26Z"
+    }
+  ],
+  "_file_end": "2026-12-19T15:21:26Z"
+}

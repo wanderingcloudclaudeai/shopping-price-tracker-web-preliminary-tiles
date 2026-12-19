@@ -1,0 +1,45 @@
+# FILE START: 2026-12-19T15:31:40Z
+# CHECKSUMS.sha256 — SHA-256 of every file in the repository (40 files)
+# Check: sha256sum -c CHECKSUMS.sha256   or   npm run checksums:check
+# Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
+c8eb4ceb60ee2ccc81961356ef6c5a32c3b86f5c92fb1e6af548faf334e81cba  .github/workflows/test-and-pages.yml
+f69828948aa7c7c104f8a0c6a95527750965002c843e34be3bb7af1ac8bb914a  .gitignore
+53faef89f400da5945118818eb12c4aa0a70415b355cc6f9cf68d6817984f33b  CHANGELOG.md
+5ce98791ee186dbe92086b47f7cb1f3cbc13bc7a5f672148d370a87a67899b03  docs/Brief-Proposals_v1.0.4.0.1_2026-12-19T152126Z.md
+eea9a499b6c87d222cd49d071bfad7a092b56da336f6be0624e285c72bf21ec1  docs/Tiles-Prompt-Summary_v1.0.4.0.1_2026-12-19T152126Z.md
+9173a146c430af00534c11854434d8b2771b08b4ab9f8036044007388575aee4  docs/tiles-versions-log.csv
+d30bc61e9622794ca15c0e77b54765216812a9029c4e1e9d75230d541351ee68  docs/Tiles-Versions-Log.md
+6494fb2a85eb7dd72724ca39dac460402a3b4cd8cd1de8236d88663b2b5371c2  icon.svg
+93df44e27980870fcab2381098a29a727b0b5e8062e2a9f4258a068fc811e901  index.html
+c977469074688fa845abe6ae41b391bdd5ca3ba363abeef144be9bcc9ea015d3  LICENSE
+d7a3c66e098f46c1af487eccabf068bd877f29c91db3aa15e4c0010d9a0bae00  package.json
+95789683253333e7bcb7b7ba1aa326310e3ba51a48c3632690ec8d936d381dc0  README.md
+a669b539a80edd429ac629910c7622aa0a675b39872601296ed473a2b163d972  releases/shopping_price_checker_tiles_v1.0.4.1.1_2026-12-19T152126Z.html
+9f164a4f0961eec32496eedce8b9f4f18895ebed9512b11360254f1afc603bda  releases/shopping_price_checker_tiles_v1.0.4.2.1_2026-12-19T152126Z.html
+66cb333d0028720502189aec6c70010dca285a943392912885a1c47cc0426e76  releases/shopping_price_checker_tiles_v1.0.4.3.1_2026-12-19T152126Z.html
+e64ddf2d64907bb3f9b4d0f771430f771246b07775ea2c2d961edfa29252069c  skin/tiles.css
+7ef5e36bc49b0aff2bfff3136bd4c7a199eed9dfe1316ff8163ae84e155ac299  skin/tiles.js
+8741c745e8e345b3f19be083c489baf62ae182d92add52859db4d67f3198ab14  tests/e2e.test.js
+e4418f6434c1e56a63d4a60dadee24bedff359999e615773afb8a76c2055559c  tests/run-all.js
+7246090d22eb79a6ccbc51627e1e59f205f6bfb369f3a7fc03a46d7f11776353  tests/tiles.test.js
+efc365b40485544a293eff584dab95be4065d092b2e38604969a7d0cfa05e5f4  tools/build-looks.js
+0253ac1d810d1c9c6773a05f62ff20e66e9ad31ed2f3b622f87a503ec8587310  tools/checksums.js
+1c724fc7a1009941765481fe796e94d5bbc2757728ccae9e41561331dd900eaf  tools/looks.json
+60065f9d2aa97bea5acd01d5e902bf45b5edf1d683c8710170dab7d4a62594a1  upstream/shopping_price_checker_v1.0.4_2026-12-16T172127Z.html
+6494fb2a85eb7dd72724ca39dac460402a3b4cd8cd1de8236d88663b2b5371c2  v1.0.4/icon.svg
+1fc0c32d9c125adf5a2a4f9dc02cec3ddb9987e9fb2d269e5d8e9c59cbed98f2  v1.0.4/manifest.webmanifest
+923ea160853e2ec81903e947789c4129deb690119038dd61e80d3999a50e3ba7  v1.0.4/shopping_price_checker.html
+0eb60a0ac7eb7f80a3e054cee68b775ff0d6bea89152122e81d0d4b7f924272f  v1.0.4/sw.js
+6494fb2a85eb7dd72724ca39dac460402a3b4cd8cd1de8236d88663b2b5371c2  v1.0.4.1.1/icon.svg
+c67bc4dc68954fab12dd66c67b5338bcf267e89189094d5530cb2e2537c95d9b  v1.0.4.1.1/manifest.webmanifest
+a669b539a80edd429ac629910c7622aa0a675b39872601296ed473a2b163d972  v1.0.4.1.1/shopping_price_checker.html
+80e3ab73696174138ef241da319d46b11b035e5cb3fecc4689671f993b32a27b  v1.0.4.1.1/sw.js
+6494fb2a85eb7dd72724ca39dac460402a3b4cd8cd1de8236d88663b2b5371c2  v1.0.4.2.1/icon.svg
+4414729dd6ea250c9880ff86a7c009eef4609407536328bd0a7eb4af54448a31  v1.0.4.2.1/manifest.webmanifest
+9f164a4f0961eec32496eedce8b9f4f18895ebed9512b11360254f1afc603bda  v1.0.4.2.1/shopping_price_checker.html
+91adce28d064f50048ad23f3fb4680eb123622d30e120ab0bf71a8d9330039a2  v1.0.4.2.1/sw.js
+6494fb2a85eb7dd72724ca39dac460402a3b4cd8cd1de8236d88663b2b5371c2  v1.0.4.3.1/icon.svg
+084cdb13959da8fd2e65ed2f12d9ff29f34ecf733b8f07fd3ba29c59ef84e6c6  v1.0.4.3.1/manifest.webmanifest
+66cb333d0028720502189aec6c70010dca285a943392912885a1c47cc0426e76  v1.0.4.3.1/shopping_price_checker.html
+d388c0df227005a84ecbd37006b824e24fc88a87f2b997bd3f8befb9223d0db5  v1.0.4.3.1/sw.js
+# FILE END: 2026-12-19T15:31:40Z

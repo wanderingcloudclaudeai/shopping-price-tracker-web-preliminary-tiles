@@ -1,0 +1,22 @@
+{
+  "_file_start": "2026-12-19T15:21:26Z",
+  "_copyright": "Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)",
+  "id": "spt-tiles-1.0.4.3.1",
+  "name": "Price Tracker Tiles — Side menu",
+  "short_name": "Tiles side",
+  "description": "Shopping Price Tracker, Side menu look, version 1.0.4.3.1 (2026-12-19T15:21:26Z)",
+  "start_url": "shopping_price_checker.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef2f8",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "_file_end": "2026-12-19T15:21:26Z"
+}

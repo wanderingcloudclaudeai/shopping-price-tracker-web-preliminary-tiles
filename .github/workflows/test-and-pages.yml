@@ -1,0 +1,96 @@
+# ============================================================================
+# FILE START: 2026-12-19T15:21:26Z
+# Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
+# test-and-pages.yml — check the build and checksums, run the browser tests on
+# every push / pull request, and publish the tile looks to GitHub Pages from main.
+# Version 1.0.4.0.1
+# VERSION HISTORY
+# - 1.0.4.0.1 (2026-12-19T15:21:26Z) Tiles repository: checks that the committed
+#         looks match tools/build-looks.js, publishes index.html (launcher), every
+#         look folder in tools/looks.json, the v1.0.4 baseline and CHECKSUMS.sha256.
+#         Based on the source repository's workflow 1.0.5.
+# One-time setup: repository Settings > Pages > Source = "GitHub Actions".
+# ============================================================================
+name: Test and publish
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # git clone detects the SHA-256 object format; actions/checkout does not
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+          REF: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          git clone --depth 1 --branch "$REF" "https://x-access-token:${TOKEN}@github.com/${REPO}.git" .
+          git log -1 --oneline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Check file checksums (CHECKSUMS.sha256)
+        run: npm run checksums:check
+      - name: Check the committed looks match the build
+        run: |
+          npm run build
+          git status --porcelain
+          test -z "$(git status --porcelain -- . ':!package-lock.json')"
+      - name: Run browser tests (every look + tile tests)
+        run: npm test
+
+  deploy:
+    # Only publish from main, and only after the tests pass
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+          REF: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          git clone --depth 1 --branch "$REF" "https://x-access-token:${TOKEN}@github.com/${REPO}.git" .
+          git log -1 --oneline
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp index.html icon.svg CHECKSUMS.sha256 _site/
+          # Every look folder (each revision keeps its own folder) and the v1.0.4 baseline
+          for d in $(node -e "const c=require('./tools/looks.json'); console.log([...c.looks.map(l=>l.folder), c.baseline.folder].join(' '))"); do
+            cp -r "$d" "_site/$d"
+          done
+          ls -R _site | head -40
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
+# ============================================================================
+# FILE END: 2026-12-19T15:21:26Z
+# Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
+# ============================================================================
