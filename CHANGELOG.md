@@ -9,7 +9,7 @@ All times are UTC (ISO 8601). Brief = "Shopping-Price-Tracker-Tiles-ProjectSpeci
 - Proposal USE CASES [2.7] (high contrast variation) done.
 ### Changed (tooling only)
 - Skin versioned: `skin/v1.0.4.0.1/` (moved, unchanged, used by the three released looks) and `skin/v1.0.4.0.2/` (new). `tools/build-looks.js` 1.0.4.0.2 reads each look's skin folder from `tools/looks.json`, and a look only links to looks released by its own date. Released folders and `releases/` were checked byte-for-byte unchanged.
-- Launcher 1.0.4.0.3: tile for 1.0.4.1.2. Tile tests 1.0.4.0.3: 106 checks; 586 checks in all.
+- Launcher 1.0.4.0.3: tile for 1.0.4.1.2. Tile tests 1.0.4.0.3: 106 checks (39 new, 16 of them for high contrast); 586 checks in all.
 
 ## Merge with main — 2026-12-19T15:45:00Z
 - Merged PR #1's starter site (other session): `css/`, `js/`, `archive/`, `.nojekyll` and `docs/GitHub-Pages-Publish-Procedure_2026-12-19T15-03-27Z.md` kept unchanged.
