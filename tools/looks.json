@@ -2,8 +2,9 @@
   "_file_start": "2026-12-19T15:21:26Z",
   "_copyright": "Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)",
   "_about": "Look definitions: the one list that tools/build-looks.js, the tests, index.html and the Pages workflow all read. Version = <primary app version>.<look number>.<variation>. Add a new look or variation here, then run npm run build.",
-  "_version": "1.0.4.0.2",
+  "_version": "1.0.4.0.3",
   "_version_history": [
+    "1.0.4.0.3 (2026-12-19T23:37:31Z) Look 1.0.4.2.2 (Large tiles, high contrast), using skin v1.0.4.0.2 unchanged.",
     "1.0.4.0.2 (2026-12-19T16:54:39Z) Look 1.0.4.1.2 (Small tiles, high contrast); every look names its skin folder; contrast_key.",
     "1.0.4.0.1 (2026-12-19T15:21:26Z) First version: looks 1.0.4.1.1, 1.0.4.2.1, 1.0.4.3.1 and the v1.0.4 source baseline."
   ],
@@ -58,6 +59,16 @@
       "skin": "skin/v1.0.4.0.1"
     },
     {
+      "version": "1.0.4.2.2",
+      "folder": "v1.0.4.2.2",
+      "look": "large",
+      "short_name": "Large tiles, high contrast",
+      "description": "Large tiles (1.0.4.2.1) with the high contrast theme on by default: black on white (or white on black in dark mode), thick borders, solid colours, no shadows or see-through layers, underlined links and a heavy focus ring, plus the large look's bigger text (16 px) and controls (48 px). Tile colours reach WCAG AAA (7:1). Contrast switch: High / Normal / Device.",
+      "released": "2026-12-19T23:37:31Z",
+      "skin": "skin/v1.0.4.0.2",
+      "contrast": "high"
+    },
+    {
       "version": "1.0.4.3.1",
       "folder": "v1.0.4.3.1",
       "look": "side",
@@ -67,5 +78,5 @@
       "skin": "skin/v1.0.4.0.1"
     }
   ],
-  "_file_end": "2026-12-19T16:54:39Z"
+  "_file_end": "2026-12-19T23:37:31Z"
 }

@@ -2,6 +2,16 @@
 # Changelog
 All times are UTC (ISO 8601). Brief = "Shopping-Price-Tracker-Tiles-ProjectSpecifications-Brief-[AlwaysUpdated]". Version = primary app version + look + variation (brief 4.1).
 
+## 1.0.4.2.2 — 2026-12-19T23:37:31Z (Large tiles, high contrast)
+### Added
+- **1.0.4.2.2** (`v1.0.4.2.2/`): Large tiles with the high contrast theme on by default (light: black on white; dark: white on black), thick borders, solid colours, no shadows, underlined links, 4 px focus ring, AAA tile colours, and the large look's 16 px text and 48 px controls. Contrast switch High / Normal / Device. Release copy in `releases/`.
+- Launcher 1.0.4.0.4: tile for 1.0.4.2.2.
+### Not changed
+- Uses skin `v1.0.4.0.2` as it is; no build or test code changed. Earlier released folders, `releases/` and both skins checked byte-for-byte unchanged.
+- Tests: 120 source checks on each of 5 looks, plus 139 tile checks; 739 in all.
+### Note
+- The source app is now at 1.0.6 (2026-12-19T21:57:31Z). These looks are still built on 1.0.4, as asked. A rebuild on 1.0.6 would be versions 1.0.6.L.V (see the prompt summary).
+
 ## 1.0.4.1.2 — 2026-12-19T16:54:39Z (Small tiles, high contrast)
 ### Added
 - **1.0.4.1.2** (`v1.0.4.1.2/`): Small tiles with a high contrast theme, on by default. Light: black on white; dark (Dark theme or a dark device): white on black. 2–3 px borders, solid colours, no shadows or see-through layers, underlined links, 4 px focus ring, tile colours at WCAG AAA (7:1), Windows contrast themes respected.
