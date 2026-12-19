@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Created: 2026-12-19T15:06:16Z -->
+<!-- File: index.html | Version 1.0.0 -->
+<!-- Version history: -->
+<!--   1.0.0  2026-12-19T15:06:16Z  Starter page: add-item form and price tiles -->
+<!-- All asset paths are relative (no leading slash) so they resolve under -->
+<!-- https://wanderingcloudclaudeai.github.io/shopping-price-tracker-web-preliminary-tiles/ -->
+<html lang="en">
+<head>
+  <!-- Character set and mobile scaling -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping Price Tracker</title>
+  <meta name="description" content="Track shopping prices against your target price, shown as tiles.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Shopping Price Tracker</h1>
+    <p class="tagline">Preliminary tiles: add an item, set a target price, see when it's a deal.</p>
+  </header>
+
+  <main>
+    <!-- Form to add an item; handled by js/app.js -->
+    <form id="add-form" class="add-form" autocomplete="off">
+      <label>Item
+        <input id="f-name" name="name" type="text" required maxlength="80" placeholder="e.g. Coffee beans 1 kg">
+      </label>
+      <label>Store
+        <input id="f-store" name="store" type="text" maxlength="40" placeholder="e.g. Grocer">
+      </label>
+      <label>Current price
+        <input id="f-price" name="price" type="number" required min="0" step="0.01" placeholder="0.00">
+      </label>
+      <label>Target price
+        <input id="f-target" name="target" type="number" required min="0" step="0.01" placeholder="0.00">
+      </label>
+      <button type="submit">Add tile</button>
+    </form>
+
+    <!-- Filter buttons -->
+    <div class="filters" role="group" aria-label="Filter tiles">
+      <button type="button" data-filter="all" class="active">All</button>
+      <button type="button" data-filter="deal">At or below target</button>
+      <button type="button" data-filter="wait">Above target</button>
+    </div>
+
+    <!-- Tiles are rendered here -->
+    <section id="tiles" class="tiles" aria-live="polite"></section>
+    <p id="empty" class="empty" hidden>No items yet. Add one above.</p>
+  </main>
+
+  <footer class="site-footer">
+    <small>Data is saved in this browser only (localStorage). Version 1.0.0</small>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
+<!-- End of file: 2026-12-19T15:06:16Z -->

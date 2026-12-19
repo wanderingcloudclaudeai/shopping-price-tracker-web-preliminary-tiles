@@ -1,0 +1,112 @@
+/* Created: 2026-12-19T15:06:16Z */
+/* File: css/style.css | Version 1.0.0 */
+/* Version history: */
+/*   1.0.0  2026-12-19T15:06:16Z  Base layout, form, filters and tile grid */
+
+/* Colour tokens; dark mode follows the system setting */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #1c2024;
+  --muted: #5f6b76;
+  --border: #dde1e6;
+  --accent: #2f6fde;
+  --deal: #1a7f4b;
+  --wait: #b4541a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171a;
+    --surface: #1e2226;
+    --text: #e8ebee;
+    --muted: #9aa5b0;
+    --border: #30363c;
+    --accent: #6b9cf0;
+    --deal: #4cc488;
+    --wait: #f0975f;
+  }
+}
+
+/* Page base */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+main, .site-header, .site-footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+.site-header { padding-top: 2rem; }
+.site-header h1 { margin: 0; font-size: 1.75rem; }
+.tagline { color: var(--muted); margin-top: .25rem; }
+.site-footer { color: var(--muted); padding-block: 2rem; }
+
+/* Add-item form: wraps on small screens */
+.add-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: .75rem;
+  align-items: end;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 1.5rem 0 1rem;
+}
+.add-form label { display: flex; flex-direction: column; font-size: .85rem; color: var(--muted); gap: .25rem; }
+.add-form input {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: .5rem;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  padding: .5rem .9rem;
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Filter buttons */
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.filters button { background: transparent; color: var(--accent); }
+.filters button.active { background: var(--accent); color: #fff; }
+
+/* Tile grid */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--wait);
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+.tile.deal { border-top-color: var(--deal); }
+.tile h2 { font-size: 1.05rem; margin: 0; overflow-wrap: anywhere; }
+.tile .store { color: var(--muted); font-size: .85rem; margin: 0; }
+.tile .price { font-size: 1.6rem; font-weight: 600; margin: .25rem 0 0; font-variant-numeric: tabular-nums; }
+.tile .target { color: var(--muted); font-size: .85rem; margin: 0; }
+.tile .status { font-weight: 600; font-size: .9rem; margin: 0; color: var(--wait); }
+.tile.deal .status { color: var(--deal); }
+.tile .actions { display: flex; gap: .5rem; margin-top: auto; padding-top: .5rem; }
+.tile .actions button { padding: .3rem .6rem; font-size: .85rem; background: transparent; color: var(--accent); }
+
+.empty { color: var(--muted); text-align: center; padding: 2rem 0; }
+/* End of file: 2026-12-19T15:06:16Z */
