@@ -3,9 +3,12 @@
   ============================================================================
   FILE START: 2026-12-19T15:21:26Z
   index.html — launcher for the Shopping Price Tracker tile looks
-  Version 1.0.4.0.4
+  Version 1.0.6.0.1
   Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
   VERSION HISTORY
+  - 1.0.6.0.1 (2026-12-20T00:58:21Z) Looks rebuilt on the source app 1.0.6 (OCR receipt
+              scan, product search): five 1.0.6 tiles and the v1.0.6
+              baseline, shown first; the 1.0.4 looks stay in their own group.
   - 1.0.4.0.4 (2026-12-19T23:37:31Z) Tile for 1.0.4.2.2 Large tiles, high contrast.
   - 1.0.4.0.3 (2026-12-19T16:54:39Z) Tile for 1.0.4.1.2 Small tiles, high contrast.
   - 1.0.4.0.2 (2026-12-19T15:45:00Z) Tile for the starter page from PR #1
@@ -37,6 +40,7 @@
   a.look:hover { transform:translateY(-2px); } a.look:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
   a.look .i { font-size:34px; line-height:1; } a.look b { font-size:19px; } a.look span { font-size:13px; opacity:.94; }
   a.look small { margin-top:auto; font-weight:600; background:rgba(255,255,255,.18); border-radius:999px; padding:2px 10px; align-self:flex-start; }
+  h2.group { font-size:17px; margin:26px 4px 0; } h2.group span { font-weight:400; color:var(--muted); font-size:13px; }
   .note { color:var(--muted); font-size:13px; margin-top:18px; }
   .note a { color:inherit; }
   footer { text-align:center; font-size:12px; color:var(--muted); padding:20px 14px 40px; }
@@ -45,7 +49,17 @@
 <body>
 <main>
   <div class="hero"><h1>🛒 Shopping Price Tracker — Tiles</h1>
-    <p>Pick a look. Every look has the same features as the source app v1.0.4 and shares the same data on this device, so you can switch at any time.</p></div>
+    <p>Pick a look. Every look has the same features as the source app version it is built on, and all looks share the same data on this device, so you can switch at any time.</p></div>
+  <h2 class="group">Built on app 1.0.6 <span>· newest: OCR receipt scan, product search on History, synonyms</span></h2>
+  <div class="grid">
+    <a class="look" style="background:#1d4ed8" href="v1.0.6.1.1/shopping_price_checker.html"><span class="i" aria-hidden="true">▦</span><b>Small tiles</b><span>Small square tiles on the Home screen and a strip of coloured menu tiles.</span><small>Version 1.0.6.1.1</small></a>
+    <a class="look" style="background:#000000; border:3px solid #ffffff" href="v1.0.6.1.2/shopping_price_checker.html"><span class="i" aria-hidden="true">🌓</span><b>Small tiles, high contrast</b><span>Small tiles with a high contrast theme: black and white, thick borders, AAA colours. Can be switched off.</span><small>Version 1.0.6.1.2</small></a>
+    <a class="look" style="background:#0f766e" href="v1.0.6.2.1/shopping_price_checker.html"><span class="i" aria-hidden="true">⬛</span><b>Large tiles</b><span>Large tiles with a description and live figures; bigger text and controls for touch.</span><small>Version 1.0.6.2.1</small></a>
+    <a class="look" style="background:#000000; border:3px solid #ffffff" href="v1.0.6.2.2/shopping_price_checker.html"><span class="i" aria-hidden="true">🌓</span><b>Large tiles, high contrast</b><span>Large tiles with a high contrast theme: black and white, thick borders, AAA colours, big text and controls. Can be switched off.</span><small>Version 1.0.6.2.2</small></a>
+    <a class="look" style="background:#6d28d9" href="v1.0.6.3.1/shopping_price_checker.html"><span class="i" aria-hidden="true">☰</span><b>Side menu</b><span>Coloured side bar on wide screens, slide-out drawer on phones.</span><small>Version 1.0.6.3.1</small></a>
+    <a class="look" style="background:#475569" href="v1.0.6/shopping_price_checker.html"><span class="i" aria-hidden="true">🗄️</span><b>v1.0.6 baseline</b><span>The source app 1.0.6 as released on 2026-12-19, without tiles. Separate data.</span><small>Revision backup</small></a>
+  </div>
+  <h2 class="group">Built on app 1.0.4 <span>· earlier looks, kept as revision backups</span></h2>
   <div class="grid">
     <a class="look" style="background:#1d4ed8" href="v1.0.4.1.1/shopping_price_checker.html"><span class="i" aria-hidden="true">▦</span><b>Small tiles</b><span>Small square tiles on the Home screen and a strip of coloured menu tiles.</span><small>Version 1.0.4.1.1</small></a>
     <a class="look" style="background:#000000; border:3px solid #ffffff" href="v1.0.4.1.2/shopping_price_checker.html"><span class="i" aria-hidden="true">🌓</span><b>Small tiles, high contrast</b><span>Small tiles with a high contrast theme: black and white, thick borders, AAA colours. Can be switched off.</span><small>Version 1.0.4.1.2</small></a>
@@ -53,6 +67,9 @@
     <a class="look" style="background:#000000; border:3px solid #ffffff" href="v1.0.4.2.2/shopping_price_checker.html"><span class="i" aria-hidden="true">🌓</span><b>Large tiles, high contrast</b><span>Large tiles with a high contrast theme: black and white, thick borders, AAA colours, big text and controls. Can be switched off.</span><small>Version 1.0.4.2.2</small></a>
     <a class="look" style="background:#6d28d9" href="v1.0.4.3.1/shopping_price_checker.html"><span class="i" aria-hidden="true">☰</span><b>Side menu</b><span>Coloured side bar on wide screens, slide-out drawer on phones.</span><small>Version 1.0.4.3.1</small></a>
     <a class="look" style="background:#475569" href="v1.0.4/shopping_price_checker.html"><span class="i" aria-hidden="true">🗄️</span><b>v1.0.4 baseline</b><span>The source app as released on 2026-12-16, without tiles. Separate data.</span><small>Revision backup</small></a>
+  </div>
+  <h2 class="group">Other</h2>
+  <div class="grid">
     <a class="look" style="background:#a16207" href="starter_v1.0.0.html"><span class="i" aria-hidden="true">🏷️</span><b>Starter page</b><span>The first simple tile page (add an item and a target price). Its own data.</span><small>Version 1.0.0</small></a>
   </div>
   <p class="note">Older looks stay at their own address when a newer one is published. To move data to or from the baseline or the
@@ -60,7 +77,7 @@
     File checksums: <a href="CHECKSUMS.sha256">CHECKSUMS.sha256</a>.</p>
 </main>
 <footer><div>Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)</div>
-  <div>Shopping Price Tracker Tiles · launcher 1.0.4.0.4</div></footer>
+  <div>Shopping Price Tracker Tiles · launcher 1.0.6.0.1</div></footer>
 </body>
 </html>
-<!-- FILE END: 2026-12-19T15:21:26Z · Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic) -->
+<!-- FILE END: 2026-12-20T00:58:21Z · Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic) -->

@@ -1,10 +1,15 @@
 // ============================================================================
 // FILE START: 2026-12-19T16:54:39Z
 // tests/tiles.test.js — browser tests for the tile skin (every look)
-// Version 1.0.4.0.3
+// Version 1.0.6.0.1
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // Run:  node tests/tiles.test.js        (npm test runs it after the app suite)
 // VERSION HISTORY
+// - 1.0.6.0.1 (2026-12-20T00:58:21Z) Looks built on the source app 1.0.6: each look links only
+//         to the looks of its own source version and to its own baseline; 1.0.6
+//         tile texts (OCR scan) and "v1.0.6 baseline" link; high contrast OCR
+//         "unsure" fields shown by a dashed outline; data saved in a 1.0.4 look
+//         shows in a 1.0.6 look and back; the launcher links every baseline.
 // - 1.0.4.0.3 (2026-12-19T16:54:39Z) Skin versions in skin/v*/; each look links only to
 //         the looks released by its date; high contrast (1.0.4.1.2): default on,
 //         switch High → Normal → Device, saved, device "more contrast", 21:1 text,
@@ -87,8 +92,16 @@ function contrastWhite(hex) {
     check('Appearance → System removes the forced theme', await p.evaluate(() => !document.documentElement.dataset.theme && localStorage.getItem('spt_tiles_theme') === 'system'));
     const links = await p.evaluate(() => [...document.querySelectorAll('#tilesAppearance a')].map(a => a.getAttribute('href')));
     check('Appearance links to the other looks and the baseline, and the files exist',
-      links.length === CFG.looks.filter(o => o.released <= L.released).length &&
+      links.length === CFG.looks.filter(o => o.primary === L.primary && o.released <= L.released).length &&
+      links.includes(`../v${L.primary}/shopping_price_checker.html`) &&
       links.every(h => fs.existsSync(path.join(ROOT, L.folder, h))), links.join(' '));
+    if (L.primary === '1.0.6') {
+      check('1.0.6: Appearance names the v1.0.6 baseline', await p.evaluate(() => [...document.querySelectorAll('#tilesAppearance a')].some(a => a.textContent.trim() === 'v1.0.6 baseline')));
+      check('1.0.6: Settings still has the Receipt scan (OCR) card', await p.evaluate(() => !!document.querySelector('#sOcrMode') && !!document.querySelector('#sOcrKey')));
+      await p.click('nav [data-screen=home]'); await p.waitForTimeout(100);
+      check('1.0.6: Receipt tile mentions the scan', (await p.textContent('#screen-home [data-go=receipt]')).includes('Scan'));
+      check('1.0.6: Home links only to the 1.0.6 looks', await p.evaluate(() => [...document.querySelectorAll('#screen-home a.tile[data-screen=looks]')].every(a => a.getAttribute('href').startsWith('../v1.0.6.'))));
+    }
     const dark = await browser.newContext({ viewport: { width: 1100, height: 850 }, colorScheme: 'dark' }); await block(dark);
     const pd = await dark.newPage(); await pd.goto(url(`${L.folder}/shopping_price_checker.html`)); await pd.waitForTimeout(300);
     check('System theme with a dark device is dark', await pd.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()) === DARK);
@@ -103,6 +116,7 @@ function contrastWhite(hex) {
       check('body text is black on white (21:1)', await ev(() => getComputedStyle(document.body).color) === 'rgb(0, 0, 0)');
       check('no shadows on cards or tiles', await ev(() => [...document.querySelectorAll('.card, .tile')].every(e => getComputedStyle(e).boxShadow === 'none')));
       check('tiles have a solid 3 px border', await ev(() => [...document.querySelectorAll('#screen-home .tile')].every(e => getComputedStyle(e).borderTopWidth === '3px')));
+      if (L.primary === '1.0.6') check('1.0.6: OCR unsure fields have a solid background and a dashed outline', await ev(() => { const e = document.createElement('span'); e.className = 'lowconf'; document.body.append(e); const cs = getComputedStyle(e); const ok = cs.outlineStyle === 'dashed' && cs.outlineWidth === '3px' && cs.backgroundColor === 'rgb(255, 255, 255)'; e.remove(); return ok; }));
       check('links to other looks are white on their tile', await ev(() => [...document.querySelectorAll('#screen-home a.tile')].every(a => getComputedStyle(a).color === 'rgb(255, 255, 255)')));
       check('contrast button is in the header and pressed', await ev(() => { const b = document.querySelector('header #contrastBtn'); return b && b.getAttribute('aria-pressed') === 'true' && b.title.startsWith('High contrast'); }));
       await p.click('#contrastBtn');
@@ -162,20 +176,31 @@ function contrastWhite(hex) {
   const b = await sc.newPage(); await b.goto(url(`${CFG.looks[1].folder}/shopping_price_checker.html`)); await b.waitForTimeout(500);
   check('a record saved in one look shows in another', await b.evaluate(() => records.some(r => r.product === 'Shared Rice')));
   check('the Home screen counts it', (await b.textContent('#screen-home .tiles-hero')).replace(/\s+/g, '').includes('1records'));
+  const L6 = CFG.looks.filter(L => L.primary === '1.0.6');
+  if (L6.length) {
+    const c6 = await sc.newPage(); await c6.goto(url(`${L6[0].folder}/shopping_price_checker.html`)); await c6.waitForTimeout(500);
+    check('a record saved in a 1.0.4 look shows in a 1.0.6 look', await c6.evaluate(() => records.some(r => r.product === 'Shared Rice')));
+    await c6.click('nav [data-screen=add]'); await c6.click('#btnNew');
+    for (const [k, v] of Object.entries({ product: 'Shared Tea', store_name: 'Hi-Lo Food Stores', date: '2026-12-19', price: 18, quantity: 100, unit: 'g' })) await c6.fill(`#entryForm [name=${k}]`, String(v));
+    await c6.click('#btnSave'); await c6.waitForTimeout(200);
+    await b.reload(); await b.waitForTimeout(500);
+    check('a record saved in a 1.0.6 look shows in a 1.0.4 look', await b.evaluate(() => records.some(r => r.product === 'Shared Tea') && records.some(r => r.product === 'Shared Rice')));
+  }
   await sc.close();
 
   console.log('Launcher page (index.html)');
   const lc = await browser.newContext(); const l = await lc.newPage(); const lerr = []; l.on('pageerror', e => lerr.push(e.message));
   await l.goto(url('index.html')); await l.waitForTimeout(200);
   const hrefs = await l.evaluate(() => [...document.querySelectorAll('a.look')].map(a => a.getAttribute('href')));
-  check('launcher links every look and the baseline', CFG.looks.every(L => hrefs.includes(`${L.folder}/shopping_price_checker.html`)) && hrefs.includes('v1.0.4/shopping_price_checker.html'), hrefs.join(' '));
+  check('launcher links every look and the baseline', CFG.looks.every(L => hrefs.includes(`${L.folder}/shopping_price_checker.html`)) && CFG.primaries.every(P => hrefs.includes(`${P.baseline.folder}/shopping_price_checker.html`)), hrefs.join(' '));
+  check('every launcher link points to a file that exists', hrefs.every(h => fs.existsSync(path.join(ROOT, h))), hrefs.filter(h => !fs.existsSync(path.join(ROOT, h))).join(' '));
   check('launcher links the starter page from PR #1', hrefs.includes('starter_v1.0.0.html') && fs.existsSync(path.join(ROOT, 'starter_v1.0.0.html')));
   check('launcher shows the copyright', (await l.textContent('footer')).includes('Copyright © 2026 Naresh Seegobin'));
   check('launcher has no page errors', lerr.length === 0, lerr.join(' | '));
   await lc.close();
 
   console.log('Copyright notices (6.2)');
-  const files = [...new Set(CFG.looks.map(L => L.skin))].flatMap(sk => [`${sk}/tiles.css`, `${sk}/tiles.js`]).concat(['tools/build-looks.js', 'index.html']).concat([ ...CFG.looks.flatMap(L => [`${L.folder}/shopping_price_checker.html`, `${L.folder}/sw.js`])]);
+  const files = [...new Set(CFG.looks.map(L => L.skin))].flatMap(sk => [`${sk}/tiles.css`, `${sk}/tiles.js`]).concat(['tools/build-looks.js', 'index.html']).concat([ ...CFG.looks.flatMap(L => [`${L.folder}/shopping_price_checker.html`, `${L.folder}/sw.js`])]).concat(CFG.primaries.flatMap(P => [`${P.baseline.folder}/shopping_price_checker.html`, `${P.baseline.folder}/sw.js`]));
   const bad = files.filter(f => { const s = fs.readFileSync(path.join(ROOT, f), 'utf8'); return !(s.slice(0, 700).includes('Copyright ©') && s.slice(-500).includes('Copyright ©')); });
   check('copyright at the start and end of every built and skin file', bad.length === 0, bad.join(', '));
 
@@ -184,6 +209,6 @@ function contrastWhite(hex) {
   process.exit(failed ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
 // ============================================================================
-// FILE END: 2026-12-19T16:54:39Z
+// FILE END: 2026-12-20T00:58:21Z
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // ============================================================================

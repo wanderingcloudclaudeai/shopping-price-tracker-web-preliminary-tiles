@@ -1,0 +1,22 @@
+{
+  "_file_start": "2026-12-20T00:58:21Z",
+  "_copyright": "Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)",
+  "id": "spt-tiles-1.0.6.1.2",
+  "name": "Price Tracker Tiles — Small tiles, high contrast",
+  "short_name": "Tiles small",
+  "description": "Shopping Price Tracker, Small tiles, high contrast look, version 1.0.6.1.2 (2026-12-20T00:58:21Z)",
+  "start_url": "shopping_price_checker.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef2f8",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "_file_end": "2026-12-20T00:58:21Z"
+}

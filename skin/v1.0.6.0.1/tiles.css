@@ -1,0 +1,280 @@
+/* ============================================================================
+   FILE START: 2026-12-20T00:58:21Z
+   skin/v1.0.6.0.1/tiles.css — tile looks for Shopping Price Tracker (inlined into each
+   look's shopping_price_checker.html by tools/build-looks.js)
+   Version 1.0.6.0.1
+   Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
+   VERSION HISTORY
+   - 1.0.6.0.1 (2026-12-20T00:58:21Z) For the looks built on the source app 1.0.6. Same as
+               1.0.4.0.2, plus high contrast styles for the OCR review: unsure
+               fields (.lowconf) get a solid background and a thick dashed
+               outline instead of a see-through yellow; forced-colours outline.
+   - 1.0.4.0.2 (2026-12-19T16:54:39Z) High contrast theme (html[data-contrast="high"]),
+               light and dark: black / white, 2–3 px borders, solid colours, no
+               shadows, gradients or see-through layers, underlined links, a 4 px
+               focus ring, tile colours at WCAG AAA (7:1). Used by 1.0.4.1.2.
+               Released looks keep skin/v1.0.4.0.1 unchanged.
+   - 1.0.4.0.1 (2026-12-19T15:21:26Z) First version: light / dark / system
+               themes with more colours, colour-coded screens, and three looks:
+               small tiles (1), large tiles (2), side menu (3).
+   ----------------------------------------------------------------------------
+   HOW IT WORKS
+   - Only adds styles on top of the app's own <style>; no app rule is removed.
+   - html[data-theme="light" | "dark"] forces a theme; no attribute = follow
+     the device (prefers-color-scheme), which is the "System" choice.
+   - html[data-look="small" | "large" | "side"] picks the look.
+   - Each screen has a tile colour (--c) set on its menu button, home tile and
+     section. White text on every tile colour is at least 4.5:1 (WCAG AA).
+   ============================================================================ */
+
+/* ---------- Palettes: light (default), dark, and System = device setting ---------- */
+html { color-scheme: light; }
+:root, html[data-theme="light"] {
+  --bg:#eef2f8; --card:#ffffff; --ink:#172033; --muted:#4f5b70; --line:#d3dae6;
+  --accent:#1d4ed8; --good:#15803d; --bad:#b91c1c; --warn:#8a5300; --sale:#c2410c;
+  --shadow:0 1px 2px rgba(15,23,42,.06), 0 4px 14px rgba(15,23,42,.08);
+  --hero:linear-gradient(135deg,#1d4ed8 0%,#6d28d9 55%,#be185d 100%);
+  --soft:#e4eafc;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#0d1220; --card:#161e31; --ink:#e7ecf5; --muted:#a6b1c6; --line:#2c3852;
+  --accent:#7aa7ff; --good:#5fd38a; --bad:#ff8a80; --warn:#f1c45a; --sale:#ff9f5a;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.35);
+  --hero:linear-gradient(135deg,#1e3a8a 0%,#4c1d95 55%,#831843 100%);
+  --soft:#1d2a47;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    color-scheme: dark;
+    --bg:#0d1220; --card:#161e31; --ink:#e7ecf5; --muted:#a6b1c6; --line:#2c3852;
+    --accent:#7aa7ff; --good:#5fd38a; --bad:#ff8a80; --warn:#f1c45a; --sale:#ff9f5a;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.35);
+    --hero:linear-gradient(135deg,#1e3a8a 0%,#4c1d95 55%,#831843 100%);
+    --soft:#1d2a47;
+  }
+}
+
+/* ---------- Screen colours (same in both themes; white text ≥ 4.5:1) ---------- */
+[data-screen="home"], #screen-home         { --c:#b91c1c; }
+[data-screen="add"], #screen-add           { --c:#1d4ed8; }
+[data-screen="receipt"], #screen-receipt   { --c:#6d28d9; }
+[data-screen="records"], #screen-records   { --c:#0f766e; }
+[data-screen="history"], #screen-history   { --c:#c2410c; }
+[data-screen="compare"], #screen-compare   { --c:#be185d; }
+[data-screen="list"], #screen-list         { --c:#15803d; }
+[data-screen="spending"], #screen-spending { --c:#a16207; }
+[data-screen="basket"], #screen-basket     { --c:#86198f; }
+[data-screen="stores"], #screen-stores     { --c:#0369a1; }
+[data-screen="data"], #screen-data         { --c:#475569; }
+[data-screen="settings"], #screen-settings { --c:#4338ca; }
+[data-screen="looks"]                      { --c:#9f1239; }
+
+/* ---------- Shared by every look ---------- */
+header { box-shadow:var(--shadow); border-bottom:0; }
+header h1 { display:flex; align-items:center; gap:10px; padding-right:8px; }
+header h1 .tiles-title { flex:1; min-width:0; }
+.tiles-badge { font-size:11px; font-weight:600; padding:2px 8px; border-radius:999px; background:var(--soft); color:var(--accent); white-space:nowrap; }
+#themeBtn, #contrastBtn, #drawerBtn { min-height:44px; min-width:44px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:12px; font:inherit; font-size:14px; cursor:pointer; padding:6px 10px; white-space:nowrap; }
+#drawerBtn { display:none; }
+.card { border:0; border-radius:16px; box-shadow:var(--shadow); }
+section.screen > .card:first-child { border-top:4px solid var(--c, var(--accent)); }
+.card h2 { color:var(--ink); }
+.btn { border-radius:10px; }
+.btn.primary { background:var(--c, var(--accent)); border-color:var(--c, var(--accent)); }
+input, select, textarea { border-radius:10px; }
+.pill { border-radius:999px; }
+footer.copyright .tiles-line { margin-top:2px; }
+
+/* Home screen (added by skin/tiles.js) */
+.tiles-hero { background:var(--hero); color:#fff; border-radius:18px; padding:18px; margin-bottom:14px; box-shadow:var(--shadow); }
+.tiles-hero h2 { margin:0 0 4px; font-size:20px; color:#fff; }
+.tiles-hero p { margin:0; opacity:.92; font-size:13px; }
+.tiles-hero .stats { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+.tiles-hero .stat { background:rgba(255,255,255,.16); border-radius:12px; padding:6px 12px; font-size:13px; }
+.tiles-hero .stat b { display:block; font-size:18px; }
+.tiles-grid { display:grid; gap:12px; }
+.tile { position:relative; display:flex; flex-direction:column; justify-content:space-between; gap:6px; border:0; border-radius:16px; background:var(--c); color:#fff; cursor:pointer; text-align:left; font:inherit; padding:12px; box-shadow:var(--shadow); transition:transform .12s ease, box-shadow .12s ease; min-height:44px; text-decoration:none; }
+.tile:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(15,23,42,.22); }
+.tile:active { transform:translateY(0) scale(.98); }
+.tile .ti { font-size:26px; line-height:1; }
+.tile .tn { font-weight:700; }
+.tile .td { font-size:12px; opacity:.92; }
+.tile .tv { font-size:12px; font-weight:600; background:rgba(255,255,255,.18); border-radius:999px; padding:2px 8px; align-self:flex-start; }
+.tiles-section-title { font-size:13px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin:18px 2px 8px; }
+
+/* Appearance card in Settings */
+.seg { display:inline-flex; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.seg button { border:0; background:var(--card); color:var(--ink); min-height:44px; padding:6px 14px; font:inherit; cursor:pointer; }
+.seg button[aria-pressed="true"] { background:var(--accent); color:#fff; }
+html[data-theme="dark"] .seg button[aria-pressed="true"] { color:#0d1220; }
+
+/* Menu buttons are coloured tiles in every look */
+nav button { position:relative; }
+nav button .ni { display:inline-flex; align-items:center; justify-content:center; }
+
+/* ============================================================================
+   LOOK 1 — Small tiles (x.x.x.1.v)
+   ============================================================================ */
+html[data-look="small"] nav { gap:6px; padding:6px 10px 10px; }
+html[data-look="small"] nav button { display:inline-flex; align-items:center; gap:6px; background:var(--c); color:#fff; border-radius:12px; border-bottom:0; padding:8px 12px; font-size:13px; font-weight:600; opacity:.88; }
+@media (min-width: 700px) { html[data-look="small"] nav { flex-wrap:wrap; overflow-x:visible; } }
+html[data-look="small"] nav button:hover { opacity:1; }
+html[data-look="small"] nav button[aria-current="page"] { opacity:1; color:#fff; box-shadow:0 0 0 3px var(--card), 0 0 0 5px var(--c); }
+html[data-look="small"] .tiles-grid { grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); }
+html[data-look="small"] .tile { aspect-ratio:1 / 1; align-items:center; justify-content:center; text-align:center; padding:10px; }
+html[data-look="small"] .tile .td, html[data-look="small"] .tile .tv { display:none; }
+html[data-look="small"] .tile .tn { font-size:13px; }
+
+/* ============================================================================
+   LOOK 2 — Large tiles (x.x.x.2.v)
+   ============================================================================ */
+html[data-look="large"] body { font-size:16px; }
+html[data-look="large"] main { max-width:1180px; }
+html[data-look="large"] nav { gap:8px; padding:8px 12px 12px; }
+html[data-look="large"] nav button { flex-direction:column; display:flex; align-items:center; justify-content:center; gap:2px; min-width:92px; min-height:64px; background:var(--card); color:var(--ink); border:2px solid var(--line); border-radius:16px; font-size:13px; font-weight:600; border-bottom-width:2px; }
+html[data-look="large"] nav button .ni { width:30px; height:30px; border-radius:10px; background:var(--c); color:#fff; font-size:16px; }
+html[data-look="large"] nav button[aria-current="page"] { border-color:var(--c); color:var(--ink); background:var(--soft); }
+html[data-look="large"] .tiles-grid { grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+html[data-look="large"] .tile { min-height:150px; padding:18px; border-radius:20px; }
+html[data-look="large"] .tile .ti { font-size:38px; }
+html[data-look="large"] .tile .tn { font-size:19px; }
+html[data-look="large"] .tile .td { font-size:13px; }
+html[data-look="large"] .card { padding:18px; border-radius:20px; }
+html[data-look="large"] .card h2 { font-size:19px; }
+html[data-look="large"] input, html[data-look="large"] select, html[data-look="large"] textarea { min-height:48px; }
+html[data-look="large"] input[type=checkbox] { min-height:22px; }
+html[data-look="large"] .btn { min-height:48px; }
+html[data-look="large"] .btn.small { min-height:40px; }
+
+/* ============================================================================
+   LOOK 3 — Side menu (x.x.x.3.v)
+   ============================================================================ */
+html[data-look="side"] nav { flex-direction:column; overflow-x:visible; overflow-y:auto; gap:4px; padding:12px 10px 24px; position:fixed; left:0; bottom:0; width:232px; background:var(--card); box-shadow:var(--shadow); z-index:6; }
+html[data-look="side"] nav button { display:flex; align-items:center; gap:10px; text-align:left; border-bottom:0; border-radius:12px; color:var(--ink); padding:6px 10px; font-size:14px; }
+html[data-look="side"] nav button .ni { width:32px; height:32px; flex:none; border-radius:10px; background:var(--c); color:#fff; font-size:16px; }
+html[data-look="side"] nav button:hover { background:var(--soft); }
+html[data-look="side"] nav button[aria-current="page"] { background:var(--soft); color:var(--ink); box-shadow:inset 4px 0 0 var(--c); }
+html[data-look="side"] .tiles-grid { grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); }
+html[data-look="side"] .tile { min-height:112px; }
+html[data-look="side"] .tile .tv { display:none; }
+@media (min-width: 900px) {
+  html[data-look="side"] nav { top:var(--hdr, 64px); }
+  html[data-look="side"] main, html[data-look="side"] footer.copyright, html[data-look="side"] #filters { margin-left:232px; }
+  html[data-look="side"] main { max-width:none; padding-left:22px; padding-right:22px; }
+}
+@media (max-width: 899.98px) {
+  html[data-look="side"] #drawerBtn { display:inline-flex; align-items:center; }
+  html[data-look="side"] nav { top:0; width:min(280px, 84vw); transform:translateX(-105%); transition:transform .2s ease; z-index:30; }
+  html[data-look="side"].drawer-open nav { transform:none; }
+  /* header is a stacking context (sticky, z-index 5): lift it above the shade while open */
+  html[data-look="side"].drawer-open header { z-index:40; }
+  html[data-look="side"].drawer-open body::after { content:""; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:25; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  header h1 { font-size:16px; gap:6px; }
+  .tiles-badge, #themeBtn .tl, #contrastBtn .tl { display:none; }
+  html[data-look="side"] .tiles-grid, html[data-look="large"] .tiles-grid { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
+  html[data-look="large"] .tile { min-height:130px; padding:14px; }
+  html[data-look="large"] .tile .tn { font-size:16px; }
+}
+
+/* ============================================================================
+   HIGH CONTRAST THEME (1.0.4.0.2) — html[data-contrast="high"]
+   Light: black on white. Dark (Dark theme, or System on a dark device):
+   white on black. Text contrast is 21:1 for body text and at least 7:1
+   (WCAG AAA) everywhere else; borders and focus rings are solid.
+   ============================================================================ */
+html[data-contrast="high"] {
+  color-scheme: light;
+  --bg:#ffffff; --card:#ffffff; --ink:#000000; --muted:#000000; --line:#000000;
+  --accent:#0000c8; --good:#005a1e; --bad:#9b0000; --warn:#5a3800; --sale:#8a2a00;
+  --shadow:none; --hero:#000000; --soft:#ffff00; --focus:#000000; --ring:#ffbf00;
+  --tile-border:#000000;
+}
+html[data-contrast="high"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#000000; --card:#000000; --ink:#ffffff; --muted:#ffffff; --line:#ffffff;
+  --accent:#ffff00; --good:#6bff8f; --bad:#ff9a9a; --warn:#ffd84d; --sale:#ffb366;
+  --hero:#000000; --soft:#333300; --focus:#ffff00; --ring:#ffff00; --tile-border:#ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-contrast="high"]:not([data-theme]) {
+    color-scheme: dark;
+    --bg:#000000; --card:#000000; --ink:#ffffff; --muted:#ffffff; --line:#ffffff;
+    --accent:#ffff00; --good:#6bff8f; --bad:#ff9a9a; --warn:#ffd84d; --sale:#ffb366;
+    --hero:#000000; --soft:#333300; --focus:#ffff00; --ring:#ffff00; --tile-border:#ffffff;
+  }
+}
+/* Screen colours at 7:1 or more with white text (AAA) */
+html[data-contrast="high"] [data-screen="home"], html[data-contrast="high"] #screen-home         { --c:#8f1111; }
+html[data-contrast="high"] [data-screen="add"], html[data-contrast="high"] #screen-add           { --c:#1a3a9e; }
+html[data-contrast="high"] [data-screen="receipt"], html[data-contrast="high"] #screen-receipt   { --c:#5b21b6; }
+html[data-contrast="high"] [data-screen="records"], html[data-contrast="high"] #screen-records   { --c:#0b4f4a; }
+html[data-contrast="high"] [data-screen="history"], html[data-contrast="high"] #screen-history   { --c:#8a2c06; }
+html[data-contrast="high"] [data-screen="compare"], html[data-contrast="high"] #screen-compare   { --c:#8e1146; }
+html[data-contrast="high"] [data-screen="list"], html[data-contrast="high"] #screen-list         { --c:#0d5228; }
+html[data-contrast="high"] [data-screen="spending"], html[data-contrast="high"] #screen-spending { --c:#6b4005; }
+html[data-contrast="high"] [data-screen="basket"], html[data-contrast="high"] #screen-basket     { --c:#701470; }
+html[data-contrast="high"] [data-screen="stores"], html[data-contrast="high"] #screen-stores     { --c:#044a72; }
+html[data-contrast="high"] [data-screen="data"], html[data-contrast="high"] #screen-data         { --c:#2f3a48; }
+html[data-contrast="high"] [data-screen="settings"], html[data-contrast="high"] #screen-settings { --c:#3525a0; }
+html[data-contrast="high"] [data-screen="looks"]                                                 { --c:#7a0e2c; }
+
+/* Solid surfaces: no shadows, gradients or see-through layers */
+html[data-contrast="high"] *, html[data-contrast="high"] *::before, html[data-contrast="high"] *::after { box-shadow:none !important; text-shadow:none !important; }
+html[data-contrast="high"] body { font-weight:500; }
+html[data-contrast="high"] header { border-bottom:3px solid var(--ink); }
+html[data-contrast="high"] .card { border:2px solid var(--ink); }
+html[data-contrast="high"] section.screen > .card:first-child { border-top:8px solid var(--c, var(--ink)); }
+html[data-contrast="high"] .card h3 { color:var(--ink); border-top:2px solid var(--ink); }
+html[data-contrast="high"] label, html[data-contrast="high"] .muted, html[data-contrast="high"] th { color:var(--ink); }
+html[data-contrast="high"] input, html[data-contrast="high"] select, html[data-contrast="high"] textarea { border:2px solid var(--ink); background:var(--card); color:var(--ink); }
+html[data-contrast="high"] input::placeholder, html[data-contrast="high"] textarea::placeholder { color:var(--ink); opacity:.75; }
+html[data-contrast="high"] input[readonly] { opacity:1; border-style:dashed; }
+html[data-contrast="high"] .btn, html[data-contrast="high"] #themeBtn, html[data-contrast="high"] #contrastBtn, html[data-contrast="high"] #drawerBtn { border:2px solid var(--ink); font-weight:700; }
+html[data-contrast="high"] .btn.primary { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+html[data-contrast="high"] .btn.danger { border-width:3px; }
+html[data-contrast="high"] .btn:disabled { opacity:1; border-style:dashed; text-decoration:line-through; }
+html[data-contrast="high"] a { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+html[data-contrast="high"] a.tile { color:#ffffff; text-decoration:none; }
+html[data-contrast="high"] a.tile .tn { text-decoration:underline; text-underline-offset:3px; }
+html[data-contrast="high"] th, html[data-contrast="high"] td { border-bottom:1px solid var(--ink); }
+html[data-contrast="high"] .pill { border-width:2px; font-weight:700; }
+html[data-contrast="high"] .tiles-badge { background:var(--card); color:var(--ink); border:2px solid var(--ink); }
+html[data-contrast="high"] :focus-visible { outline:4px solid var(--focus); outline-offset:2px; box-shadow:0 0 0 8px var(--ring) !important; }
+html[data-contrast="high"] dialog { border:3px solid var(--ink); }
+html[data-contrast="high"] dialog::backdrop { background:rgba(0,0,0,.85); }
+html[data-contrast="high"] #toast { border:2px solid var(--bg); }
+html[data-contrast="high"] .lowconf { background:var(--card) !important; color:var(--ink); outline:3px dashed var(--ink); outline-offset:1px; font-weight:700; }   /* 1.0.6: OCR unsure, shown by shape */
+html[data-contrast="high"] footer.copyright { color:var(--ink); border-top:2px solid var(--ink); }
+
+/* Home: solid hero and tiles with a visible edge */
+html[data-contrast="high"] .tiles-hero { background:var(--hero); border:3px solid var(--tile-border); }
+html[data-contrast="high"] .tiles-hero .stat { background:#000000; border:2px solid #ffffff; }
+html[data-contrast="high"] .tiles-section-title { color:var(--ink); }
+html[data-contrast="high"] .tile { border:3px solid var(--tile-border); }
+html[data-contrast="high"] .tile:hover, html[data-contrast="high"] .tile:active { transform:none; outline:3px solid var(--ink); outline-offset:2px; }
+html[data-contrast="high"] .tile .td, html[data-contrast="high"] .tile .tv { opacity:1; }
+html[data-contrast="high"] .tile .tv { background:#000000; border:1px solid #ffffff; }
+
+/* Menu tiles: full opacity; the current screen is shown by shape, not colour only */
+html[data-contrast="high"] nav button { opacity:1 !important; border:2px solid var(--tile-border) !important; }
+html[data-contrast="high"] nav button[aria-current="page"] { outline:4px solid var(--ink); outline-offset:2px; text-decoration:underline; text-underline-offset:3px; }
+html[data-contrast="high"] .seg { border:2px solid var(--ink); }
+html[data-contrast="high"] .seg button[aria-pressed="true"] { background:var(--ink); color:var(--bg); text-decoration:underline; }
+
+/* Windows "contrast themes" and other forced colours: let the system colours win */
+@media (forced-colors: active) {
+  .tile, nav button, .tiles-hero, .card { border:2px solid CanvasText; forced-color-adjust:auto; }
+  nav button[aria-current="page"], .seg button[aria-pressed="true"] { outline:3px solid Highlight; }
+  .lowconf { outline:3px dashed Highlight; }
+}
+
+@media (prefers-reduced-motion: reduce) { .tile, html[data-look="side"] nav { transition:none; } }
+/* ============================================================================
+   FILE END: 2026-12-20T00:58:21Z
+   Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
+   ============================================================================ */

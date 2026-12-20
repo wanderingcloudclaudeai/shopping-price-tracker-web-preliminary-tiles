@@ -2,6 +2,37 @@
 # Changelog
 All times are UTC (ISO 8601). Brief = "Shopping-Price-Tracker-Tiles-ProjectSpecifications-Brief-[AlwaysUpdated]". Version = primary app version + look + variation (brief 4.1).
 
+## 1.0.6.x — 2026-12-20T00:58:21Z (rebuilt on the source app 1.0.6)
+### Added
+- **Five 1.0.6 looks**, one for each 1.0.4 look, built on the source app 1.0.6 (2026-12-19T21:57:31Z):
+  - `v1.0.6.1.1/` Small tiles
+  - `v1.0.6.1.2/` Small tiles, high contrast
+  - `v1.0.6.2.1/` Large tiles
+  - `v1.0.6.2.2/` Large tiles, high contrast
+  - `v1.0.6.3.1/` Side menu
+- **New features from the source**: OCR receipt scan (on-device, or Claude AI vision with your own API key), product search on History, similar products / synonyms, undo and snapshot levels, camera + gallery buttons. Release copies are in `releases/`.
+- **Revision backup**: `v1.0.6/` = the source app 1.0.6 without tiles, with its own storage (`spt-tiles-v106`), published at /v1.0.6/.
+- **Skin `v1.0.6.0.1`**: the same as `v1.0.4.0.2`, plus:
+  - tile and tooltip texts for the 1.0.6 features
+  - a baseline link that names the look's own source version
+  - high contrast styles for the OCR review's "hard to read" fields: solid background and a thick dashed outline
+- **Launcher 1.0.6.0.1**: the 1.0.6 looks and baseline come first; the 1.0.4 looks are grouped below.
+- **Tests**: `tests/e2e-1.0.6.test.js`, the source app's 1.0.6 suite adapted for the looks (176 checks per look).
+### Changed (tooling only)
+- `tools/looks.json` 1.0.6.0.1: "primaries" (one entry per source version, each with its own baseline) replaces "primary" and "baseline"; every look names its primary.
+- `tools/build-looks.js` 1.0.6.0.1: builds looks from more than one source, and a look links only to the looks of its own source version.
+- `tests/run-all.js` runs each look's own source suite.
+- `tests/tiles.test.js` 1.0.6.0.1 adds checks for:
+  - the 1.0.6 tile texts and baseline link
+  - the high contrast OCR fields
+  - shared data between 1.0.4 and 1.0.6 looks (both ways)
+  - every launcher link
+- Pages workflow 1.0.6.0.1 publishes every baseline.
+### Not changed
+- The 1.0.4 looks, the v1.0.4 baseline, `releases/` and skins v1.0.4.0.1 / v1.0.4.0.2: rebuilt byte-for-byte identical.
+### Data
+- 1.0.4 and 1.0.6 use the same data schema (3), so all ten looks share `spt-tiles`. A record saved in a 1.0.4 look shows in a 1.0.6 look and back (tested). The Claude API key (Settings → Receipt scan) is kept in the shared settings on this device only and is never exported.
+
 ## 1.0.4.2.2 — 2026-12-19T23:37:31Z (Large tiles, high contrast)
 ### Added
 - **1.0.4.2.2** (`v1.0.4.2.2/`): Large tiles with the high contrast theme on by default (light: black on white; dark: white on black), thick borders, solid colours, no shadows, underlined links, 4 px focus ring, AAA tile colours, and the large look's 16 px text and 48 px controls. Contrast switch High / Normal / Device. Release copy in `releases/`.

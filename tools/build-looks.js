@@ -2,9 +2,15 @@
 // FILE START: 2026-12-19T15:21:26Z
 // tools/build-looks.js — builds every tile look (and the source baseline)
 // from the untouched source app in upstream/
-// Version 1.0.4.0.2
+// Version 1.0.6.0.1
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // VERSION HISTORY
+// - 1.0.6.0.1 (2026-12-20T00:58:21Z) More than one source version: looks.json "primaries"
+//             lists each source app version (file, SHA-256, its own baseline)
+//             and every look names the one it is built on. A look links only
+//             to the looks of its own source version. Builds the 1.0.6 looks
+//             and the v1.0.6 baseline; the 1.0.4 looks and baseline come out
+//             byte-for-byte as before.
 // - 1.0.4.0.2 (2026-12-19T16:54:39Z) Skin is versioned: each look names its skin
 //             folder (skin/v<skin version>/) in tools/looks.json, so a new skin
 //             never changes a released look. A look links only to the looks
@@ -15,9 +21,9 @@
 //             v1.0.4 source baseline in v1.0.4/.
 // ----------------------------------------------------------------------------
 // Usage:   node tools/build-looks.js        (npm run build)
-// Reads:   tools/looks.json, upstream/<source file>, skin/v<version>/tiles.css + tiles.js, icon.svg
+// Reads:   tools/looks.json, upstream/<source file of each primary>, skin/v<version>/tiles.css + tiles.js, icon.svg
 // Writes:  <look folder>/shopping_price_checker.html, sw.js, manifest.webmanifest, icon.svg
-//          v1.0.4/ (source baseline, its own storage)
+//          v<primary>/ (source baseline of each primary, its own storage)
 //          releases/shopping_price_checker_tiles_v<version>_<released>.html (first build only)
 // A folder that already exists for a released version is a revision backup:
 // it is rebuilt from the same inputs, so its contents only change if the
@@ -45,10 +51,15 @@ function once(src, find, repl, what) {
   return src.replace(find, () => repl);
 }
 
-// ---- 1. Check the source is the one named in looks.json ----
-const source = rd(CFG.primary.source_file);
-const sum = crypto.createHash('sha256').update(source).digest('hex');
-if (sum !== CFG.primary.source_sha256) throw new Error(`build: ${CFG.primary.source_file} SHA-256 is ${sum}, looks.json says ${CFG.primary.source_sha256}`);
+// ---- 1. Check each source is the one named in looks.json ----
+const SOURCES = {};
+for (const P of CFG.primaries) {
+  const src = rd(P.source_file);
+  const sum = crypto.createHash('sha256').update(src).digest('hex');
+  if (sum !== P.source_sha256) throw new Error(`build: ${P.source_file} SHA-256 is ${sum}, looks.json says ${P.source_sha256}`);
+  SOURCES[P.version] = src;
+}
+const primaryOf = L => { const P = CFG.primaries.find(x => x.version === L.primary); if (!P) throw new Error(`build: look ${L.version} names primary ${L.primary}, which is not in looks.json`); return P; };
 
 // ---- 2. Changes every copy needs: own storage, working baseline links ----
 // storage(): give a copy its own IndexedDB and settings key
@@ -59,9 +70,9 @@ function storage(src, db, key) {
   return src;
 }
 // The source's older baselines live on the source repository's site
-function baselineLinks(src) {
-  src = once(src, 'href="v1.0.3/shopping_price_checker.html"', `href="${SOURCE_SITE}v1.0.3/shopping_price_checker.html"`, 'v1.0.3 link');
-  return once(src, 'href="v1.0.2/shopping_price_checker.html"', `href="${SOURCE_SITE}v1.0.2/shopping_price_checker.html"`, 'v1.0.2 link');
+function baselineLinks(src, P) {
+  for (const v of P.baseline_links) src = once(src, `href="${v}/shopping_price_checker.html"`, `href="${SOURCE_SITE}${v}/shopping_price_checker.html"`, `${v} link`);
+  return src;
 }
 const banner = (title, lines) => `<!--
   ============================================================================
@@ -116,19 +127,20 @@ function manifest(id, name, short, desc, color, stamp) {
 
 // ---- 4. One tile look ----
 function buildLook(L) {
+  const P = primaryOf(L), source = SOURCES[P.version];
   const css = rd(`${L.skin}/tiles.css`), js = rd(`${L.skin}/tiles.js`);
-  // Frozen link list: only looks released by this look's own date
-  const known = CFG.looks.filter(o => o.released <= L.released);
-  const conf = { version: L.version, look: L.look, shortName: L.short_name, primary: CFG.primary.version, themeKey: CFG.storage.theme_key,
-    baselineFolder: CFG.baseline.folder, looks: known.map(({ version, folder, look, short_name }) => ({ version, folder, look, short_name })) };
+  // Frozen link list: only looks of the same source version released by this look's own date
+  const known = CFG.looks.filter(o => o.primary === L.primary && o.released <= L.released);
+  const conf = { version: L.version, look: L.look, shortName: L.short_name, primary: P.version, themeKey: CFG.storage.theme_key,
+    baselineFolder: P.baseline.folder, looks: known.map(({ version, folder, look, short_name }) => ({ version, folder, look, short_name })) };
   if (L.contrast) { conf.contrastKey = CFG.storage.contrast_key; conf.contrastDefault = L.contrast; }
   let h = storage(source, CFG.storage.indexeddb, CFG.storage.settings_key);
-  h = baselineLinks(h);
+  h = baselineLinks(h, P);
   h = once(h, '<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + banner(`FILE START: ${L.released}`, [
     `Shopping Price Tracker — TILES look ${L.version} "${L.short_name}" (brief 1.0.4.1.x)`,
     `File: ${L.folder}/shopping_price_checker.html · built by tools/build-looks.js`,
-    `Source: ${CFG.primary.source_repo} v${CFG.primary.version} (${CFG.primary.source_released}),`,
-    `        ${CFG.primary.source_file}, SHA-256 ${CFG.primary.source_sha256.slice(0, 16)}…`,
+    `Source: ${P.source_repo} v${P.version} (${P.source_released}),`,
+    `        ${P.source_file}, SHA-256 ${P.source_sha256.slice(0, 16)}…`,
     'VERSION HISTORY',
     `- ${L.version} (${L.released}) ${L.description}`,
     'Changes made to the source for this look (application code is untouched):',
@@ -143,7 +155,7 @@ function buildLook(L) {
 try { var t = localStorage.getItem('${CFG.storage.theme_key}'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;${L.contrast ? ` var c = localStorage.getItem('${CFG.storage.contrast_key}') || '${L.contrast}'; if (c === 'high' || (c === 'system' && matchMedia('(prefers-contrast: more)').matches)) document.documentElement.dataset.contrast = 'high';` : ''} } catch (e) {}</script>`, 'title');
   h = once(h, '</style>\n</head>', `</style>\n<style id="tiles-skin">\n${css}</style>\n</head>`, 'end of app style');
   h = once(h, '<h1>🛒 Shopping Price Tracker</h1>', `<h1><button type="button" id="drawerBtn" aria-label="Open the menu" title="Open the menu" aria-controls="menu" aria-expanded="false">☰</button><span class="tiles-title">🛒 Shopping Price Tracker</span> <span class="tiles-badge" title="Tiles look and version">${L.short_name} · ${L.version}</span> <button type="button" id="themeBtn"><span aria-hidden="true">🖥️</span><span class="tl"> System</span></button></h1>`, 'heading');
-  h = once(h, '<div id="footerVersion">Shopping Price Tracker · version 1.0.4</div>', `<div id="footerVersion">Shopping Price Tracker · version ${L.version} (${L.short_name})</div>`, 'footer version');
+  h = once(h, `<div id="footerVersion">Shopping Price Tracker · version ${P.version}</div>`, `<div id="footerVersion">Shopping Price Tracker · version ${L.version} (${L.short_name})</div>`, 'footer version');
   h = once(h, '</script>\n</body>', `</script>\n<script>\nwindow.TILES = ${JSON.stringify(conf)};\n</script>\n<script>\n${js}</script>\n</body>`, 'end of app script');
   h = h.trimEnd() + `\n<!-- FILE END: ${L.released} — ${L.folder}/shopping_price_checker.html tiles ${L.version} (${L.short_name}) · ${COPY} -->\n`;
   wr(`${L.folder}/shopping_price_checker.html`, h);
@@ -156,32 +168,32 @@ try { var t = localStorage.getItem('${CFG.storage.theme_key}'); if (t === 'light
   return h;
 }
 
-// ---- 5. The v1.0.4 source baseline (revision backup of the source app) ----
-function buildBaseline() {
-  const B = CFG.baseline, stamp = CFG.looks[0].released;
+// ---- 5. The source baseline of each primary (revision backup of the source app) ----
+function buildBaseline(P) {
+  const B = P.baseline, stamp = B.released, source = SOURCES[P.version];
   let h = storage(source, B.indexeddb, B.settings_key);
-  h = baselineLinks(h);
+  h = baselineLinks(h, P);
   h = once(h, '<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + banner(`BASELINE COPY — FILE START: ${stamp}`, [
-    `Frozen copy of the source app v${B.version} (${CFG.primary.source_released}), served at /${B.folder}/`,
-    `from ${CFG.primary.source_file}. Only these changes were made:`,
+    `Frozen copy of the source app v${B.version} (${P.source_released}), served at /${B.folder}/`,
+    `from ${P.source_file}. Only these changes were made:`,
     ` - this header and the end comment`,
     ` - its own storage (IndexedDB "${B.indexeddb}", settings key "${B.settings_key}") and offline cache`,
-    ' - title and heading say "v1.0.4 baseline"; baseline links point to the source site',
+    ` - title and heading say "v${B.version} baseline"; baseline links point to the source site`,
   ]), 'file banner');
   h = once(h, '<title>Shopping Price Tracker</title>', `<title>Shopping Price Tracker — v${B.version} baseline</title>`, 'title');
   h = once(h, '<h1>🛒 Shopping Price Tracker</h1>', `<h1>🛒 Shopping Price Tracker <small style="font-size:12px; color:var(--warn)">v${B.version} baseline (no tiles) · <a href="../index.html">all looks</a></small></h1>`, 'heading');
   h = h.trimEnd() + `\n<!-- BASELINE COPY END: ${stamp} · ${COPY} -->\n`;
   wr(`${B.folder}/shopping_price_checker.html`, h);
-  wr(`${B.folder}/sw.js`, sw(B.folder, B.version, B.cache, 'v1.0.4 source baseline', stamp));
+  wr(`${B.folder}/sw.js`, sw(B.folder, B.version, B.cache, `v${B.version} source baseline`, stamp));
   wr(`${B.folder}/manifest.webmanifest`, manifest(`spt-tiles-baseline-${B.version}`, `Price Tracker v${B.version} baseline`, `Tracker ${B.version}`,
     `Shopping Price Tracker v${B.version}, source baseline (no tiles)`, '#1f6feb', stamp));
   wr(`${B.folder}/icon.svg`, rd('icon.svg'));
 }
 
 CFG.looks.forEach(buildLook);
-buildBaseline();
-console.log(`Built ${CFG.looks.length} looks (${CFG.looks.map(l => l.version).join(', ')}) and the ${CFG.baseline.folder} baseline from ${CFG.primary.source_file}`);
+CFG.primaries.forEach(buildBaseline);
+console.log(`Built ${CFG.looks.length} looks (${CFG.looks.map(l => l.version).join(', ')}) and the ${CFG.primaries.map(P => P.baseline.folder).join(', ')} baselines from ${CFG.primaries.map(P => P.source_file).join(', ')}`);
 // ============================================================================
-// FILE END: 2026-12-19T15:21:26Z
+// FILE END: 2026-12-20T00:58:21Z
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // ============================================================================
