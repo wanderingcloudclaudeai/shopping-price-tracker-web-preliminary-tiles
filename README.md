@@ -3,7 +3,11 @@
 
 Tile looks for the [Shopping Price Tracker](https://github.com/wanderingcloudclaudeai/shopping-price-tracker-web-preliminary) app, built on its versions 1.0.6 (newest) and 1.0.4. Every look has the same features as the source version it is built on. The looks only change how it looks and how you move around.
 
-Site (once GitHub Pages is on): `https://wanderingcloudclaudeai.github.io/shopping-price-tracker-web-preliminary-tiles/`. It opens the default look: the **Main app 1.0.6.7.1** (brief 1.7), or the look chosen as default in the app's **App Look and Version** section (Settings). The launcher with one tile per look is at `index.html#looks` (and opens from every look's "All looks" link).
+Main page for users (brief 1.9): `https://wanderingcloudclaudeai.github.io/shopping-price-tracker-web-preliminary-tiles/shopping_price_checker.html`. It is the **Main app 1.0.6.7.1** (brief 1.7), and opens the look chosen as default in the app's **App Look and Version** section (Settings) instead, if one is chosen. Its App Look and Version list is rebuilt with every release, so it always names every look.
+
+Revisions (brief 1.9): `https://wanderingcloudclaudeai.github.io/shopping-price-tracker-web-preliminary-tiles/index.html` (also the site's address with no file name) lists every look and earlier version, each in its own folder with its own `shopping_price_checker.html`, so each one works on its own and can be saved for offline use. The "All looks" button in every look links there.
+
+Looks (brief 1.8): looks 1 to 8 exist for both source versions, each with variation .1 (normal) and .2 (high contrast). No look 9 is made until asked; a new UI change goes on the source version being worked on (now 1.0.6). The build stops on a look number above `max_look` (8) in `tools/looks.json`.
 
 | Version | Look | Folder / address | What it is |
 |---|---|---|---|
@@ -69,7 +73,7 @@ npm run build
 ```bash
 npm test
 ```
-`npm test` runs, on every look, the source app's suite for that look's version: `tests/e2e.test.js` for 1.0.4 (120 checks) and `tests/e2e-1.0.6.test.js` for 1.0.6 (176 checks). Then it runs `tests/tiles.test.js` (1408 checks).
+`npm test` runs, on every look, the source app's suite for that look's version: `tests/e2e.test.js` for 1.0.4 (120 checks) and `tests/e2e-1.0.6.test.js` for 1.0.6 (176 checks). Then it runs `tests/tiles.test.js` (1418 checks).
 
 To redo all this for a new primary version, follow `docs/Tiles-Prompt-Summary_v1.0.6.0.1_2026-12-20T005821Z.md` (brief 1.6).
 
@@ -87,7 +91,8 @@ It also works with `sha256sum -c CHECKSUMS.sha256`. The site has a copy at `…/
 One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions** (not "Deploy from a branch"; see Method B in `docs/GitHub-Pages-Publish-Procedure_2026-12-19T15-03-27Z.md`). After that, every push to `main` that passes the checks is published (`.github/workflows/test-and-pages.yml`).
 
 ## Files
-- `index.html`: launcher
+- `shopping_price_checker.html`: the main page (brief 1.9), built by `tools/build-looks.js` from the default look
+- `index.html`: launcher, every revision (brief 1.9)
 - `starter_v1.0.0.html`, `css/`, `js/`, `archive/`, `.nojekyll`: starter page from PR #1 and its backup
 - `v1.0.6.1.1/` … `v1.0.6.8.2/` and `v1.0.4.1.1/` … `v1.0.4.8.2/`: the looks (built, committed, published)
 - `v1.0.6/`, `v1.0.4/`: source baselines (revision backups)
@@ -104,4 +109,4 @@ Known limits are those of the source app (see its README): cloud backup needs yo
 ## Copyright
 Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 
-<!-- FILE END: 2026-12-20T19:52:54Z · Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic) -->
+<!-- FILE END: 2026-12-20T20:45:23Z · Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic) -->

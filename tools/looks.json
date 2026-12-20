@@ -2,8 +2,9 @@
   "_file_start": "2026-12-19T15:21:26Z",
   "_copyright": "Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)",
   "_about": "Look definitions: the one list that tools/build-looks.js, the tests, index.html and the Pages workflow all read. Version = <primary app version>.<look number>.<variation>. Each look names the source app version it is built on (primary) and its skin folder. Add a new look or variation here, then run npm run build.",
-  "_version": "1.0.6.0.14",
+  "_version": "1.0.6.0.15",
   "_version_history": [
+    "1.0.6.0.15 (2026-12-20T20:45:23Z) Brief 1.9: \"main_page\" (the site's main page shopping_price_checker.html at the root, built from default_look); brief 1.8: look 8 is the last look (\"max_look\": 8) until asked.",
     "1.0.6.0.14 (2026-12-20T19:52:54Z) My tiles on app 1.0.4: looks 1.0.4.8.1 My tiles and 1.0.4.8.2 My tiles, high contrast (\"custom\": true, skin v1.0.4.0.8).",
     "1.0.6.0.13 (2026-12-20T18:55:31Z) Look 8, My tiles (USE CASES 2.9): 1.0.6.8.1 My tiles and 1.0.6.8.2 My tiles, high contrast (\"custom\": true, Large tiles layout, skin v1.0.6.0.8); storage.home_key.",
     "1.0.6.0.12 (2026-12-20T18:14:28Z) Main app on app 1.0.4: looks 1.0.4.7.1 Main app and 1.0.4.7.2 Main app, high contrast (\"main\": true, skin v1.0.4.0.7).",
@@ -74,6 +75,12 @@
     "home_key": "spt_tiles_home"
   },
   "default_look": "v1.0.6.7.1",
+  "main_page": {
+    "_about": "Brief 1.9: the site's main page for users, shopping_price_checker.html at the root. It is the default_look page with <base href> set to that look's folder, so its links, offline cache and manifest are that look's. If the user chose another default in App Look and Version, it opens that look instead. index.html is the launcher of every revision.",
+    "file": "shopping_price_checker.html",
+    "released": "2026-12-20T20:45:23Z"
+  },
+  "max_look": 8,
   "looks": [
     {
       "version": "1.0.4.1.1",
@@ -420,5 +427,5 @@
       "contrast": "high"
     }
   ],
-  "_file_end": "2026-12-20T19:52:54Z"
+  "_file_end": "2026-12-20T20:45:23Z"
 }

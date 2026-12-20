@@ -2,9 +2,17 @@
 // FILE START: 2026-12-19T15:21:26Z
 // tools/build-looks.js — builds every tile look (and the source baseline)
 // from the untouched source app in upstream/
-// Version 1.0.6.0.3
+// Version 1.0.6.0.4
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // VERSION HISTORY
+// - 1.0.6.0.4 (2026-12-20T20:45:23Z) Brief 1.9: also writes the site's main page,
+//             shopping_price_checker.html at the root: the default_look page
+//             (Main app 1.0.6.7.1) with <base href="<its folder>/"> so every link,
+//             the offline cache and the manifest are that look's own; a first
+//             script opens the default chosen in App Look and Version instead,
+//             if it is one of the folders built here. Its App Look and Version
+//             list names every look built now (not frozen). Brief 1.8: a look number
+//             above "max_look" (8) stops the build. Look pages are unchanged.
 // - 1.0.6.0.3 (2026-12-20T18:55:31Z) My tiles look (USE CASES 2.9, 1.0.6.8.1 and 1.0.6.8.2): a look
 //             with "custom": true also gets TILES.custom and homeKey
 //             (storage.home_key), where its Home tile choice and order are
@@ -35,6 +43,7 @@
 // Writes:  <look folder>/shopping_price_checker.html, sw.js, manifest.webmanifest, icon.svg
 //          v<primary>/ (source baseline of each primary, its own storage)
 //          releases/shopping_price_checker_tiles_v<version>_<released>.html (first build only)
+//          shopping_price_checker.html (the site's main page, brief 1.9)
 // A folder that already exists for a released version is a revision backup:
 // it is rebuilt from the same inputs, so its contents only change if the
 // skin or the source changes. Give a changed look a new version number
@@ -213,10 +222,46 @@ function buildBaseline(P) {
   wr(`${B.folder}/icon.svg`, rd('icon.svg'));
 }
 
-CFG.looks.forEach(buildLook);
+// ---- 6. The site's main page (brief 1.9): shopping_price_checker.html at the root ----
+// The default look's page, served from the root with <base href> set to its
+// folder, so "../index.html", the other looks, sw.js and the manifest resolve
+// exactly as in the folder. If the user chose another default (App Look and
+// Version), it opens that one instead; only folders built here are accepted.
+function buildMainPage(pages) {
+  const M = CFG.main_page, D = CFG.looks.find(o => o.folder === CFG.default_look);
+  if (!M || !D) throw new Error('build: looks.json needs main_page and a default_look that is a look folder');
+  const folders = [...CFG.looks.map(o => o.folder), ...CFG.primaries.map(P => P.baseline.folder)];
+  let h = pages[D.version];
+  h = once(h, '<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + banner(`MAIN PAGE — FILE START: ${M.released}`, [
+    `Shopping Price Tracker — the site's main page (brief 1.9), ${M.file} at the root`,
+    `Built by tools/build-looks.js from ${D.folder}/shopping_price_checker.html (${D.short_name} ${D.version}, the default look),`,
+    `with <base href="${D.folder}/">. Opens the default chosen in App Look and Version instead, if one is saved.`,
+    'Every revision has its own folder; index.html lists them all.',
+  ]), 'main page banner');
+  h = once(h, '<head>', `<head>
+<script>/* Brief 1.9: open the default look chosen in App Look and Version (${COPY}) */
+(function () { try { var d = localStorage.getItem('${CFG.storage.default_key}'), ok = ${JSON.stringify(folders)};
+  if (d && d !== '${D.folder}' && ok.indexOf(d) >= 0) location.replace(new URL(d + '/shopping_price_checker.html', location.href).href);
+} catch (e) { /* no storage: stay on the default look */ } })();</script>
+<base href="${D.folder}/">`, 'main page head');
+  // Its App Look and Version list is not frozen: it names every look and baseline built now
+  const m = h.match(/\nwindow\.TILES = (\{.*\});\n/); if (!m) throw new Error('build: main page TILES not found');
+  const conf = JSON.parse(m[1]);
+  conf.allLooks = CFG.looks.map(({ version, folder, look, short_name, primary, contrast }) => ({ version, folder, look, short_name, primary, contrast: contrast || 'normal' }));
+  conf.mainPage = true;
+  h = once(h, m[0], `\nwindow.TILES = ${JSON.stringify(conf)};\n`, 'main page TILES');
+  h = h.trimEnd() + `\n<!-- MAIN PAGE END: ${M.released} — ${M.file} (brief 1.9) = ${D.folder} · ${COPY} -->\n`;
+  wr(M.file, h);
+}
+
+// Brief 1.8: looks stop at look number max_look until a new one is asked for
+CFG.looks.forEach(L => { const n = +L.version.split('.')[3]; if (CFG.max_look && n > CFG.max_look) throw new Error(`build: look ${L.version} is above max_look ${CFG.max_look} (brief 1.8)`); });
+const PAGES = {};
+CFG.looks.forEach(L => { PAGES[L.version] = buildLook(L); });
 CFG.primaries.forEach(buildBaseline);
-console.log(`Built ${CFG.looks.length} looks (${CFG.looks.map(l => l.version).join(', ')}) and the ${CFG.primaries.map(P => P.baseline.folder).join(', ')} baselines from ${CFG.primaries.map(P => P.source_file).join(', ')}`);
+buildMainPage(PAGES);
+console.log(`Built the main page ${CFG.main_page.file} (${CFG.default_look}), ${CFG.looks.length} looks (${CFG.looks.map(l => l.version).join(', ')}) and the ${CFG.primaries.map(P => P.baseline.folder).join(', ')} baselines from ${CFG.primaries.map(P => P.source_file).join(', ')}`);
 // ============================================================================
-// FILE END: 2026-12-20T18:55:31Z
+// FILE END: 2026-12-20T20:45:23Z
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // ============================================================================

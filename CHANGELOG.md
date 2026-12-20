@@ -2,6 +2,17 @@
 # Changelog
 All times are UTC (ISO 8601). Brief = "Shopping-Price-Tracker-Tiles-ProjectSpecifications-Brief-[AlwaysUpdated]". Version = primary app version + look + variation (brief 4.1).
 
+## Site 1.0.6.0.15 — 2026-12-20T20:45:23Z (brief 1.8 and 1.9)
+### Added
+- **Main page `shopping_price_checker.html`** at the site root (brief 1.9): the page for users. It is the Main app 1.0.6.7.1, built by `tools/build-looks.js` with `<base href="v1.0.6.7.1/">`, so its links, offline cache and manifest are that look's own. If a default look is chosen in App Look and Version, it opens that look instead (only folders that exist are accepted).
+- Its App Look and Version list is rebuilt with every release: it names all 32 looks and both earlier versions, so look 8 now shows there too.
+- **Look limit** (brief 1.8): `tools/looks.json` `max_look: 8`; the build stops on a look number above 8 until a new look is asked for. New UI changes go on the source version being worked on (now 1.0.6; the source repository has no newer version).
+### Changed
+- **`index.html` 1.0.6.0.15** is now always the list of revisions (brief 1.9): it no longer opens the default look by itself. "Open the app" goes to the main page.
+- Build 1.0.6.0.4, `tools/looks.json` 1.0.6.0.15 (`main_page`, `max_look`), workflow 1.0.6.0.2 (publishes the main page), tile tests 1.0.6.0.9 (main page and launcher checks).
+### Not changed
+- Every look folder, `releases/` and every skin: rebuilt byte-for-byte identical. No new look version.
+
 ## 1.0.4.8.1 and 1.0.4.8.2 — 2026-12-20T19:52:54Z (My tiles and My tiles, high contrast, app 1.0.4)
 ### Added
 - **1.0.4.8.1 My tiles** (`v1.0.4.8.1/`): look 8 on the source app 1.0.4, the same rules as 1.0.6.8.1 (proposal USE CASES [2.9]). Large tiles layout; **Customise Home** editor with a Show tick box, ↑ and ↓, and drag and drop per screen; **Reset to standard** and **Done**; saved on this device (`spt_tiles_home`).

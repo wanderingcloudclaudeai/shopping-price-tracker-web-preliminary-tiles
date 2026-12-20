@@ -3,8 +3,10 @@
 # Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 # test-and-pages.yml — check the build and checksums, run the browser tests on
 # every push / pull request, and publish the tile looks to GitHub Pages from main.
-# Version 1.0.6.0.1
+# Version 1.0.6.0.2
 # VERSION HISTORY
+# - 1.0.6.0.2 (2026-12-20T20:45:23Z) Brief 1.9: also publishes the main page
+#         shopping_price_checker.html at the root.
 # - 1.0.6.0.1 (2026-12-20T00:58:21Z) Publishes the baseline of every source version in
 #         tools/looks.json "primaries" (v1.0.4 and v1.0.6) with every look folder.
 # - 1.0.4.0.2 (2026-12-19T15:45:00Z) Also publish the starter page from PR #1
@@ -82,7 +84,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp index.html icon.svg CHECKSUMS.sha256 .nojekyll _site/
+          cp index.html shopping_price_checker.html icon.svg CHECKSUMS.sha256 .nojekyll _site/
           # Starter page from PR #1 (version 1.0.0) and its archive copy
           cp starter_v1.0.0.html _site/
           cp -r css js archive _site/
@@ -98,6 +100,6 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 # ============================================================================
-# FILE END: 2026-12-20T00:58:21Z
+# FILE END: 2026-12-20T20:45:23Z
 # Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 # ============================================================================

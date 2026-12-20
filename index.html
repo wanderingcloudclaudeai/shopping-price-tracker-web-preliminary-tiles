@@ -3,9 +3,13 @@
   ============================================================================
   FILE START: 2026-12-19T15:21:26Z
   index.html — launcher for the Shopping Price Tracker tile looks
-  Version 1.0.6.0.14
+  Version 1.0.6.0.15
   Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
   VERSION HISTORY
+  - 1.0.6.0.15 (2026-12-20T20:45:23Z) Brief 1.9: this page is the list of every revision and no longer
+              opens the default look by itself; the site's main page for users is
+              shopping_price_checker.html (built from the Main app, it opens the
+              default chosen in App Look and Version). "Open the app" goes there.
   - 1.0.6.0.14 (2026-12-20T19:52:54Z) Tiles for 1.0.4.8.1 My tiles and 1.0.4.8.2 My tiles, high
               contrast (look 8, app 1.0.4), after Shopping mode in the 1.0.4 group.
   - 1.0.6.0.13 (2026-12-20T18:55:31Z) Tiles for 1.0.6.8.1 My tiles and 1.0.6.8.2 My tiles, high
@@ -50,18 +54,6 @@
 <meta name="copyright" content="Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Shopping Price Tracker — Tiles</title>
-<script>/* Brief 1.7: open the default look (App Look and Version). Shows this page instead for #looks or a link from a look. */
-(function () {
-  var STD = 'v1.0.6.7.1';
-  try {
-    var ref = '';
-    try { ref = document.referrer ? new URL(document.referrer).origin : ''; } catch (e) { ref = ''; }
-    if (location.hash === '#looks' || /[?&]looks\b/.test(location.search) || (ref && ref !== 'null' && ref === location.origin)) return;
-    var d = localStorage.getItem('spt_tiles_default');
-    if (!d || !/^v1\.0\.[46](\.[1-9]\d*\.[1-9]\d*)?$/.test(d)) d = STD;
-    location.replace(d + '/shopping_price_checker.html');
-  } catch (e) { /* no storage: this page stays */ }
-})();</script>
 <script>try { var t = localStorage.getItem('spt_tiles_theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <style>
   :root, html[data-theme="light"] { color-scheme:light; --bg:#eef2f8; --card:#fff; --ink:#172033; --muted:#4f5b70; --shadow:0 4px 14px rgba(15,23,42,.1); }
@@ -86,8 +78,8 @@
 <main>
   <div class="hero"><h1>🛒 Shopping Price Tracker — Tiles</h1>
     <p>Pick a look. Every look has the same features as the source app version it is built on, and all looks share the same data on this device, so you can switch at any time.</p>
-    <p style="margin-top:12px"><a id="openDefault" href="v1.0.6.7.1/shopping_price_checker.html" style="display:inline-block; background:#fff; color:#1d4ed8; font-weight:700; text-decoration:none; border-radius:999px; padding:8px 16px">▶ Open the app: <span id="defaultName">Main app 1.0.6.7.1</span></a>
-      <span style="font-size:13px; opacity:.92">· the site opens this look. Change it in the app: Settings → App Look and Version.</span></p></div>
+    <p style="margin-top:12px"><a id="openDefault" href="shopping_price_checker.html" style="display:inline-block; background:#fff; color:#1d4ed8; font-weight:700; text-decoration:none; border-radius:999px; padding:8px 16px">▶ Open the app: <span id="defaultName">Main app 1.0.6.7.1</span></a>
+      <span style="font-size:13px; opacity:.92">· the main page, <a href="shopping_price_checker.html" style="color:inherit">shopping_price_checker.html</a>, opens this look. Change it in the app: Settings → App Look and Version. Every revision below keeps its own folder.</span></p></div>
   <h2 class="group">Built on app 1.0.6 <span>· newest: OCR receipt scan, product search on History, synonyms</span></h2>
   <div class="grid">
     <a class="look" style="background:#1e40af" href="v1.0.6.7.1/shopping_price_checker.html"><span class="i" aria-hidden="true">🏠</span><b>Main app</b><span>The default: Small tiles, one clean interface, with App Look and Version to pick any look or earlier version and make it the default.</span><small>Version 1.0.6.7.1</small></a>
@@ -136,17 +128,16 @@
     <a href="https://wanderingcloudclaudeai.github.io/shopping-price-tracker-web-preliminary/">source app</a>, use Data → ZIP export and import.
     File checksums: <a href="CHECKSUMS.sha256">CHECKSUMS.sha256</a>.</p>
 </main>
-<script>/* Name the current default look on the "Open the app" button */
+<script>/* Name the current default look on the "Open the app" button (it opens the main page, which opens that look) */
 (function () {
   try {
     var d = localStorage.getItem('spt_tiles_default'), a = document.querySelector('a.look[href="' + d + '/shopping_price_checker.html"]');
     if (!a) return;
-    document.getElementById('openDefault').setAttribute('href', a.getAttribute('href'));
     document.getElementById('defaultName').textContent = a.querySelector('b').textContent + ' ' + a.querySelector('small').textContent.replace('Version ', '');
   } catch (e) { /* keep the standard default */ }
 })();</script>
 <footer><div>Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)</div>
-  <div>Shopping Price Tracker Tiles · launcher 1.0.6.0.14</div></footer>
+  <div>Shopping Price Tracker Tiles · launcher 1.0.6.0.15</div></footer>
 </body>
 </html>
-<!-- FILE END: 2026-12-20T19:52:54Z · Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic) -->
+<!-- FILE END: 2026-12-20T20:45:23Z · Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic) -->

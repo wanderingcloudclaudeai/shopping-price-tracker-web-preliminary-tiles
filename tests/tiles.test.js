@@ -1,10 +1,19 @@
 // ============================================================================
 // FILE START: 2026-12-19T16:54:39Z
 // tests/tiles.test.js — browser tests for the tile skin (every look)
-// Version 1.0.6.0.8
+// Version 1.0.6.0.9
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // Run:  node tests/tiles.test.js        (npm test runs it after the app suite)
 // VERSION HISTORY
+// - 1.0.6.0.9 (2026-12-20T20:45:23Z) Brief 1.9: index.html always shows the launcher (no
+//             redirect) and its "Open the app" goes to the main page; the main
+//             page shopping_price_checker.html at the root is the Main app
+//             (links, sw.js and manifest resolve to its folder, App Look and
+//             Version lists every look), opens the saved default, ignores an
+//             unknown value, has no page errors and has the copyright. Brief 1.8:
+//             no look number above 8. The "opening 1.0.4.1.1 leaves the contrast
+//             choice alone" check waits 250 ms after saving before it navigates
+//             (the saved value was sometimes lost under load).
 // - 1.0.6.0.8 (2026-12-20T18:55:31Z) My tiles (USE CASES 2.9, 1.0.6.8.1 and 1.0.6.8.2): Customise Home
 //             button, editor with one row per screen and focus on its heading,
 //             hiding a tile (menu keeps it, focus stays), ↑ / ↓ (first and last
@@ -194,6 +203,7 @@ function contrastWhite(hex) {
       check('Device: a device asking for more contrast gets high contrast (dark)', await pm.evaluate(() => document.documentElement.dataset.contrast === 'high' && getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() === '#000000'));
       // An older look must not overwrite the contrast choice
       await pm.evaluate(() => localStorage.setItem('spt_tiles_contrast', 'high'));
+      await pm.waitForTimeout(250); // let the saved choice reach storage before leaving the page (it was lost under load)
       await pm.goto(url(`${CFG.looks[0].folder}/shopping_price_checker.html`)); await pm.waitForTimeout(300);
       check('opening 1.0.4.1.1 leaves the contrast choice alone and shows no contrast switch', await pm.evaluate(() => localStorage.getItem('spt_tiles_contrast') === 'high' && !document.querySelector('#contrastBtn') && !document.documentElement.dataset.contrast));
       await mc.close();
@@ -524,18 +534,31 @@ function contrastWhite(hex) {
   check('launcher has no page errors', lerr.length === 0, lerr.join(' | '));
   await lc.close();
 
-  console.log('Main address opens the default look (brief 1.7)');
-  const rc = await browser.newContext(); await block(rc); const r = await rc.newPage();
+  console.log('Main page shopping_price_checker.html and launcher index.html (brief 1.9)');
+  const rc = await browser.newContext(); await block(rc); const r = await rc.newPage(); const rerr = []; r.on('pageerror', e => rerr.push(e.message));
   await r.goto(url('index.html')); await r.waitForTimeout(400);
-  check('the main page opens the Main app by default', r.url().endsWith(`${CFG.default_look}/shopping_price_checker.html`), r.url());
+  check('index.html shows the launcher (no redirect)', r.url().endsWith('/index.html') && await r.locator('a.look').count() > 0, r.url());
+  check('the launcher "Open the app" goes to the main page', (await r.getAttribute('#openDefault', 'href')) === 'shopping_price_checker.html');
+  await r.goto(url(CFG.main_page.file)); await r.waitForTimeout(700);
+  check('the main page stays at the root address', r.url().endsWith('/' + CFG.main_page.file) && !r.url().includes(CFG.default_look + '/'), r.url());
+  const mp = await r.evaluate(() => ({ v: TILES.version, main: TILES.main, mp: TILES.mainPage, n: TILES.allLooks.length, base: document.baseURI, title: document.title }));
+  check('the main page is the Main app (default look)', mp.main === true && mp.mp === true && CFG.looks.find(o => o.folder === CFG.default_look).version === mp.v, JSON.stringify(mp));
+  check('the main page resolves links in the default look folder', mp.base.endsWith(`/${CFG.default_look}/`), mp.base);
+  check('the main page App Look and Version lists every look', mp.n === CFG.looks.length, String(mp.n));
+  check('"All looks" on the main page goes to index.html', await r.evaluate(() => { const a = document.querySelector('a[href^="../index.html"]'); return !!a && new URL(a.href).pathname.endsWith('/index.html') && !new URL(a.href).pathname.includes('/v1.0.'); }));
+  check('every look link on the main page resolves to an existing folder', await r.evaluate(() => [...document.querySelectorAll('a[href^="../v1.0."]')].map(a => new URL(a.href).pathname)).then(ps => ps.length > 0 && ps.every(pn => fs.existsSync(path.join(ROOT, pn.replace(/^.*?\/(v1\.0\.[^/]+\/shopping_price_checker\.html)$/, '$1'))))));
   await r.evaluate(() => localStorage.setItem('spt_tiles_default', 'v1.0.6.3.1'));
-  await r.goto(url('index.html')); await r.waitForTimeout(400);
+  await r.goto(url(CFG.main_page.file)); await r.waitForTimeout(500);
   check('the main page opens the default chosen in App Look and Version', r.url().endsWith('v1.0.6.3.1/shopping_price_checker.html'), r.url());
-  await r.goto(url('index.html') + '#looks'); await r.waitForTimeout(200);
-  check('the launcher "Open the app" button names the chosen default', (await r.textContent('#openDefault')).includes('Side menu 1.0.6.3.1') && (await r.getAttribute('#openDefault', 'href')) === 'v1.0.6.3.1/shopping_price_checker.html');
+  await r.goto(url('index.html')); await r.waitForTimeout(300);
+  check('the launcher names the chosen default and stays', r.url().endsWith('/index.html') && (await r.textContent('#openDefault')).includes('Side menu 1.0.6.3.1'));
   await r.evaluate(() => localStorage.setItem('spt_tiles_default', '../evil'));
-  await r.goto(url('index.html')); await r.waitForTimeout(400);
-  check('an unknown saved value falls back to the Main app', r.url().endsWith(`${CFG.default_look}/shopping_price_checker.html`), r.url());
+  await r.goto(url(CFG.main_page.file)); await r.waitForTimeout(500);
+  check('an unknown saved value keeps the Main app on the main page', r.url().endsWith('/' + CFG.main_page.file), r.url());
+  check('the main page has no page errors', rerr.length === 0, rerr.join(' | '));
+  const mtxt = fs.readFileSync(path.join(ROOT, CFG.main_page.file), 'utf8');
+  check('the main page has the copyright at its start and end', mtxt.slice(0, 700).includes('Copyright ©') && mtxt.slice(-500).includes('Copyright ©'));
+  check('no look number above 8 (brief 1.8)', CFG.looks.every(L => +L.version.split('.')[3] <= 8));
   await rc.close();
 
   console.log('Copyright notices (6.2)');
@@ -548,6 +571,6 @@ function contrastWhite(hex) {
   process.exit(failed ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
 // ============================================================================
-// FILE END: 2026-12-20T18:55:31Z
+// FILE END: 2026-12-20T20:45:23Z
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // ============================================================================
