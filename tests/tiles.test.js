@@ -1,10 +1,18 @@
 // ============================================================================
 // FILE START: 2026-12-19T16:54:39Z
 // tests/tiles.test.js — browser tests for the tile skin (every look)
-// Version 1.0.6.0.4
+// Version 1.0.6.0.5
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // Run:  node tests/tiles.test.js        (npm test runs it after the app suite)
 // VERSION HISTORY
+// - 1.0.6.0.5 (2026-12-20T13:25:14Z) Dashboard look (1.0.6.5.1, 1.0.6.5.2): three chart cards
+//         on Home; with sample records in memory: spent this month equals the
+//         Spending rule (price × packs bought), 6 month bars and labels, value
+//         label on the current month only, change on last month in words, a
+//         table view, a hover tooltip; latest 5 prices newest first; cheapest
+//         store counts; an amount in a currency with no rate is left out and
+//         noted; bars use --bar (ink in high contrast); Open buttons go to their
+//         screen and are not counted as Home tiles; empty state messages.
 // - 1.0.6.0.4 (2026-12-20T04:42:24Z) Bottom bar with high contrast (1.0.6.4.2): 3 px bar edge,
 //         current screen yellow and bold with an 8 px stripe and an outline kept
 //         inside the button, hover by dashed outline only, More bordered, open
@@ -259,6 +267,66 @@ function contrastWhite(hex) {
       check('wide screen: the bar is one row', await p.evaluate(() => new Set([...document.querySelectorAll('#menu button')].map(b => Math.round(b.getBoundingClientRect().top))).size === 1));
       check('Home still has 11 screen tiles', await p.locator('#screen-home [data-go]').count() === 11);
     }
+    if (L.look === 'dash') {
+      const ev = (fn, a) => p.evaluate(fn, a);
+      await p.setViewportSize({ width: 1100, height: 850 }); await p.waitForTimeout(150);
+      await p.click('nav [data-screen=home]'); await p.waitForTimeout(150);
+      // sample records in memory only (never saved), restored afterwards
+      const now = new Date(), ym = d => d.toISOString().slice(0, 7);
+      const m0 = ym(now), m1 = ym(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1))), m9 = ym(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 9, 1)));
+      await ev(([m0, m1, m9]) => {
+        window.__keep = records.slice();
+        const R = (id, product, store_name, date, price, quantity, unit, qty_bought, extra = {}) => ({ id, product, store_name, date, price, quantity, unit, qty_bought, ...extra });
+        records.splice(0, records.length,
+          R('d1', 'Rice', 'Alpha', m0 + '-02', 10, 1, 'kg', 2),           // 20 this month
+          R('d2', 'Rice', 'Beta', m0 + '-03', 12, 1, 'kg', 0),
+          R('d3', 'Milk', 'Beta', m0 + '-04', 6, 1, 'l', 1, { sale_price: 5 }),   // 5 this month (sale price)
+          R('d4', 'Milk', 'Alpha', m0 + '-05', 7, 1, 'l', 0),
+          R('d5', 'Eggs', 'Alpha', m0 + '-06', 20, 12, 'each', 0),
+          R('d6', 'Eggs', 'Gamma', m0 + '-07', 18, 12, 'each', 0),
+          R('d7', 'Bread', 'Gamma', m1 + '-10', 8, 800, 'g', 5),          // 40 last month
+          R('d8', 'Tea', 'Alpha', m0 + '-01', 9, 100, 'g', 1, { currency: 'XYZ' }), // no rate: left out
+          R('d9', 'Oats', 'Beta', m9 + '-01', 4, 500, 'g', 3));          // outside the 6 months
+        show('home');
+      }, [m0, m1, m9]);
+      await p.waitForTimeout(200);
+      const D = await ev(() => {
+        const t = s => (document.querySelector(s) || {}).textContent || '';
+        return { cards: document.querySelectorAll('#screen-home .dash-card').length, big: t('#dashSpend .dash-big'), sub: t('#dashSpend .dash-sub'),
+          bars: document.querySelectorAll('#dashSpend .bar').length, labels: [...document.querySelectorAll('#dashSpend svg text:not(.v)')].map(e => e.textContent),
+          now: t('#dashSpend svg text.now'), vals: [...document.querySelectorAll('#dashSpend svg text.v')].map(e => e.textContent), rows: document.querySelectorAll('#dashSpend details tr').length,
+          latest: [...document.querySelectorAll('#dashLatest li .n')].map(e => e.textContent), latestPrice: t('#dashLatest li .p'),
+          stores: [...document.querySelectorAll('#dashStores .dash-row')].map(r => r.querySelector('.n').textContent + '=' + r.querySelector('.v').textContent),
+          go: document.querySelectorAll('#screen-home [data-go]').length, open: document.querySelectorAll('#screen-home [data-dash-go]').length,
+          aria: (document.querySelector('#dashSpend svg') || { getAttribute: () => '' }).getAttribute('aria-label') };
+      });
+      check('dashboard: three chart cards on Home', D.cards === 3, JSON.stringify(D.cards));
+      check('dashboard: spent this month = price × packs bought, sale price used (TTD 25.00)', D.big === 'TTD 25.00', D.big);
+      check('dashboard: change on last month in words and an arrow', /▼ Down 3[78] % on /.test(D.sub) && D.sub.includes('TTD 40.00'), D.sub);
+      check('dashboard: an amount with no exchange rate is left out and noted', D.sub.includes('1 in other currencies not counted'), D.sub);
+      check('dashboard: 6 month labels, current month in bold, bars only for months with spending', D.labels.length === 6 && D.now === D.labels[5] && D.bars === 2, JSON.stringify(D));
+      check('dashboard: a value label on the current month only', D.vals.length === 1 && D.vals[0] === 'TTD 25.00', JSON.stringify(D.vals));
+      check('dashboard: chart has a text alternative and a table view (6 months)', D.aria.startsWith('Spending, last 6 months') && D.rows === 7, D.aria + ' rows ' + D.rows);
+      check('dashboard: latest 5 prices, newest first, sale price shown', D.latest.join(',') === 'Eggs,Eggs,Milk,Milk,Rice' && D.latestPrice === 'TTD 18.00', JSON.stringify(D.latest) + ' ' + D.latestPrice);
+      check('dashboard: cheapest store counts (lowest price per standard unit)', D.stores.join(',') === 'Beta=2,Gamma=2,Alpha=1', D.stores.join(','));
+      check('dashboard: Open buttons are not counted as Home tiles (still 11)', D.go === 11 && D.open === 3, JSON.stringify([D.go, D.open]));
+      const hit = p.locator('#dashSpend .hit').nth(5); const hb = await hit.boundingBox();
+      await p.mouse.move(hb.x + hb.width / 2, hb.y + hb.height - 6); await p.waitForTimeout(120);
+      const tip = await ev(() => { const t = document.querySelector('#dashSpend .dash-tip'); return getComputedStyle(t).display + '|' + t.textContent; });
+      check('dashboard: hover shows a tooltip with the month and amount', tip.startsWith('block|') && tip.endsWith(': TTD 25.00'), tip);
+      await p.mouse.move(5, 5); await p.waitForTimeout(80);
+      const col = await ev(() => { const cs = getComputedStyle(document.documentElement), b = document.querySelector('#dashSpend .bar'), hb = document.querySelector('#dashStores .hbar');
+        const probe = document.createElement('i'); probe.style.color = cs.getPropertyValue('--bar').trim(); document.body.append(probe); const want = getComputedStyle(probe).color; probe.remove();
+        const ink = document.createElement('i'); ink.style.color = cs.getPropertyValue('--ink').trim(); document.body.append(ink); const inkc = getComputedStyle(ink).color; ink.remove();
+        return { fill: getComputedStyle(b).fill, h: getComputedStyle(hb).backgroundColor, want, ink: inkc, hc: document.documentElement.dataset.contrast === 'high' }; });
+      check('dashboard: bars use the one bar colour (ink in high contrast)', col.fill === col.want && col.h === col.want && (!col.hc || col.want === col.ink), JSON.stringify(col));
+      await p.click('#dashSpend [data-dash-go]'); await p.waitForTimeout(200);
+      check('dashboard: Open goes to its screen', await ev(() => currentScreen === 'spending'));
+      await ev(() => { records.splice(0, records.length); show('home'); }); await p.waitForTimeout(150);
+      const E = await ev(() => [...document.querySelectorAll('#screen-home .dash-empty')].length + '|' + document.querySelectorAll('#dashSpend details').length);
+      check('dashboard: empty state messages and no empty table', E === '3|0', E);
+      await ev(() => { records.splice(0, records.length, ...window.__keep); show('home'); }); await p.waitForTimeout(100);
+    }
     check('no page errors', errs.length === 0, errs.join(' | '));
     await ctx.close();
   }
@@ -305,6 +373,6 @@ function contrastWhite(hex) {
   process.exit(failed ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
 // ============================================================================
-// FILE END: 2026-12-20T04:42:24Z
+// FILE END: 2026-12-20T13:25:14Z
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // ============================================================================

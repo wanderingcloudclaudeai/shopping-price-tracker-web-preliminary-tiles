@@ -2,6 +2,22 @@
 # Changelog
 All times are UTC (ISO 8601). Brief = "Shopping-Price-Tracker-Tiles-ProjectSpecifications-Brief-[AlwaysUpdated]". Version = primary app version + look + variation (brief 4.1).
 
+## 1.0.6.5.1 and 1.0.6.5.2 — 2026-12-20T13:25:14Z (Dashboard and Dashboard, high contrast, app 1.0.6)
+### Added
+- **1.0.6.5.1 Dashboard** (`v1.0.6.5.1/`): a new look 5. Home opens with three chart cards above compact screen tiles:
+  - **Spent this month:** a big figure, the change on last month in words with an arrow, and bars for the last 6 months. It uses the Spending screen's rule: the price (the sale price if any) × packs bought, in the home currency.
+  - **Latest prices:** the 5 newest prices, with store and date.
+  - **Cheapest store:** how many products each store has the lowest price per standard unit for, as bars.
+  - each chart has hover tooltips, a table view and an Open button to its screen
+  - amounts in another currency are converted when a rate is known, otherwise left out and counted in a note
+- **1.0.6.5.2 Dashboard, high contrast** (`v1.0.6.5.2/`): the same look with high contrast on by default. Bars are drawn in the text colour, chart cards have 3 px borders, chart labels are bold, and hover is a dashed outline only.
+- **Skin `v1.0.6.0.5`**, shared by both (released together): skin v1.0.6.0.4 plus the Dashboard look. The bar colour was checked with a palette validator: `#1d4ed8` in light mode, and `#5b8def` in dark mode, because the dark accent `#7aa7ff` was too light for bars.
+- Release copies of both in `releases/`.
+- **Launcher 1.0.6.0.7**: two tiles.
+- **Tile tests 1.0.6.0.5**: 15 dashboard checks, with sample records held in memory only.
+### Not changed
+- Every earlier look folder, `releases/` and the earlier skins: rebuilt byte-for-byte identical.
+
 ## 1.0.4.4.1 and 1.0.4.4.2 — 2026-12-20T05:12:00Z (Bottom bar and Bottom bar, high contrast, app 1.0.4)
 ### Added
 - **1.0.4.4.1** (`v1.0.4.4.1/`): the Bottom bar look on app 1.0.4, matching 1.0.6.4.1. A release copy is in `releases/`.
