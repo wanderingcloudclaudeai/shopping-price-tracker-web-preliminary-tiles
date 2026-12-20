@@ -2,6 +2,18 @@
 # Changelog
 All times are UTC (ISO 8601). Brief = "Shopping-Price-Tracker-Tiles-ProjectSpecifications-Brief-[AlwaysUpdated]". Version = primary app version + look + variation (brief 4.1).
 
+## 1.0.4.7.1 and 1.0.4.7.2 — 2026-12-20T18:14:28Z (Main app and Main app, high contrast, app 1.0.4; brief 1.7)
+### Added
+- **1.0.4.7.1 Main app** (`v1.0.4.7.1/`): look 7 on app 1.0.4, the same as 1.0.6.7.1. Home has the 11 screen tiles and the App Look and Version button. The App Look and Version card lists all 28 looks of both apps and both baselines, each with a radio button to make it the default and an Open link.
+- **1.0.4.7.2 Main app, high contrast** (`v1.0.4.7.2/`): the same with high contrast on by default.
+- Either can be made the default; the site's main page then opens it. The standard default stays the Main app 1.0.6.7.1.
+- **Skin `v1.0.4.0.7`**, shared by both: skin v1.0.4.0.6 plus the main app CSS and script of skin v1.0.6.0.7, copied unchanged. Texts stay those of app 1.0.4.
+- Release copies of both in `releases/`.
+- **Launcher 1.0.6.0.12**: two tiles, first in the app 1.0.4 group.
+- Tests: the main app checks now also run on the two 1.0.4 looks (no new test code).
+### Not changed
+- Every earlier look folder, `releases/`, the earlier skins and the build script: rebuilt byte-for-byte identical. The 1.0.6.7.x list stays frozen at its release, so it does not list 1.0.4.7.x.
+
 ## 1.0.6.7.1 and 1.0.6.7.2 — 2026-12-20T17:27:28Z (Main app and Main app, high contrast, app 1.0.6; brief 1.7)
 The brief (now headed 1.0.6.1.x) adds 1.7: clean up the main app page to one interface, Small tiles, as the default opening page, with a sub section "App Look and Version" where every look, earlier versions included, can be chosen, and a radio button to make one the new default. Look 7 is that main app.
 ### Added
