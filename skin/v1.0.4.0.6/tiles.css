@@ -1,0 +1,486 @@
+/* ============================================================================
+   FILE START: 2026-12-20T15:37:02Z
+   skin/v1.0.4.0.6/tiles.css — tile looks for Shopping Price Tracker (inlined into each
+   look's shopping_price_checker.html by tools/build-looks.js)
+   Version 1.0.4.0.6
+   Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
+   VERSION HISTORY
+   - 1.0.4.0.6 (2026-12-20T15:37:02Z) Shopping mode on app 1.0.4 (1.0.4.6.1 and, with high
+               contrast, 1.0.4.6.2): skin v1.0.4.0.5 plus the Shopping mode rules of
+               skin v1.0.6.0.6, unchanged (bottom bar rules shared with
+               html[data-look="shop"] through :is(), same specificity; bigger text
+               and controls; in-store tiles, Your list card, Keep screen on; high
+               contrast rules). Older looks keep their skins unchanged.
+   - 1.0.4.0.5 (2026-12-20T14:04:26Z) Dashboard look on app 1.0.4 (1.0.4.5.1 and, with
+               high contrast, 1.0.4.5.2): skin v1.0.4.0.4 plus the Dashboard rules
+               of skin v1.0.6.0.5, unchanged (chart cards, one validated bar colour
+               --bar, high contrast ink bars, forced colours). Older looks keep
+               their skins unchanged.
+   - 1.0.4.0.4 (2026-12-20T05:12:00Z) Bottom bar look on app 1.0.4 (1.0.4.4.1 and, with
+               high contrast, 1.0.4.4.2): skin v1.0.4.0.3 plus the bottom bar rules
+               of skin v1.0.6.0.4, unchanged (bar fixed to the bottom, all 12
+               screens on wide screens, 5 plus More on phones, high contrast
+               stripe, outline, inverted open More, 85 % shade, 10 px labels under
+               340 px). Released looks keep their skins unchanged.
+   - 1.0.4.0.3 (2026-12-20T02:36:24Z) High contrast for the side menu look on app 1.0.4
+               (1.0.4.3.2): the same rules as skin v1.0.6.0.2 (1.0.6.3.2): a 3 px
+               side bar edge; hover by a dashed outline only; the current screen
+               keeps its yellow fill, outline and underline and gets an 8 px
+               colour stripe; bold labels; on phones a drawer edge and an 85 %
+               shade. Released looks keep skin/v1.0.4.0.1 and v1.0.4.0.2 unchanged.
+   - 1.0.4.0.2 (2026-12-19T16:54:39Z) High contrast theme (html[data-contrast="high"]),
+               light and dark: black / white, 2–3 px borders, solid colours, no
+               shadows, gradients or see-through layers, underlined links, a 4 px
+               focus ring, tile colours at WCAG AAA (7:1). Used by 1.0.4.1.2.
+               Released looks keep skin/v1.0.4.0.1 unchanged.
+   - 1.0.4.0.1 (2026-12-19T15:21:26Z) First version: light / dark / system
+               themes with more colours, colour-coded screens, and three looks:
+               small tiles (1), large tiles (2), side menu (3).
+   ----------------------------------------------------------------------------
+   HOW IT WORKS
+   - Only adds styles on top of the app's own <style>; no app rule is removed.
+   - html[data-theme="light" | "dark"] forces a theme; no attribute = follow
+     the device (prefers-color-scheme), which is the "System" choice.
+   - html[data-look="small" | "large" | "side" | "bottom" | "dash"] picks the look.
+   - Each screen has a tile colour (--c) set on its menu button, home tile and
+     section. White text on every tile colour is at least 4.5:1 (WCAG AA).
+   ============================================================================ */
+
+/* ---------- Palettes: light (default), dark, and System = device setting ---------- */
+html { color-scheme: light; }
+:root, html[data-theme="light"] {
+  --bg:#eef2f8; --card:#ffffff; --ink:#172033; --muted:#4f5b70; --line:#d3dae6;
+  --accent:#1d4ed8; --good:#15803d; --bad:#b91c1c; --warn:#8a5300; --sale:#c2410c;
+  --shadow:0 1px 2px rgba(15,23,42,.06), 0 4px 14px rgba(15,23,42,.08);
+  --hero:linear-gradient(135deg,#1d4ed8 0%,#6d28d9 55%,#be185d 100%);
+  --soft:#e4eafc;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#0d1220; --card:#161e31; --ink:#e7ecf5; --muted:#a6b1c6; --line:#2c3852;
+  --accent:#7aa7ff; --good:#5fd38a; --bad:#ff8a80; --warn:#f1c45a; --sale:#ff9f5a;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.35);
+  --hero:linear-gradient(135deg,#1e3a8a 0%,#4c1d95 55%,#831843 100%);
+  --soft:#1d2a47;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    color-scheme: dark;
+    --bg:#0d1220; --card:#161e31; --ink:#e7ecf5; --muted:#a6b1c6; --line:#2c3852;
+    --accent:#7aa7ff; --good:#5fd38a; --bad:#ff8a80; --warn:#f1c45a; --sale:#ff9f5a;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.35);
+    --hero:linear-gradient(135deg,#1e3a8a 0%,#4c1d95 55%,#831843 100%);
+    --soft:#1d2a47;
+  }
+}
+
+/* ---------- Screen colours (same in both themes; white text ≥ 4.5:1) ---------- */
+[data-screen="home"], #screen-home         { --c:#b91c1c; }
+[data-screen="add"], #screen-add           { --c:#1d4ed8; }
+[data-screen="receipt"], #screen-receipt   { --c:#6d28d9; }
+[data-screen="records"], #screen-records   { --c:#0f766e; }
+[data-screen="history"], #screen-history   { --c:#c2410c; }
+[data-screen="compare"], #screen-compare   { --c:#be185d; }
+[data-screen="list"], #screen-list         { --c:#15803d; }
+[data-screen="spending"], #screen-spending { --c:#a16207; }
+[data-screen="basket"], #screen-basket     { --c:#86198f; }
+[data-screen="stores"], #screen-stores     { --c:#0369a1; }
+[data-screen="data"], #screen-data         { --c:#475569; }
+[data-screen="settings"], #screen-settings { --c:#4338ca; }
+[data-screen="looks"]                      { --c:#9f1239; }
+
+/* ---------- Shared by every look ---------- */
+header { box-shadow:var(--shadow); border-bottom:0; }
+header h1 { display:flex; align-items:center; gap:10px; padding-right:8px; }
+header h1 .tiles-title { flex:1; min-width:0; }
+.tiles-badge { font-size:11px; font-weight:600; padding:2px 8px; border-radius:999px; background:var(--soft); color:var(--accent); white-space:nowrap; }
+#themeBtn, #contrastBtn, #drawerBtn { min-height:44px; min-width:44px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:12px; font:inherit; font-size:14px; cursor:pointer; padding:6px 10px; white-space:nowrap; }
+#drawerBtn { display:none; }
+.card { border:0; border-radius:16px; box-shadow:var(--shadow); }
+section.screen > .card:first-child { border-top:4px solid var(--c, var(--accent)); }
+.card h2 { color:var(--ink); }
+.btn { border-radius:10px; }
+.btn.primary { background:var(--c, var(--accent)); border-color:var(--c, var(--accent)); }
+input, select, textarea { border-radius:10px; }
+.pill { border-radius:999px; }
+footer.copyright .tiles-line { margin-top:2px; }
+
+/* Home screen (added by skin/tiles.js) */
+.tiles-hero { background:var(--hero); color:#fff; border-radius:18px; padding:18px; margin-bottom:14px; box-shadow:var(--shadow); }
+.tiles-hero h2 { margin:0 0 4px; font-size:20px; color:#fff; }
+.tiles-hero p { margin:0; opacity:.92; font-size:13px; }
+.tiles-hero .stats { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+.tiles-hero .stat { background:rgba(255,255,255,.16); border-radius:12px; padding:6px 12px; font-size:13px; }
+.tiles-hero .stat b { display:block; font-size:18px; }
+.tiles-grid { display:grid; gap:12px; }
+.tile { position:relative; display:flex; flex-direction:column; justify-content:space-between; gap:6px; border:0; border-radius:16px; background:var(--c); color:#fff; cursor:pointer; text-align:left; font:inherit; padding:12px; box-shadow:var(--shadow); transition:transform .12s ease, box-shadow .12s ease; min-height:44px; text-decoration:none; }
+.tile:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(15,23,42,.22); }
+.tile:active { transform:translateY(0) scale(.98); }
+.tile .ti { font-size:26px; line-height:1; }
+.tile .tn { font-weight:700; }
+.tile .td { font-size:12px; opacity:.92; }
+.tile .tv { font-size:12px; font-weight:600; background:rgba(255,255,255,.18); border-radius:999px; padding:2px 8px; align-self:flex-start; }
+.tiles-section-title { font-size:13px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin:18px 2px 8px; }
+
+/* Appearance card in Settings */
+.seg { display:inline-flex; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.seg button { border:0; background:var(--card); color:var(--ink); min-height:44px; padding:6px 14px; font:inherit; cursor:pointer; }
+.seg button[aria-pressed="true"] { background:var(--accent); color:#fff; }
+html[data-theme="dark"] .seg button[aria-pressed="true"] { color:#0d1220; }
+
+/* Menu buttons are coloured tiles in every look */
+nav button { position:relative; }
+nav button .ni { display:inline-flex; align-items:center; justify-content:center; }
+
+/* ============================================================================
+   LOOK 1 — Small tiles (x.x.x.1.v)
+   ============================================================================ */
+html[data-look="small"] nav { gap:6px; padding:6px 10px 10px; }
+html[data-look="small"] nav button { display:inline-flex; align-items:center; gap:6px; background:var(--c); color:#fff; border-radius:12px; border-bottom:0; padding:8px 12px; font-size:13px; font-weight:600; opacity:.88; }
+@media (min-width: 700px) { html[data-look="small"] nav { flex-wrap:wrap; overflow-x:visible; } }
+html[data-look="small"] nav button:hover { opacity:1; }
+html[data-look="small"] nav button[aria-current="page"] { opacity:1; color:#fff; box-shadow:0 0 0 3px var(--card), 0 0 0 5px var(--c); }
+html[data-look="small"] .tiles-grid { grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); }
+html[data-look="small"] .tile { aspect-ratio:1 / 1; align-items:center; justify-content:center; text-align:center; padding:10px; }
+html[data-look="small"] .tile .td, html[data-look="small"] .tile .tv { display:none; }
+html[data-look="small"] .tile .tn { font-size:13px; }
+
+/* ============================================================================
+   LOOK 2 — Large tiles (x.x.x.2.v)
+   ============================================================================ */
+html[data-look="large"] body { font-size:16px; }
+html[data-look="large"] main { max-width:1180px; }
+html[data-look="large"] nav { gap:8px; padding:8px 12px 12px; }
+html[data-look="large"] nav button { flex-direction:column; display:flex; align-items:center; justify-content:center; gap:2px; min-width:92px; min-height:64px; background:var(--card); color:var(--ink); border:2px solid var(--line); border-radius:16px; font-size:13px; font-weight:600; border-bottom-width:2px; }
+html[data-look="large"] nav button .ni { width:30px; height:30px; border-radius:10px; background:var(--c); color:#fff; font-size:16px; }
+html[data-look="large"] nav button[aria-current="page"] { border-color:var(--c); color:var(--ink); background:var(--soft); }
+html[data-look="large"] .tiles-grid { grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+html[data-look="large"] .tile { min-height:150px; padding:18px; border-radius:20px; }
+html[data-look="large"] .tile .ti { font-size:38px; }
+html[data-look="large"] .tile .tn { font-size:19px; }
+html[data-look="large"] .tile .td { font-size:13px; }
+html[data-look="large"] .card { padding:18px; border-radius:20px; }
+html[data-look="large"] .card h2 { font-size:19px; }
+html[data-look="large"] input, html[data-look="large"] select, html[data-look="large"] textarea { min-height:48px; }
+html[data-look="large"] input[type=checkbox] { min-height:22px; }
+html[data-look="large"] .btn { min-height:48px; }
+html[data-look="large"] .btn.small { min-height:40px; }
+
+/* ============================================================================
+   LOOK 3 — Side menu (x.x.x.3.v)
+   ============================================================================ */
+html[data-look="side"] nav { flex-direction:column; overflow-x:visible; overflow-y:auto; gap:4px; padding:12px 10px 24px; position:fixed; left:0; bottom:0; width:232px; background:var(--card); box-shadow:var(--shadow); z-index:6; }
+html[data-look="side"] nav button { display:flex; align-items:center; gap:10px; text-align:left; border-bottom:0; border-radius:12px; color:var(--ink); padding:6px 10px; font-size:14px; }
+html[data-look="side"] nav button .ni { width:32px; height:32px; flex:none; border-radius:10px; background:var(--c); color:#fff; font-size:16px; }
+html[data-look="side"] nav button:hover { background:var(--soft); }
+html[data-look="side"] nav button[aria-current="page"] { background:var(--soft); color:var(--ink); box-shadow:inset 4px 0 0 var(--c); }
+html[data-look="side"] .tiles-grid { grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); }
+html[data-look="side"] .tile { min-height:112px; }
+html[data-look="side"] .tile .tv { display:none; }
+@media (min-width: 900px) {
+  html[data-look="side"] nav { top:var(--hdr, 64px); }
+  html[data-look="side"] main, html[data-look="side"] footer.copyright, html[data-look="side"] #filters { margin-left:232px; }
+  html[data-look="side"] main { max-width:none; padding-left:22px; padding-right:22px; }
+}
+@media (max-width: 899.98px) {
+  html[data-look="side"] #drawerBtn { display:inline-flex; align-items:center; }
+  html[data-look="side"] nav { top:0; width:min(280px, 84vw); transform:translateX(-105%); transition:transform .2s ease; z-index:30; }
+  html[data-look="side"].drawer-open nav { transform:none; }
+  /* header is a stacking context (sticky, z-index 5): lift it above the shade while open */
+  html[data-look="side"].drawer-open header { z-index:40; }
+  html[data-look="side"].drawer-open body::after { content:""; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:25; }
+}
+
+/* ============================================================================
+   LOOK 4 — Bottom bar (x.x.x.4.v)
+   The menu (nav#menu, still inside the header) is fixed to the bottom of the
+   screen. --bb is the height of one bar row. #moreBtn is added by tiles.js
+   next to the menu (outside it, so the app's menu click handler never sees it).
+   ============================================================================ */
+html:is([data-look="bottom"],[data-look="shop"]) { --bb:56px; --safe:env(safe-area-inset-bottom, 0px); }
+html:is([data-look="bottom"],[data-look="shop"]) nav { position:fixed; left:0; right:0; bottom:0; z-index:30; display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:2px; overflow:visible; padding:4px 4px calc(4px + var(--safe)); background:var(--card); border-top:1px solid var(--line); box-shadow:0 -4px 16px rgba(0,0,0,.10); }
+html:is([data-look="bottom"],[data-look="shop"]) nav button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:var(--bb); min-width:0; padding:4px 2px; border:0; border-radius:12px; color:var(--muted); font-size:11px; line-height:1.15; white-space:nowrap; position:relative; }
+html:is([data-look="bottom"],[data-look="shop"]) nav button .ni { width:30px; height:30px; border-radius:10px; background:var(--c); color:#fff; font-size:15px; }
+html:is([data-look="bottom"],[data-look="shop"]) nav button .nl { max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+html:is([data-look="bottom"],[data-look="shop"]) nav button:hover { background:var(--soft); color:var(--ink); }
+html:is([data-look="bottom"],[data-look="shop"]) nav button[aria-current="page"] { background:var(--soft); color:var(--ink); font-weight:700; }
+html:is([data-look="bottom"],[data-look="shop"]) nav button[aria-current="page"]::before { content:""; position:absolute; top:0; left:22%; right:22%; height:4px; border-radius:0 0 4px 4px; background:var(--c); }
+html:is([data-look="bottom"],[data-look="shop"]) #moreBtn { display:none; }
+/* page, footer and messages stay clear of the bar */
+html:is([data-look="bottom"],[data-look="shop"]) main { padding-bottom:calc(var(--bb) + 24px + var(--safe)); }
+html:is([data-look="bottom"],[data-look="shop"]) footer.copyright { padding-bottom:calc(var(--bb) + 30px + var(--safe)); }
+html:is([data-look="bottom"],[data-look="shop"]) #toast { bottom:calc(var(--bb) + 18px + var(--safe)); }
+html:is([data-look="bottom"],[data-look="shop"]) .tiles-grid { grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); }
+html:is([data-look="bottom"],[data-look="shop"]) .tile { min-height:112px; }
+@media (min-width: 900px) {
+  html:is([data-look="bottom"],[data-look="shop"]) nav { padding-left:max(4px, calc((100% - 1180px) / 2)); padding-right:max(4px, calc((100% - 1180px) / 2)); }
+}
+@media (max-width: 899.98px) {
+  html:is([data-look="bottom"],[data-look="shop"]) nav { grid-template-columns:repeat(5, minmax(0,1fr)); padding-right:calc((100% - 8px) / 6 + 4px); }
+  html:is([data-look="bottom"],[data-look="shop"]) nav button.nav-more { display:none; }
+  html:is([data-look="bottom"],[data-look="shop"]) #moreBtn { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; position:fixed; right:4px; bottom:calc(4px + var(--safe)); z-index:31; width:calc((100% - 8px) / 6 - 2px); min-height:var(--bb); padding:4px 2px; border:0; border-radius:12px; background:none; color:var(--muted); font:inherit; font-size:11px; line-height:1.15; cursor:pointer; }
+  html:is([data-look="bottom"],[data-look="shop"]) #moreBtn .ni { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:10px; background:#475569; color:#fff; font-size:18px; font-weight:700; }
+  html:is([data-look="bottom"],[data-look="shop"]) #moreBtn:hover, html:is([data-look="bottom"],[data-look="shop"]).more-open #moreBtn { background:var(--soft); color:var(--ink); }
+  /* the current screen is one of the 7 under More: mark More the same way */
+  html:is([data-look="bottom"],[data-look="shop"]) #moreBtn.has-current { color:var(--ink); font-weight:700; background:var(--soft); }
+  html:is([data-look="bottom"],[data-look="shop"]) #moreBtn.has-current::before { content:""; position:absolute; top:0; left:22%; right:22%; height:4px; border-radius:0 0 4px 4px; background:var(--accent); }
+  /* More open: the 7 other screens in rows above the bar row */
+  /* 7 extra screens fill rows 1-2 (5 columns); the bar row stays the last row */
+  html:is([data-look="bottom"],[data-look="shop"]).more-open nav { grid-template-rows:auto auto auto; }
+  html:is([data-look="bottom"],[data-look="shop"]).more-open nav button.nav-more { display:flex; }
+  html:is([data-look="bottom"],[data-look="shop"]).more-open nav button:not(.nav-more) { grid-row:3; }
+  html:is([data-look="bottom"],[data-look="shop"]).more-open nav { padding-top:10px; border-radius:18px 18px 0 0; }
+  html:is([data-look="bottom"],[data-look="shop"]).more-open header { z-index:40; }
+  html:is([data-look="bottom"],[data-look="shop"]).more-open body::after { content:""; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:25; }
+}
+
+/* ============================================================================
+   LOOK 5 — Dashboard (x.x.x.5.v)
+   Home starts with chart cards (built by tiles.js) above compact tiles. One bar
+   colour (--bar), checked against the card colour in light and dark.
+   ============================================================================ */
+:root, html[data-theme="light"] { --bar:#1d4ed8; }
+html[data-theme="dark"] { --bar:#5b8def; }
+@media (prefers-color-scheme: dark) { html:not([data-theme]) { --bar:#5b8def; } }
+html[data-look="dash"] nav { gap:6px; padding:6px 10px 10px; }
+html[data-look="dash"] nav button { display:inline-flex; align-items:center; gap:6px; background:var(--c); color:#fff; border-radius:12px; border-bottom:0; padding:8px 12px; font-size:13px; font-weight:600; opacity:.88; }
+@media (min-width: 700px) { html[data-look="dash"] nav { flex-wrap:wrap; overflow-x:visible; } }
+html[data-look="dash"] nav button:hover { opacity:1; }
+html[data-look="dash"] nav button[aria-current="page"] { opacity:1; color:#fff; box-shadow:0 0 0 3px var(--card), 0 0 0 5px var(--c); }
+html[data-look="dash"] main { max-width:1180px; }
+html[data-look="dash"] .tiles-grid { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
+html[data-look="dash"] .tile { min-height:96px; }
+html[data-look="dash"] .tile .td { display:none; }
+.dash { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:12px; margin-bottom:14px; }
+.dash-card { position:relative; min-width:0; background:var(--card); color:var(--ink); border-radius:16px; box-shadow:var(--shadow); padding:14px; border-top:4px solid var(--c); }
+.dash-card h3 { margin:0 0 8px; font-size:14px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.dash-go { min-height:32px; padding:4px 10px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); font:inherit; font-size:12px; cursor:pointer; }
+.dash-go:hover { background:var(--soft); }
+.dash-big { font-size:28px; font-weight:800; line-height:1.1; }
+.dash-sub { font-size:12px; color:var(--muted); margin:2px 0 8px; }
+.dash-empty { font-size:13px; color:var(--muted); margin:6px 0; }
+.dash svg { display:block; width:100%; height:auto; overflow:visible; }
+.dash .bar { fill:var(--bar); }
+.dash .base { stroke:var(--line); stroke-width:1; }
+.dash svg text { fill:var(--muted); font-size:10px; font-family:inherit; }
+.dash svg text.v { fill:var(--ink); font-weight:700; }
+.dash svg text.now { fill:var(--ink); font-weight:700; }
+.dash .hit { fill:transparent; }
+.dash .hit:hover { fill:var(--soft); fill-opacity:.55; }
+.dash-tip { position:absolute; left:0; top:0; display:none; pointer-events:none; z-index:3; background:var(--ink); color:var(--bg); font-size:12px; font-weight:600; padding:4px 8px; border-radius:6px; white-space:nowrap; transform:translate(-50%, calc(-100% - 6px)); }
+.dash-list { list-style:none; margin:0; padding:0; }
+.dash-list li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 10px; padding:6px 0; border-top:1px solid var(--line); font-size:13px; }
+.dash-list li:first-child { border-top:0; padding-top:0; }
+.dash-list .n { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dash-list .m { grid-column:1; color:var(--muted); font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dash-list .p { grid-row:1 / span 2; grid-column:2; align-self:center; font-weight:700; text-align:right; }
+.dash-rows { display:grid; gap:8px; }
+.dash-row { display:grid; grid-template-columns:minmax(70px,38%) minmax(0,1fr) auto; align-items:center; gap:8px; font-size:13px; border-radius:6px; }
+.dash-row:hover { background:var(--soft); }
+.dash-row .n { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dash-row .track { height:14px; }
+.dash-row .hbar { display:block; height:14px; min-width:4px; background:var(--bar); border-radius:0 4px 4px 0; }
+.dash-row .v { font-weight:700; font-size:12px; white-space:nowrap; }
+.dash details { margin-top:8px; font-size:12px; }
+.dash summary { cursor:pointer; color:var(--muted); min-height:24px; }
+.dash table { width:100%; border-collapse:collapse; margin-top:4px; }
+.dash th, .dash td { text-align:left; padding:3px 4px; border-bottom:1px solid var(--line); }
+.dash .num { text-align:right; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+/* ============================================================================
+   LOOK 6 — Shopping mode (x.x.x.6.v), USE CASES 2.8
+   For use in the store, one-handed: the bottom bar of look 4 (its rules above
+   are shared with html[data-look="shop"]) with Home, Add, Receipt, List and
+   Compare; bigger text and controls; Home starts with four big in-store tiles,
+   then "Your list" (tick items off as you shop), then the other screens.
+   ============================================================================ */
+html[data-look="shop"] { --bb:64px; }
+html[data-look="shop"] body { font-size:17px; }
+html[data-look="shop"] main { max-width:1180px; }
+html[data-look="shop"] nav button .ni, html[data-look="shop"] #moreBtn .ni { width:34px; height:34px; font-size:17px; }
+html[data-look="shop"] input, html[data-look="shop"] select, html[data-look="shop"] textarea { min-height:52px; }
+html[data-look="shop"] input[type=checkbox] { width:26px; height:26px; min-height:26px; }
+html[data-look="shop"] .btn { min-height:52px; }
+html[data-look="shop"] .btn.small { min-height:44px; }
+html[data-look="shop"] .card h2 { font-size:19px; }
+html[data-look="shop"] .shop-tools { display:flex; justify-content:flex-end; margin:-4px 0 12px; }
+html[data-look="shop"] .shop-awake { min-height:44px; padding:6px 14px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+html[data-look="shop"] .shop-awake:hover { background:var(--soft); }
+html[data-look="shop"] .shop-awake[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+html[data-look="shop"][data-theme="dark"] .shop-awake[aria-pressed="true"] { color:#0d1220; }
+@media (prefers-color-scheme: dark) { html[data-look="shop"]:not([data-theme]) .shop-awake[aria-pressed="true"] { color:#0d1220; } }
+html[data-look="shop"] .tiles-grid.shop-store { grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; margin-bottom:14px; }
+html[data-look="shop"] .tile.shop-big { min-height:170px; padding:18px; border-radius:20px; }
+html[data-look="shop"] .tile.shop-big .ti { font-size:46px; }
+html[data-look="shop"] .tile.shop-big .tn { font-size:22px; }
+html[data-look="shop"] .tile.shop-big .td { font-size:14px; }
+html[data-look="shop"] .tile.shop-big .tv { font-size:13px; }
+html[data-look="shop"] .tiles-grid.shop-more { grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); }
+html[data-look="shop"] .shop-more .tile { min-height:96px; }
+html[data-look="shop"] .shop-more .tile .td { display:none; }
+html[data-look="shop"] .shop-card { background:var(--card); color:var(--ink); border-radius:16px; box-shadow:var(--shadow); padding:14px 16px; border-top:4px solid var(--c); margin-bottom:4px; }
+html[data-look="shop"] .shop-card h3 { margin:0 0 2px; font-size:18px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+html[data-look="shop"] .shop-card .dash-go { min-height:44px; padding:6px 16px; font-size:14px; }
+html[data-look="shop"] .shop-sub { font-size:14px; color:var(--muted); margin:2px 0 8px; }
+html[data-look="shop"] .shop-items { list-style:none; margin:0; padding:0; }
+html[data-look="shop"] .shop-row { margin:0; font-size:17px; font-weight:400; color:var(--ink); text-transform:none; letter-spacing:normal; display:grid; grid-template-columns:28px minmax(0,1fr); align-items:center; gap:0 12px; min-height:56px; padding:6px 0; border-top:1px solid var(--line); cursor:pointer; }
+html[data-look="shop"] .shop-items li:first-child .shop-row { border-top:0; }
+html[data-look="shop"] .shop-row input[type=checkbox] { grid-row:1 / span 2; width:28px; height:28px; min-height:28px; margin:0; accent-color:var(--c); cursor:pointer; }
+html[data-look="shop"] .shop-row .sn { font-weight:700; overflow-wrap:anywhere; }
+html[data-look="shop"] .shop-row .sq { font-weight:400; color:var(--muted); }
+html[data-look="shop"] .shop-row .sb { grid-column:2; font-size:14px; color:var(--muted); }
+html[data-look="shop"] .shop-row.done .sn { text-decoration:line-through; color:var(--muted); font-weight:400; }
+html[data-look="shop"] .shop-row:hover { background:var(--soft); border-radius:8px; }
+@media (max-width: 700px) { html[data-look="shop"] .tiles-grid.shop-store { grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; } html[data-look="shop"] .tile.shop-big { min-height:140px; padding:14px; } html[data-look="shop"] .tile.shop-big .ti { font-size:40px; } html[data-look="shop"] .tile.shop-big .tn { font-size:19px; } }
+@media (max-width: 600px) { html[data-look="shop"] .tiles-hero { padding:12px 14px; } html[data-look="shop"] .tiles-hero .stats { display:none; } }
+@media (max-width: 420px) { html[data-look="shop"] .tile.shop-big .td { display:none; } }
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  header h1 { font-size:16px; gap:6px; }
+  .tiles-badge, #themeBtn .tl, #contrastBtn .tl { display:none; }
+  html[data-look="side"] .tiles-grid, html[data-look="large"] .tiles-grid { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
+  html[data-look="large"] .tile { min-height:130px; padding:14px; }
+  html[data-look="large"] .tile .tn { font-size:16px; }
+}
+
+/* ============================================================================
+   HIGH CONTRAST THEME (1.0.4.0.2) — html[data-contrast="high"]
+   Light: black on white. Dark (Dark theme, or System on a dark device):
+   white on black. Text contrast is 21:1 for body text and at least 7:1
+   (WCAG AAA) everywhere else; borders and focus rings are solid.
+   ============================================================================ */
+html[data-contrast="high"] {
+  color-scheme: light;
+  --bg:#ffffff; --card:#ffffff; --ink:#000000; --muted:#000000; --line:#000000;
+  --accent:#0000c8; --good:#005a1e; --bad:#9b0000; --warn:#5a3800; --sale:#8a2a00;
+  --shadow:none; --hero:#000000; --soft:#ffff00; --focus:#000000; --ring:#ffbf00;
+  --tile-border:#000000;
+}
+html[data-contrast="high"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#000000; --card:#000000; --ink:#ffffff; --muted:#ffffff; --line:#ffffff;
+  --accent:#ffff00; --good:#6bff8f; --bad:#ff9a9a; --warn:#ffd84d; --sale:#ffb366;
+  --hero:#000000; --soft:#333300; --focus:#ffff00; --ring:#ffff00; --tile-border:#ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-contrast="high"]:not([data-theme]) {
+    color-scheme: dark;
+    --bg:#000000; --card:#000000; --ink:#ffffff; --muted:#ffffff; --line:#ffffff;
+    --accent:#ffff00; --good:#6bff8f; --bad:#ff9a9a; --warn:#ffd84d; --sale:#ffb366;
+    --hero:#000000; --soft:#333300; --focus:#ffff00; --ring:#ffff00; --tile-border:#ffffff;
+  }
+}
+/* Screen colours at 7:1 or more with white text (AAA) */
+html[data-contrast="high"] [data-screen="home"], html[data-contrast="high"] #screen-home         { --c:#8f1111; }
+html[data-contrast="high"] [data-screen="add"], html[data-contrast="high"] #screen-add           { --c:#1a3a9e; }
+html[data-contrast="high"] [data-screen="receipt"], html[data-contrast="high"] #screen-receipt   { --c:#5b21b6; }
+html[data-contrast="high"] [data-screen="records"], html[data-contrast="high"] #screen-records   { --c:#0b4f4a; }
+html[data-contrast="high"] [data-screen="history"], html[data-contrast="high"] #screen-history   { --c:#8a2c06; }
+html[data-contrast="high"] [data-screen="compare"], html[data-contrast="high"] #screen-compare   { --c:#8e1146; }
+html[data-contrast="high"] [data-screen="list"], html[data-contrast="high"] #screen-list         { --c:#0d5228; }
+html[data-contrast="high"] [data-screen="spending"], html[data-contrast="high"] #screen-spending { --c:#6b4005; }
+html[data-contrast="high"] [data-screen="basket"], html[data-contrast="high"] #screen-basket     { --c:#701470; }
+html[data-contrast="high"] [data-screen="stores"], html[data-contrast="high"] #screen-stores     { --c:#044a72; }
+html[data-contrast="high"] [data-screen="data"], html[data-contrast="high"] #screen-data         { --c:#2f3a48; }
+html[data-contrast="high"] [data-screen="settings"], html[data-contrast="high"] #screen-settings { --c:#3525a0; }
+html[data-contrast="high"] [data-screen="looks"]                                                 { --c:#7a0e2c; }
+
+/* Solid surfaces: no shadows, gradients or see-through layers */
+html[data-contrast="high"] *, html[data-contrast="high"] *::before, html[data-contrast="high"] *::after { box-shadow:none !important; text-shadow:none !important; }
+html[data-contrast="high"] body { font-weight:500; }
+html[data-contrast="high"] header { border-bottom:3px solid var(--ink); }
+html[data-contrast="high"] .card { border:2px solid var(--ink); }
+html[data-contrast="high"] section.screen > .card:first-child { border-top:8px solid var(--c, var(--ink)); }
+html[data-contrast="high"] .card h3 { color:var(--ink); border-top:2px solid var(--ink); }
+html[data-contrast="high"] label, html[data-contrast="high"] .muted, html[data-contrast="high"] th { color:var(--ink); }
+html[data-contrast="high"] input, html[data-contrast="high"] select, html[data-contrast="high"] textarea { border:2px solid var(--ink); background:var(--card); color:var(--ink); }
+html[data-contrast="high"] input::placeholder, html[data-contrast="high"] textarea::placeholder { color:var(--ink); opacity:.75; }
+html[data-contrast="high"] input[readonly] { opacity:1; border-style:dashed; }
+html[data-contrast="high"] .btn, html[data-contrast="high"] #themeBtn, html[data-contrast="high"] #contrastBtn, html[data-contrast="high"] #drawerBtn { border:2px solid var(--ink); font-weight:700; }
+html[data-contrast="high"] .btn.primary { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+html[data-contrast="high"] .btn.danger { border-width:3px; }
+html[data-contrast="high"] .btn:disabled { opacity:1; border-style:dashed; text-decoration:line-through; }
+html[data-contrast="high"] a { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+html[data-contrast="high"] a.tile { color:#ffffff; text-decoration:none; }
+html[data-contrast="high"] a.tile .tn { text-decoration:underline; text-underline-offset:3px; }
+html[data-contrast="high"] th, html[data-contrast="high"] td { border-bottom:1px solid var(--ink); }
+html[data-contrast="high"] .pill { border-width:2px; font-weight:700; }
+html[data-contrast="high"] .tiles-badge { background:var(--card); color:var(--ink); border:2px solid var(--ink); }
+html[data-contrast="high"] :focus-visible { outline:4px solid var(--focus); outline-offset:2px; box-shadow:0 0 0 8px var(--ring) !important; }
+html[data-contrast="high"] dialog { border:3px solid var(--ink); }
+html[data-contrast="high"] dialog::backdrop { background:rgba(0,0,0,.85); }
+html[data-contrast="high"] #toast { border:2px solid var(--bg); }
+html[data-contrast="high"] footer.copyright { color:var(--ink); border-top:2px solid var(--ink); }
+
+/* Home: solid hero and tiles with a visible edge */
+html[data-contrast="high"] .tiles-hero { background:var(--hero); border:3px solid var(--tile-border); }
+html[data-contrast="high"] .tiles-hero .stat { background:#000000; border:2px solid #ffffff; }
+html[data-contrast="high"] .tiles-section-title { color:var(--ink); }
+html[data-contrast="high"] .tile { border:3px solid var(--tile-border); }
+html[data-contrast="high"] .tile:hover, html[data-contrast="high"] .tile:active { transform:none; outline:3px solid var(--ink); outline-offset:2px; }
+html[data-contrast="high"] .tile .td, html[data-contrast="high"] .tile .tv { opacity:1; }
+html[data-contrast="high"] .tile .tv { background:#000000; border:1px solid #ffffff; }
+
+/* Menu tiles: full opacity; the current screen is shown by shape, not colour only */
+html[data-contrast="high"] nav button { opacity:1 !important; border:2px solid var(--tile-border) !important; }
+html[data-contrast="high"] nav button[aria-current="page"] { outline:4px solid var(--ink); outline-offset:2px; text-decoration:underline; text-underline-offset:3px; }
+html[data-contrast="high"] .seg { border:2px solid var(--ink); }
+html[data-contrast="high"] .seg button[aria-pressed="true"] { background:var(--ink); color:var(--bg); text-decoration:underline; }
+
+/* Side menu look (1.0.4.0.3, same rules as 1.0.6.0.2): edge, hover, current screen, drawer shade */
+html[data-contrast="high"][data-look="side"] nav { background:var(--bg); border-right:3px solid var(--ink); }
+html[data-contrast="high"][data-look="side"] nav button { background:var(--card); color:var(--ink); font-size:15px; font-weight:600; }
+html[data-contrast="high"][data-look="side"] nav button:hover:not([aria-current="page"]) { background:var(--card); outline:3px dashed var(--ink); outline-offset:-5px; }
+html[data-contrast="high"][data-look="side"] nav button[aria-current="page"] { background:var(--soft); color:var(--ink); font-weight:800; border-left:8px solid var(--c) !important; outline-offset:-2px; }
+@media (max-width: 899.98px) {
+  html[data-contrast="high"][data-look="side"].drawer-open body::after { background:rgba(0,0,0,.85); }
+  html[data-contrast="high"][data-look="side"].drawer-open nav { border-right:3px solid var(--ink); border-bottom:3px solid var(--ink); }
+}
+
+/* Windows "contrast themes" and other forced colours: let the system colours win */
+@media (forced-colors: active) {
+  .tile, nav button, .tiles-hero, .card { border:2px solid CanvasText; forced-color-adjust:auto; }
+  nav button[aria-current="page"], .seg button[aria-pressed="true"] { outline:3px solid Highlight; }
+}
+
+/* Bottom bar look (1.0.4.0.4, same rules as 1.0.6.0.4) */
+html[data-contrast="high"]:is([data-look="bottom"],[data-look="shop"]) nav { background:var(--bg); border-top:3px solid var(--ink); box-shadow:none; }
+html[data-contrast="high"]:is([data-look="bottom"],[data-look="shop"]) nav button, html[data-contrast="high"]:is([data-look="bottom"],[data-look="shop"]) #moreBtn { color:var(--ink); font-weight:600; }
+html[data-contrast="high"]:is([data-look="bottom"],[data-look="shop"]) nav button:hover:not([aria-current="page"]) { background:var(--card); outline:3px dashed var(--ink); outline-offset:-5px; }
+html[data-contrast="high"]:is([data-look="bottom"],[data-look="shop"]).more-open body::after { background:rgba(0,0,0,.85); }
+@media (min-width: 900px) { html[data-contrast="high"]:is([data-look="bottom"],[data-look="shop"]) nav button { font-size:12px; } }
+@media (max-width: 340px) { html:is([data-look="bottom"],[data-look="shop"]) nav button, html:is([data-look="bottom"],[data-look="shop"]) #moreBtn { font-size:10px; letter-spacing:-.03em; padding-left:0; padding-right:0; } }
+html[data-contrast="high"]:is([data-look="bottom"],[data-look="shop"]) nav button[aria-current="page"] { background:var(--soft); color:var(--ink); font-weight:800; border-top:8px solid var(--c) !important; outline-offset:-2px; }
+html[data-contrast="high"]:is([data-look="bottom"],[data-look="shop"]) nav button[aria-current="page"]::before, html[data-contrast="high"]:is([data-look="bottom"],[data-look="shop"]) #moreBtn::before { display:none; }
+html[data-contrast="high"]:is([data-look="bottom"],[data-look="shop"]) #moreBtn { border:2px solid var(--tile-border); }
+html[data-contrast="high"]:is([data-look="bottom"],[data-look="shop"]) #moreBtn:hover { background:var(--card); outline:3px dashed var(--ink); outline-offset:-5px; }
+html[data-contrast="high"]:is([data-look="bottom"],[data-look="shop"]) #moreBtn.has-current { background:var(--soft); color:var(--ink); font-weight:800; border-top:8px solid var(--ink); outline:4px solid var(--ink); outline-offset:-2px; text-decoration:underline; text-underline-offset:3px; }
+html[data-contrast="high"]:is([data-look="bottom"],[data-look="shop"]).more-open #moreBtn, html[data-contrast="high"]:is([data-look="bottom"],[data-look="shop"]).more-open #moreBtn:hover { background:var(--ink); color:var(--bg); outline:none; border-top-width:2px; text-decoration:none; }
+html[data-contrast="high"]:is([data-look="bottom"],[data-look="shop"]).more-open #moreBtn .ni { background:var(--bg); color:var(--ink); }
+/* Dashboard look (1.0.4.0.5, same rules as 1.0.6.0.5): ink bars, solid card borders, no see-through hover */
+html[data-contrast="high"] { --bar:var(--ink); }
+html[data-contrast="high"] .dash-card { border:3px solid var(--tile-border); border-top:8px solid var(--tile-border); box-shadow:none; }
+html[data-contrast="high"] .dash-go { border:2px solid var(--ink); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+html[data-contrast="high"] .dash-go:hover { outline:3px dashed var(--ink); outline-offset:-5px; background:var(--card); }
+html[data-contrast="high"] .dash .hit:hover { fill:none; stroke:var(--ink); stroke-width:2; stroke-dasharray:4 3; }
+html[data-contrast="high"] .dash-row:hover { background:none; outline:2px dashed var(--ink); }
+html[data-contrast="high"] .dash svg text, html[data-contrast="high"] .dash-sub, html[data-contrast="high"] .dash-list .m, html[data-contrast="high"] .dash summary, html[data-contrast="high"] .dash-empty { fill:var(--ink); color:var(--ink); }
+html[data-contrast="high"] .dash svg text { font-size:11px; font-weight:600; }
+html[data-contrast="high"] .dash .base, html[data-contrast="high"] .dash-list li, html[data-contrast="high"] .dash th, html[data-contrast="high"] .dash td { stroke:var(--ink); border-color:var(--ink); }
+@media (forced-colors: active) { .dash .bar { fill:CanvasText; } .dash-row .hbar { forced-color-adjust:none; background:CanvasText; } .dash svg text { fill:CanvasText; } }
+/* Shopping mode (1.0.4.0.6, same rules as 1.0.6.0.6): solid list card, ink text, no see-through hover */
+html[data-contrast="high"] .shop-card { border:3px solid var(--tile-border); border-top:8px solid var(--tile-border); box-shadow:none; }
+html[data-contrast="high"] .shop-sub, html[data-contrast="high"] .shop-row .sq, html[data-contrast="high"] .shop-row .sb, html[data-contrast="high"] .shop-row.done .sn { color:var(--ink); }
+html[data-contrast="high"] .shop-row { border-top:2px solid var(--ink); }
+html[data-contrast="high"] .shop-row input[type=checkbox] { accent-color:var(--ink); outline:2px solid var(--ink); outline-offset:1px; }
+html[data-contrast="high"] .shop-row:hover { background:none; outline:2px dashed var(--ink); outline-offset:-2px; }
+html[data-contrast="high"] .shop-awake { border:2px solid var(--ink); }
+html[data-contrast="high"] .shop-awake:hover { background:var(--card); outline:3px dashed var(--ink); outline-offset:-5px; }
+html[data-contrast="high"] .shop-awake[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:var(--bg); }
+@media (prefers-reduced-motion: reduce) { .tile, html[data-look="side"] nav { transition:none; } }
+/* ============================================================================
+   FILE END: 2026-12-20T15:37:02Z
+   Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
+   ============================================================================ */

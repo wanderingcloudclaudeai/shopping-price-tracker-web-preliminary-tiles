@@ -2,8 +2,9 @@
   "_file_start": "2026-12-19T15:21:26Z",
   "_copyright": "Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)",
   "_about": "Look definitions: the one list that tools/build-looks.js, the tests, index.html and the Pages workflow all read. Version = <primary app version>.<look number>.<variation>. Each look names the source app version it is built on (primary) and its skin folder. Add a new look or variation here, then run npm run build.",
-  "_version": "1.0.6.0.9",
+  "_version": "1.0.6.0.10",
   "_version_history": [
+    "1.0.6.0.10 (2026-12-20T15:37:02Z) Look 6, Shopping mode, on app 1.0.4: 1.0.4.6.1 (Shopping mode) and 1.0.4.6.2 (Shopping mode, high contrast), both using the new skin v1.0.4.0.6 (v1.0.4.0.5 plus the Shopping mode look of v1.0.6.0.6).",
     "1.0.6.0.9 (2026-12-20T14:41:43Z) Look 6, Shopping mode (USE CASES 2.8), on app 1.0.6: 1.0.6.6.1 (Shopping mode) and 1.0.6.6.2 (Shopping mode, high contrast), both using the new skin v1.0.6.0.6 (v1.0.6.0.5 plus the Shopping mode look).",
     "1.0.6.0.8 (2026-12-20T14:04:26Z) Look 5, Dashboard, on app 1.0.4: 1.0.4.5.1 (Dashboard) and 1.0.4.5.2 (Dashboard, high contrast), both using the new skin v1.0.4.0.5 (v1.0.4.0.4 plus the Dashboard look of v1.0.6.0.5).",
     "1.0.6.0.7 (2026-12-20T13:25:14Z) Look 5, Dashboard, on app 1.0.6: 1.0.6.5.1 (Dashboard) and 1.0.6.5.2 (Dashboard, high contrast), both using the new skin v1.0.6.0.5 (v1.0.6.0.4 plus the Dashboard look).",
@@ -257,6 +258,27 @@
       "contrast": "high"
     },
     {
+      "version": "1.0.4.6.1",
+      "folder": "v1.0.4.6.1",
+      "look": "shop",
+      "short_name": "Shopping mode",
+      "description": "Shopping mode, for use in the store with one hand: a phone-style bar at the bottom with Home, Add, Receipt, List and Compare (More opens the other 7 screens; on wide screens all 12 fit in the bar). Home starts with four big in-store tiles (Receipt, Add, List, Compare), then Your list: what is left to buy, each with its cheapest store and price, ticked off right there as you shop (saved like the List screen). The other screens follow as compact tiles. Bigger text (17 px) and controls (52 px), 26 px tick boxes, and a Keep screen on button where the browser supports it. Light / dark / system themes. Built on the source app 1.0.4 (same rules as 1.0.6.6.1).",
+      "released": "2026-12-20T15:37:02Z",
+      "primary": "1.0.4",
+      "skin": "skin/v1.0.4.0.6"
+    },
+    {
+      "version": "1.0.4.6.2",
+      "folder": "v1.0.4.6.2",
+      "look": "shop",
+      "short_name": "Shopping mode, high contrast",
+      "description": "Shopping mode (1.0.4.6.1) with the high contrast theme on by default: black on white (or white on black in dark mode), thick borders, solid colours, no shadows or see-through layers, underlined links and a heavy focus ring. The bar has a 3 px top edge and the current screen is yellow with an 8 px stripe; the list card has 3 px borders, ink text, outlined tick boxes and a dashed outline on hover; Keep screen on is shown inverted when on. Tile colours reach WCAG AAA (7:1). Contrast switch: High / Normal / Device. Built on the source app 1.0.4 (same rules as 1.0.6.6.2).",
+      "released": "2026-12-20T15:37:02Z",
+      "primary": "1.0.4",
+      "skin": "skin/v1.0.4.0.6",
+      "contrast": "high"
+    },
+    {
       "version": "1.0.6.5.1",
       "folder": "v1.0.6.5.1",
       "look": "dash",
@@ -299,5 +321,5 @@
       "contrast": "high"
     }
   ],
-  "_file_end": "2026-12-20T14:41:43Z"
+  "_file_end": "2026-12-20T15:37:02Z"
 }
