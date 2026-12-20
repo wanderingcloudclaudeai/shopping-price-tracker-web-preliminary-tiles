@@ -1,5 +1,5 @@
-# FILE START: 2026-12-20T13:41:16Z
-# CHECKSUMS.sha256 — SHA-256 of every file in the repository (148 files)
+# FILE START: 2026-12-20T14:15:51Z
+# CHECKSUMS.sha256 — SHA-256 of every file in the repository (160 files)
 # Check: sha256sum -c CHECKSUMS.sha256   or   npm run checksums:check
 # Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 27bce4182792b902c284c2622cc8338678e0e9762b92f6329735a7c98352c613  .github/workflows/test-and-pages.yml
@@ -8,7 +8,7 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  .nojekyll
 c4b1bcd5bdc8c07e138f2984da5270fc12022a70f8232960c39b66716a5953e9  archive/app_v1.0.0_2026-12-19T15-06-16Z.js
 51374be372d4504b1742279938eeec25d39d54e85dd7f6ad8eb137bc10832c4f  archive/index_v1.0.0_2026-12-19T15-06-16Z.html
 b921cc84e039303254f39f9ffccf708202c8d18a0793b5c86e58ff3b9592f4be  archive/style_v1.0.0_2026-12-19T15-06-16Z.css
-1ecd8f36985131a76f9e3df6406e164d2b2e66f7fd46de2882df5aeb41a2abf9  CHANGELOG.md
+45aea7a523e7eccf954cf84594485c4e4809359512e5acc44c5104712b22f9f6  CHANGELOG.md
 b921cc84e039303254f39f9ffccf708202c8d18a0793b5c86e58ff3b9592f4be  css/style.css
 5ce98791ee186dbe92086b47f7cb1f3cbc13bc7a5f672148d370a87a67899b03  docs/Brief-Proposals_v1.0.4.0.1_2026-12-19T152126Z.md
 2dbed66d72f4409e0633a504ce33d9ad869cbbe4eb316a14229557a1250b86a5  docs/Brief-Proposals_v1.0.6.0.1_2026-12-20T005821Z.md
@@ -16,14 +16,14 @@ e3930e44923195c10522a20996f4191d5a5250d6a619d5f4c1179601b66eaf8d  docs/GitHub-Pa
 eea9a499b6c87d222cd49d071bfad7a092b56da336f6be0624e285c72bf21ec1  docs/Tiles-Prompt-Summary_v1.0.4.0.1_2026-12-19T152126Z.md
 3fbfd5146263c9980dd26716b292901a8bae160f58a7c428d8518ea6cdea19ba  docs/Tiles-Prompt-Summary_v1.0.4.0.2_2026-12-19T165439Z.md
 e4b3ad79861c790c02f708098ff2e3d2e26de7333e0d2a08f8aa5daec4af25d3  docs/Tiles-Prompt-Summary_v1.0.6.0.1_2026-12-20T005821Z.md
-5db4c77c7dbacbe64aacea156859f3080eb3dd73a05d4182a3024241741b0bb2  docs/tiles-versions-log.csv
-f6e3b62645c032b8759fc217b07b61401617becd6667b34bc90022371ff388d3  docs/Tiles-Versions-Log.md
+f16521b43f88d3afcd502c7fde85636d94025e0a94ab9d3c639aac42f47d116c  docs/tiles-versions-log.csv
+a962088e251efe464b201bb92fe748e91949d94d0af7b54ff3c3696ebe301a70  docs/Tiles-Versions-Log.md
 6494fb2a85eb7dd72724ca39dac460402a3b4cd8cd1de8236d88663b2b5371c2  icon.svg
-0d33f85590597f11a2b7c2bfd3f95f27e7de33b3f7fad1502e1b693c9f41b3a4  index.html
+fd47daccfba26aede8fa59c217dce534ce8a3038daa0160b42edcce740aa4e95  index.html
 c4b1bcd5bdc8c07e138f2984da5270fc12022a70f8232960c39b66716a5953e9  js/app.js
 c977469074688fa845abe6ae41b391bdd5ca3ba363abeef144be9bcc9ea015d3  LICENSE
-c440ca6efb54bd7ed3c3ea1f3b5ea3e122b64c1605fddc6594a2da3595598e68  package.json
-4ad372c34a6ac6b210d96c6161bb0befc7542d2a3531ac39021015022f030e8e  README.md
+1eba07f6ca71003eb98f63a7bcfcca1ac8986c4feddccbd857e1f44159ae88e3  package.json
+c0c82967ced59bae8742ef608213444d1cb8df64bece3e38b7fe585dfc58dca2  README.md
 a669b539a80edd429ac629910c7622aa0a675b39872601296ed473a2b163d972  releases/shopping_price_checker_tiles_v1.0.4.1.1_2026-12-19T152126Z.html
 7c3213d57fcd1de5b4a57a0eebb18687391a31625c99385480d7cdcff4965428  releases/shopping_price_checker_tiles_v1.0.4.1.2_2026-12-19T165439Z.html
 9f164a4f0961eec32496eedce8b9f4f18895ebed9512b11360254f1afc603bda  releases/shopping_price_checker_tiles_v1.0.4.2.1_2026-12-19T152126Z.html
@@ -32,6 +32,8 @@ a669b539a80edd429ac629910c7622aa0a675b39872601296ed473a2b163d972  releases/shopp
 f76dce311936808bf304c5e9a13d05f8af1949132d974661421ab3ee430b8c29  releases/shopping_price_checker_tiles_v1.0.4.3.2_2026-12-20T023624Z.html
 2a14fdcf123af72730c187ed8a5d60506047152dfc9c6769ae83d1dabedf218d  releases/shopping_price_checker_tiles_v1.0.4.4.1_2026-12-20T051200Z.html
 cf5f8f2d832d8a916ccb255f8605c4afdc013f6a0634731ab92340be5d5caf68  releases/shopping_price_checker_tiles_v1.0.4.4.2_2026-12-20T051200Z.html
+3de50cd56ccea03f109f22e067e21fee6b3c902afbd2c4c672a235bfc942b60f  releases/shopping_price_checker_tiles_v1.0.4.5.1_2026-12-20T140426Z.html
+4559d5ef058a70890fe2be72fa70466bec9c6c41980ebb5df6fbac71930d4831  releases/shopping_price_checker_tiles_v1.0.4.5.2_2026-12-20T140426Z.html
 569162a6b410536f103251d3b63095be7229becc1858972fbd627a7cfede80be  releases/shopping_price_checker_tiles_v1.0.6.1.1_2026-12-20T005821Z.html
 a8d3cd55aa3173bea9496d0238c9061c6b991956b26c6d7cd6583752281a43ff  releases/shopping_price_checker_tiles_v1.0.6.1.2_2026-12-20T005821Z.html
 c91989b9afac3d1d6fa2acb898d51d8fa633cabc7acf48a3f849edfe56a80b9f  releases/shopping_price_checker_tiles_v1.0.6.2.1_2026-12-20T005821Z.html
@@ -50,6 +52,8 @@ be9b6616b0943d0f2546b3453dc794ade708e4b0eef5acfd28ab45ce39503724  skin/v1.0.4.0.
 473d2ef1bb1202fbd31e27fecca26b189ff1505ed64c3ccffd44e1ab5d0a93ca  skin/v1.0.4.0.3/tiles.js
 32531bf3de99fe88fe60dbe1b61459de31607e3ab29f8062ae96b9ab8c1df83e  skin/v1.0.4.0.4/tiles.css
 a37de16a91ef2c31ec5cdde1bc24582db1081c679b0622275bd8f08d0ce2a771  skin/v1.0.4.0.4/tiles.js
+1cb3715180a2854b2e4f918381a4d08dc06e0c506c510c03e4424bc2a72d67bb  skin/v1.0.4.0.5/tiles.css
+49e5dd2406ed9ff4f78077adcbc9e0f2259432f8f1e9f015a21555bfd2d9cabf  skin/v1.0.4.0.5/tiles.js
 8637288da28b82cfa36a91cdfa0293e74aac0e997a6009a39cf787546db62fc8  skin/v1.0.6.0.1/tiles.css
 c0469372f1496e36d294df07ec52a5e0286cb7d7811a975b1dc7b04e4e93772e  skin/v1.0.6.0.1/tiles.js
 f41b77fd022f6a233192334ff5232ed69578c58c2d85a21521fe92ff7ea4306a  skin/v1.0.6.0.2/tiles.css
@@ -67,7 +71,7 @@ e21c4f6900757f96230993a1a58cc07969791a7a659263f5f2d3f09ddac9b1d0  tests/e2e-1.0.
 bd2b0a20ff5488a9be8f26f9d30a35eee5e4a8e9978f72216c6784d6e52ec571  tests/tiles.test.js
 b1ee9800ba489da2fec7971522e98789b07030a8fdad814e73a2af592e0ee244  tools/build-looks.js
 0253ac1d810d1c9c6773a05f62ff20e66e9ad31ed2f3b622f87a503ec8587310  tools/checksums.js
-b9fa95098e23ff9defb6f95fde6102e232a2994f34e0ba51bf70234d6ceda247  tools/looks.json
+82db44fbd84f7a9ff11c06ca1e75b96eaad29a2c4a5d05aa74400e653f988ac0  tools/looks.json
 60065f9d2aa97bea5acd01d5e902bf45b5edf1d683c8710170dab7d4a62594a1  upstream/shopping_price_checker_v1.0.4_2026-12-16T172127Z.html
 3522a482c7a534dc7796ab3ea544515680c2d38f8961e2db60e4af44a4df3361  upstream/shopping_price_checker_v1.0.6_2026-12-19T215731Z.html
 6494fb2a85eb7dd72724ca39dac460402a3b4cd8cd1de8236d88663b2b5371c2  v1.0.4/icon.svg
@@ -106,6 +110,14 @@ f76dce311936808bf304c5e9a13d05f8af1949132d974661421ab3ee430b8c29  v1.0.4.3.2/sho
 863a38b633d33b6d914b4147fdf035a9c970cb24b035aa6eda43b43c89c0cddd  v1.0.4.4.2/manifest.webmanifest
 cf5f8f2d832d8a916ccb255f8605c4afdc013f6a0634731ab92340be5d5caf68  v1.0.4.4.2/shopping_price_checker.html
 aee20057c68655b24ace3db62b314b056a04c36dc97b0650924fd69f374de2de  v1.0.4.4.2/sw.js
+6494fb2a85eb7dd72724ca39dac460402a3b4cd8cd1de8236d88663b2b5371c2  v1.0.4.5.1/icon.svg
+d5b370cd351ba1bdf3451fde842ed7f226230bfa9bdb0ea30a49dbe5c56c8c2a  v1.0.4.5.1/manifest.webmanifest
+3de50cd56ccea03f109f22e067e21fee6b3c902afbd2c4c672a235bfc942b60f  v1.0.4.5.1/shopping_price_checker.html
+3c893105df5d93d08e1f6add175b3975b87233de55ada1bab41a44374c5d0c65  v1.0.4.5.1/sw.js
+6494fb2a85eb7dd72724ca39dac460402a3b4cd8cd1de8236d88663b2b5371c2  v1.0.4.5.2/icon.svg
+f39120638711befa838f7bd68ef58654878221e6a9c0aa2f51322db6118123de  v1.0.4.5.2/manifest.webmanifest
+4559d5ef058a70890fe2be72fa70466bec9c6c41980ebb5df6fbac71930d4831  v1.0.4.5.2/shopping_price_checker.html
+46853fb17d407a84650bd508e19d8f4351b89d70c5ec686ed1721ad82a86f8c8  v1.0.4.5.2/sw.js
 6494fb2a85eb7dd72724ca39dac460402a3b4cd8cd1de8236d88663b2b5371c2  v1.0.6/icon.svg
 fe296084f282c9098159f846a091f6ebfcce120b3a8c9cec1e52e46293b5578d  v1.0.6/manifest.webmanifest
 0755d90d4f1bc8d357f76ed376f68912145ce393fbe3b96fef52115f7d857431  v1.0.6/shopping_price_checker.html
@@ -150,4 +162,4 @@ e7e3a0cf9216ed93d03cb508b3640dc138cee8f4b0183c68e7e284026913945d  v1.0.6.4.1/sho
 861c8d073258ab587841a0384c0c592739f4862cf0cf8e596b5b820fb0b7e50b  v1.0.6.5.2/manifest.webmanifest
 94b80650a9514d6a2be27a0e23cfa957902bf6a0399d3510cb0127d5b2e8cce8  v1.0.6.5.2/shopping_price_checker.html
 4cad227018d63fb6360b2205fd32c9822531aaa4c98e32ad44e7f812532338e1  v1.0.6.5.2/sw.js
-# FILE END: 2026-12-20T13:41:16Z
+# FILE END: 2026-12-20T14:15:51Z

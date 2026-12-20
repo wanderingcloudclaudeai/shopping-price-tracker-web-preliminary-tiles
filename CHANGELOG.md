@@ -2,6 +2,17 @@
 # Changelog
 All times are UTC (ISO 8601). Brief = "Shopping-Price-Tracker-Tiles-ProjectSpecifications-Brief-[AlwaysUpdated]". Version = primary app version + look + variation (brief 4.1).
 
+## 1.0.4.5.1 and 1.0.4.5.2 — 2026-12-20T14:04:26Z (Dashboard and Dashboard, high contrast, app 1.0.4)
+### Added
+- **1.0.4.5.1 Dashboard** (`v1.0.4.5.1/`): look 5 on app 1.0.4, the same as 1.0.6.5.1. Home opens with three chart cards (Spent this month with a 6-month bar chart, Latest prices, Cheapest store), each with hover tooltips, a table view and an Open button. App 1.0.4 has the same price, currency and standard-unit helpers as 1.0.6, so the charts follow the same rules.
+- **1.0.4.5.2 Dashboard, high contrast** (`v1.0.4.5.2/`): the same look with high contrast on by default (bars in the text colour, 3 px card borders, bold chart labels, dashed hover only).
+- **Skin `v1.0.4.0.5`**, shared by both (released together): skin v1.0.4.0.4 plus the Dashboard CSS and script of skin v1.0.6.0.5, copied unchanged. Texts stay those of app 1.0.4.
+- Release copies of both in `releases/`.
+- **Launcher 1.0.6.0.8**: two tiles in the app 1.0.4 group.
+- Tests: the 15 dashboard checks and the high contrast checks now also run on the two 1.0.4 looks (no new test code).
+### Not changed
+- Every earlier look folder, `releases/` and the earlier skins: rebuilt byte-for-byte identical.
+
 ## 1.0.6.5.1 and 1.0.6.5.2 — 2026-12-20T13:25:14Z (Dashboard and Dashboard, high contrast, app 1.0.6)
 ### Added
 - **1.0.6.5.1 Dashboard** (`v1.0.6.5.1/`): a new look 5. Home opens with three chart cards above compact screen tiles:
