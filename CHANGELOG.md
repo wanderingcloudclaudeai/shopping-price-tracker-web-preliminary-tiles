@@ -2,6 +2,15 @@
 # Changelog
 All times are UTC (ISO 8601). Brief = "Shopping-Price-Tracker-Tiles-ProjectSpecifications-Brief-[AlwaysUpdated]". Version = primary app version + look + variation (brief 4.1).
 
+## 1.0.4.3.2 — 2026-12-20T02:36:24Z (Side menu, high contrast, app 1.0.4)
+### Added
+- **1.0.4.3.2** (`v1.0.4.3.2/`): the Side menu look on app 1.0.4 with high contrast on by default, matching 1.0.6.3.2. A release copy is in `releases/`.
+- **Skin `v1.0.4.0.3`**: skin v1.0.4.0.2 plus the side menu high contrast rules from v1.0.6.0.2, unchanged. Only 1.0.4.3.2 uses it.
+- **Launcher 1.0.6.0.3**: a tile in the app 1.0.4 group.
+### Not changed
+- No test code changed: the side menu high contrast checks already run on every high contrast side menu look.
+- Every earlier look folder, `releases/` and the earlier skins: rebuilt byte-for-byte identical. The released 1.0.4 looks keep their frozen lists of links to other looks.
+
 ## 1.0.6.3.2 — 2026-12-20T02:01:02Z (Side menu, high contrast)
 ### Added
 - **1.0.6.3.2** (`v1.0.6.3.2/`): the Side menu look (1.0.6.3.1) with the high contrast theme on by default. Light: black on white; dark: white on black. Thick borders, solid colours, no shadows, AAA tile colours, and a Contrast switch (High / Normal / Device). A release copy is in `releases/`.
