@@ -22,6 +22,8 @@ Site (once GitHub Pages is on): `https://wanderingcloudclaudeai.github.io/shoppi
 | 1.0.4.2.2 | Large tiles, high contrast | `v1.0.4.2.2/shopping_price_checker.html` | Large tiles with high contrast on by default (black/white, thick borders, AAA colours); switch High / Normal / Device |
 | 1.0.4.3.1 | Side menu | `v1.0.4.3.1/shopping_price_checker.html` | Coloured side bar on wide screens, ☰ drawer on phones |
 | 1.0.4.3.2 | Side menu, high contrast | `v1.0.4.3.2/shopping_price_checker.html` | Side menu with high contrast on by default (as 1.0.6.3.2, on app 1.0.4) |
+| 1.0.4.4.1 | Bottom bar | `v1.0.4.4.1/shopping_price_checker.html` | Menu bar at the bottom like a phone app (as 1.0.6.4.1, on app 1.0.4) |
+| 1.0.4.4.2 | Bottom bar, high contrast | `v1.0.4.4.2/shopping_price_checker.html` | Bottom bar with high contrast on by default (as 1.0.6.4.2, on app 1.0.4) |
 | 1.0.4 | Baseline (revision backup) | `v1.0.4/shopping_price_checker.html` | The source app v1.0.4 without tiles, with its own data |
 | 1.0.0 | Starter page (PR #1) | `starter_v1.0.0.html` (+ `css/`, `js/`) | The first simple tile page: add an item and a target price. Backup in `archive/` |
 
@@ -51,7 +53,7 @@ npm run build
 ```bash
 npm test
 ```
-`npm test` runs, on every look, the source app's suite for that look's version: `tests/e2e.test.js` for 1.0.4 (120 checks) and `tests/e2e-1.0.6.test.js` for 1.0.6 (176 checks). Then it runs `tests/tiles.test.js` (497 checks).
+`npm test` runs, on every look, the source app's suite for that look's version: `tests/e2e.test.js` for 1.0.4 (120 checks) and `tests/e2e-1.0.6.test.js` for 1.0.6 (176 checks). Then it runs `tests/tiles.test.js` (595 checks).
 
 To redo all this for a new primary version, follow `docs/Tiles-Prompt-Summary_v1.0.6.0.1_2026-12-20T005821Z.md` (brief 1.6).
 
@@ -71,10 +73,10 @@ One-time setup: **Settings → Pages → Build and deployment → Source: GitHub
 ## Files
 - `index.html`: launcher
 - `starter_v1.0.0.html`, `css/`, `js/`, `archive/`, `.nojekyll`: starter page from PR #1 and its backup
-- `v1.0.6.1.1/` … `v1.0.6.4.2/` and `v1.0.4.1.1/` … `v1.0.4.3.2/`: the looks (built, committed, published)
+- `v1.0.6.1.1/` … `v1.0.6.4.2/` and `v1.0.4.1.1/` … `v1.0.4.4.2/`: the looks (built, committed, published)
 - `v1.0.6/`, `v1.0.4/`: source baselines (revision backups)
 - `upstream/`: the untouched source releases (1.0.4 and 1.0.6)
-- `skin/v1.0.4.0.1/`, `skin/v1.0.4.0.2/`, `skin/v1.0.4.0.3/`, `skin/v1.0.6.0.1/`, `skin/v1.0.6.0.2/`, `skin/v1.0.6.0.3/`, `skin/v1.0.6.0.4/`, `tools/build-looks.js`, `tools/looks.json`: the build
+- `skin/v1.0.4.0.1/`, `skin/v1.0.4.0.2/`, `skin/v1.0.4.0.3/`, `skin/v1.0.4.0.4/`, `skin/v1.0.6.0.1/`, `skin/v1.0.6.0.2/`, `skin/v1.0.6.0.3/`, `skin/v1.0.6.0.4/`, `tools/build-looks.js`, `tools/looks.json`: the build
 - `tools/checksums.js`, `CHECKSUMS.sha256`: file checksums
 - `releases/`: single-file copies of each look
 - `tests/`: browser tests
@@ -86,4 +88,4 @@ Known limits are those of the source app (see its README): cloud backup needs yo
 ## Copyright
 Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 
-<!-- FILE END: 2026-12-20T04:42:24Z · Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic) -->
+<!-- FILE END: 2026-12-20T05:12:00Z · Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic) -->

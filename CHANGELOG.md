@@ -2,6 +2,20 @@
 # Changelog
 All times are UTC (ISO 8601). Brief = "Shopping-Price-Tracker-Tiles-ProjectSpecifications-Brief-[AlwaysUpdated]". Version = primary app version + look + variation (brief 4.1).
 
+## 1.0.4.4.1 and 1.0.4.4.2 — 2026-12-20T05:12:00Z (Bottom bar and Bottom bar, high contrast, app 1.0.4)
+### Added
+- **1.0.4.4.1** (`v1.0.4.4.1/`): the Bottom bar look on app 1.0.4, matching 1.0.6.4.1. A release copy is in `releases/`.
+- **1.0.4.4.2** (`v1.0.4.4.2/`): the same look with high contrast on by default, matching 1.0.6.4.2. A release copy is in `releases/`.
+- **Skin `v1.0.4.0.4`**, used by both. It is skin v1.0.4.0.3 plus, copied unchanged from skin v1.0.6.0.4:
+  - the bottom bar rules
+  - the high contrast bottom bar rules
+  - the More button script, including "✕ Close" while open
+  - 10 px labels under 340 px, so none is cut off
+- **Launcher 1.0.6.0.6**: two tiles in the app 1.0.4 group.
+### Not changed
+- No test code changed: the bottom bar checks and the bottom bar high contrast checks already run on every bottom bar look.
+- Every earlier look folder, `releases/` and the earlier skins: rebuilt byte-for-byte identical. The released 1.0.4 looks keep their frozen lists of links to other looks.
+
 ## 1.0.6.4.2 — 2026-12-20T04:42:24Z (Bottom bar, high contrast, app 1.0.6)
 ### Added
 - **1.0.6.4.2** (`v1.0.6.4.2/`): the Bottom bar look (1.0.6.4.1) with the high contrast theme on by default. Light: black on white; dark: white on black. Thick borders, solid colours, no shadows, AAA tile colours, and a Contrast switch (High / Normal / Device). A release copy is in `releases/`.
