@@ -2,6 +2,28 @@
 # Changelog
 All times are UTC (ISO 8601). Brief = "Shopping-Price-Tracker-Tiles-ProjectSpecifications-Brief-[AlwaysUpdated]". Version = primary app version + look + variation (brief 4.1).
 
+## 1.0.6.4.2 — 2026-12-20T04:42:24Z (Bottom bar, high contrast, app 1.0.6)
+### Added
+- **1.0.6.4.2** (`v1.0.6.4.2/`): the Bottom bar look (1.0.6.4.1) with the high contrast theme on by default. Light: black on white; dark: white on black. Thick borders, solid colours, no shadows, AAA tile colours, and a Contrast switch (High / Normal / Device). A release copy is in `releases/`.
+- **Skin `v1.0.6.0.4`**, used only by 1.0.6.4.2. It adds high contrast rules for the bottom bar:
+  - the bar has a 3 px top edge
+  - the current screen is yellow and bold, with an 8 px colour stripe on top; its outline is drawn inside the button, so it never covers the next one
+  - hover is a dashed outline only
+  - More has a border like the other buttons; open, it is inverted (black with white text) and reads **✕ Close**, so it never looks like the current screen
+  - More is marked like the current screen when the open screen is under it
+  - on phones, the shade behind the More rows is 85 % instead of 45 %
+  - labels are 10 px under 340 px wide, so none is cut off
+- **Launcher 1.0.6.0.5**: a tile for 1.0.6.4.2.
+- **Tile tests 1.0.6.0.4**: 12 bottom bar high contrast checks, including no cut-off labels at 320, 360 and 390 px.
+### Why a new skin
+- A draft built with skin v1.0.6.0.3 had these problems:
+  - open More had the same yellow fill as the current screen
+  - More had no border
+  - the current screen's outline spilled over the next button
+  - at 12 px, some labels were cut off on a phone
+### Not changed
+- Every earlier look folder, `releases/` and the earlier skins, including v1.0.6.0.3 used by 1.0.6.4.1: rebuilt byte-for-byte identical.
+
 ## 1.0.6.4.1 — 2026-12-20T04:13:14Z (Bottom bar, app 1.0.6)
 ### Added
 - **1.0.6.4.1** (`v1.0.6.4.1/`): a new look 4, the menu as a bar fixed to the bottom of the screen like a phone app. Each screen is an icon over a short label; the current screen has a coloured line on top. A release copy is in `releases/`.

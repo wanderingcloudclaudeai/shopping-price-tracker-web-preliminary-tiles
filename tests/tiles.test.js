@@ -1,10 +1,15 @@
 // ============================================================================
 // FILE START: 2026-12-19T16:54:39Z
 // tests/tiles.test.js — browser tests for the tile skin (every look)
-// Version 1.0.6.0.3
+// Version 1.0.6.0.4
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // Run:  node tests/tiles.test.js        (npm test runs it after the app suite)
 // VERSION HISTORY
+// - 1.0.6.0.4 (2026-12-20T04:42:24Z) Bottom bar with high contrast (1.0.6.4.2): 3 px bar edge,
+//         current screen yellow and bold with an 8 px stripe and an outline kept
+//         inside the button, hover by dashed outline only, More bordered, open
+//         More inverted and reading "Close", More marked for a screen under it,
+//         85 % shade on phones; no bar label cut off at 320, 360 and 390 px.
 // - 1.0.6.0.3 (2026-12-20T04:13:14Z) Bottom bar look (1.0.6.4.1): bar fixed to the bottom on
 //         phones and wide screens, 5 screens plus More on a phone (the other 7
 //         hidden), More opens and closes (screen choice, Escape, tap outside),
@@ -171,6 +176,40 @@ function contrastWhite(hex) {
         check('side high contrast: phone drawer has an edge and an almost solid shade (85 %)', sh.shade === 'rgba(0, 0, 0, 0.85)' && sh.edge === '3px', JSON.stringify(sh));
         await p.keyboard.press('Escape'); await p.setViewportSize({ width: 1100, height: 850 }); await p.waitForTimeout(200);
       }
+      if (L.look === 'bottom') {
+        // Bottom bar with high contrast (skin v1.0.6.0.4)
+        await p.click('#tilesContrastSeg [data-contrast=high]'); await p.waitForTimeout(100);
+        await p.click('#menu [data-screen=home]'); await p.waitForTimeout(150);
+        const b0 = await ev(() => { const n = document.querySelector('#menu'), cur = n.querySelector('[aria-current=page]'), cs = getComputedStyle(n), cc = getComputedStyle(cur);
+          return { edge: cs.borderTopWidth + ' ' + cs.borderTopStyle, stripe: cc.borderTopWidth, curBg: cc.backgroundColor, weight: cc.fontWeight, ol: cc.outlineStyle, off: cc.outlineOffset, line: getComputedStyle(cur, '::before').display }; });
+        check('bottom high contrast: bar has a solid 3 px top edge', b0.edge === '3px solid', b0.edge);
+        check('bottom high contrast: current screen is yellow, bold, with an 8 px stripe and an inside outline', b0.curBg === 'rgb(255, 255, 0)' && b0.stripe === '8px' && Number(b0.weight) >= 700 && b0.ol === 'solid' && parseFloat(b0.off) <= 0 && b0.line === 'none', JSON.stringify(b0));
+        await p.hover('#menu [data-screen=stores]'); await p.waitForTimeout(100);
+        const bh = await ev(() => { const cs = getComputedStyle(document.querySelector('#menu [data-screen=stores]')); return { bg: cs.backgroundColor, ol: cs.outlineStyle, w: cs.outlineWidth }; });
+        check('bottom high contrast: hover is a dashed outline, not the current screen fill', bh.ol === 'dashed' && bh.w === '3px' && bh.bg === 'rgb(255, 255, 255)', JSON.stringify(bh));
+        await p.mouse.move(700, 300);
+        await p.setViewportSize({ width: 390, height: 780 }); await p.waitForTimeout(150);
+        const mb = () => ev(() => { const m = document.querySelector('#moreBtn'), cs = getComputedStyle(m); return { border: cs.borderLeftWidth + ' ' + cs.borderLeftStyle, bg: cs.backgroundColor, color: cs.color, label: m.querySelector('.nl').textContent, aria: m.getAttribute('aria-label'), ol: cs.outlineStyle }; });
+        const m0 = await mb();
+        check('bottom high contrast: More has a 2 px border like the other buttons', m0.border === '2px solid' && m0.label === 'More', JSON.stringify(m0));
+        await p.click('#moreBtn'); await p.waitForTimeout(250);
+        const m1 = await mb();
+        const sh = await ev(() => getComputedStyle(document.body, '::after').backgroundColor);
+        check('bottom high contrast: open More is inverted (black, white text) and reads Close', m1.bg === 'rgb(0, 0, 0)' && m1.color === 'rgb(255, 255, 255)' && m1.label === 'Close' && m1.aria === 'Close more screens', JSON.stringify(m1));
+        check('bottom high contrast: open More never looks like the current screen', m1.bg !== b0.curBg);
+        check('bottom high contrast: phone shade behind More is almost solid (85 %)', sh === 'rgba(0, 0, 0, 0.85)', sh);
+        await p.click('#menu [data-screen=basket]'); await p.waitForTimeout(250);
+        const m2 = await mb();
+        check('bottom high contrast: More is marked (yellow, outline) for a screen under it, and reads More again', m2.bg === 'rgb(255, 255, 0)' && m2.ol === 'solid' && m2.label === 'More', JSON.stringify(m2));
+        for (const w of [320, 360, 390]) {
+          await p.setViewportSize({ width: w, height: 760 }); await p.waitForTimeout(120);
+          await p.click('#moreBtn'); await p.waitForTimeout(200);
+          const cut = await ev(() => [...document.querySelectorAll('#menu .nl, #moreBtn .nl')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent).join(','));
+          check(`bottom high contrast: no bar label cut off at ${w} px`, cut === '', cut);
+          await p.keyboard.press('Escape'); await p.waitForTimeout(100);
+        }
+        await p.setViewportSize({ width: 1100, height: 850 }); await p.waitForTimeout(200);
+      }
       await p.click('nav [data-screen=home]');
     } else {
       check('no contrast switch in this look', await p.evaluate(() => !document.querySelector('#contrastBtn')));
@@ -266,6 +305,6 @@ function contrastWhite(hex) {
   process.exit(failed ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
 // ============================================================================
-// FILE END: 2026-12-20T04:13:14Z
+// FILE END: 2026-12-20T04:42:24Z
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // ============================================================================

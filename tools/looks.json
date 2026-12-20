@@ -2,8 +2,9 @@
   "_file_start": "2026-12-19T15:21:26Z",
   "_copyright": "Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)",
   "_about": "Look definitions: the one list that tools/build-looks.js, the tests, index.html and the Pages workflow all read. Version = <primary app version>.<look number>.<variation>. Each look names the source app version it is built on (primary) and its skin folder. Add a new look or variation here, then run npm run build.",
-  "_version": "1.0.6.0.4",
+  "_version": "1.0.6.0.5",
   "_version_history": [
+    "1.0.6.0.5 (2026-12-20T04:42:24Z) Look 1.0.6.4.2 (Bottom bar, high contrast, app 1.0.6), using the new skin v1.0.6.0.4 (v1.0.6.0.3 plus high contrast rules for the current screen and the More button, and \"✕ Close\" on open More).",
     "1.0.6.0.4 (2026-12-20T04:13:14Z) Look 1.0.6.4.1 (Bottom bar, app 1.0.6), a new look number 4, using the new skin v1.0.6.0.3 (v1.0.6.0.2 plus the bottom bar look and the More button).",
     "1.0.6.0.3 (2026-12-20T02:36:24Z) Look 1.0.4.3.2 (Side menu, high contrast, app 1.0.4), using the new skin v1.0.4.0.3 (v1.0.4.0.2 plus the side menu high contrast rules of v1.0.6.0.2).",
     "1.0.6.0.2 (2026-12-20T02:01:02Z) Look 1.0.6.3.2 (Side menu, high contrast), using the new skin v1.0.6.0.2 (side menu high contrast rules).",
@@ -197,7 +198,18 @@
       "released": "2026-12-20T04:13:14Z",
       "primary": "1.0.6",
       "skin": "skin/v1.0.6.0.3"
+    },
+    {
+      "version": "1.0.6.4.2",
+      "folder": "v1.0.6.4.2",
+      "look": "bottom",
+      "short_name": "Bottom bar, high contrast",
+      "description": "Bottom bar (1.0.6.4.1) with the high contrast theme on by default: black on white (or white on black in dark mode), thick borders, solid colours, no shadows or see-through layers, underlined links and a heavy focus ring. The bar has a 3 px top edge; the current screen is yellow with an outline, underline and an 8 px colour stripe on top; hover is a dashed outline only; open More is shown inverted and reads \"Close\"; on phones the More rows have an almost solid shade behind them. Tile colours reach WCAG AAA (7:1). Contrast switch: High / Normal / Device. Built on the source app 1.0.6: OCR receipt scan (on-device or Claude AI vision with your own key), product search on History, similar products / synonyms, undo and snapshot levels.",
+      "released": "2026-12-20T04:42:24Z",
+      "primary": "1.0.6",
+      "skin": "skin/v1.0.6.0.4",
+      "contrast": "high"
     }
   ],
-  "_file_end": "2026-12-20T04:13:14Z"
+  "_file_end": "2026-12-20T04:42:24Z"
 }
