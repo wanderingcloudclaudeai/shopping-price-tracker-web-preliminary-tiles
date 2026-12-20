@@ -1,10 +1,16 @@
 // ============================================================================
 // FILE START: 2026-12-19T16:54:39Z
 // tests/tiles.test.js — browser tests for the tile skin (every look)
-// Version 1.0.6.0.5
+// Version 1.0.6.0.6
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // Run:  node tests/tiles.test.js        (npm test runs it after the app suite)
 // VERSION HISTORY
+// - 1.0.6.0.6 (2026-12-20T14:41:43Z) Shopping mode (1.0.6.6.1, 1.0.6.6.2): the bottom bar
+//             checks and the high contrast bottom bar checks also run on look
+//             "shop" (bar: Home, Add, Receipt, Compare, List); new shop checks:
+//             big in-store tiles, compact other tiles, 17 px text, the list card
+//             (summary, cheapest store, order, tap sizes, ticking, saved after
+//             reload, Open), Keep screen on, high contrast list card.
 // - 1.0.6.0.5 (2026-12-20T13:25:14Z) Dashboard look (1.0.6.5.1, 1.0.6.5.2): three chart cards
 //         on Home; with sample records in memory: spent this month equals the
 //         Spending rule (price × packs bought), 6 month bars and labels, value
@@ -184,8 +190,8 @@ function contrastWhite(hex) {
         check('side high contrast: phone drawer has an edge and an almost solid shade (85 %)', sh.shade === 'rgba(0, 0, 0, 0.85)' && sh.edge === '3px', JSON.stringify(sh));
         await p.keyboard.press('Escape'); await p.setViewportSize({ width: 1100, height: 850 }); await p.waitForTimeout(200);
       }
-      if (L.look === 'bottom') {
-        // Bottom bar with high contrast (skin v1.0.6.0.4)
+      if (L.look === 'bottom' || L.look === 'shop') {
+        // Bottom bar with high contrast (skin v1.0.6.0.4; Shopping mode shares it, skin v1.0.6.0.6)
         await p.click('#tilesContrastSeg [data-contrast=high]'); await p.waitForTimeout(100);
         await p.click('#menu [data-screen=home]'); await p.waitForTimeout(150);
         const b0 = await ev(() => { const n = document.querySelector('#menu'), cur = n.querySelector('[aria-current=page]'), cs = getComputedStyle(n), cc = getComputedStyle(cur);
@@ -237,12 +243,13 @@ function contrastWhite(hex) {
       await p.setViewportSize({ width: 1100, height: 850 }); await p.waitForTimeout(200);
       check('side bar shows on a wide screen', await inView() && await p.evaluate(() => getComputedStyle(document.querySelector('#menu')).position === 'fixed'));
     }
-    if (L.look === 'bottom') {
+    if (L.look === 'bottom' || L.look === 'shop') {
+      const BAR = L.look === 'shop' ? 'home,add,receipt,compare,list' : 'home,add,receipt,records,list';
       const vis = () => p.evaluate(() => [...document.querySelectorAll('#menu button')].filter(b => b.offsetParent).map(b => b.dataset.screen).join(','));
       const barAtBottom = () => p.evaluate(() => { const r = document.querySelector('#menu').getBoundingClientRect(); return getComputedStyle(document.querySelector('#menu')).position === 'fixed' && Math.abs(r.bottom - innerHeight) < 1; });
       const open = () => p.evaluate(() => document.documentElement.classList.contains('more-open') && document.querySelector('#moreBtn').getAttribute('aria-expanded') === 'true');
       check('bottom bar is fixed to the bottom on a phone', await barAtBottom());
-      check('phone bar shows Home, Add, Receipt, Records, List', await vis() === 'home,add,receipt,records,list', await vis());
+      check(L.look === 'shop' ? 'phone bar shows Home, Add, Receipt, Compare, List' : 'phone bar shows Home, Add, Receipt, Records, List', await vis() === BAR, await vis());
       check('More button shows, outside the menu', await p.evaluate(() => { const m = document.querySelector('#moreBtn'); return getComputedStyle(m).display !== 'none' && !m.closest('#menu') && m.getAttribute('aria-controls') === 'menu'; }));
       check('bar buttons are at least 44 px tall', await p.evaluate(() => [...document.querySelectorAll('#menu button, #moreBtn')].filter(b => getComputedStyle(b).display !== 'none').every(b => b.getBoundingClientRect().height >= 44)));
       await p.click('#moreBtn'); await p.waitForTimeout(250);
@@ -310,7 +317,9 @@ function contrastWhite(hex) {
       check('dashboard: latest 5 prices, newest first, sale price shown', D.latest.join(',') === 'Eggs,Eggs,Milk,Milk,Rice' && D.latestPrice === 'TTD 18.00', JSON.stringify(D.latest) + ' ' + D.latestPrice);
       check('dashboard: cheapest store counts (lowest price per standard unit)', D.stores.join(',') === 'Beta=2,Gamma=2,Alpha=1', D.stores.join(','));
       check('dashboard: Open buttons are not counted as Home tiles (still 11)', D.go === 11 && D.open === 3, JSON.stringify([D.go, D.open]));
-      const hit = p.locator('#dashSpend .hit').nth(5); const hb = await hit.boundingBox();
+      // Home is redrawn a few times just after loading; measure again if the bar was replaced
+      const hit = p.locator('#dashSpend .hit').nth(5); let hb = null;
+      for (let i = 0; i < 10 && !hb; i++) { hb = await hit.boundingBox(); if (!hb) await p.waitForTimeout(150); }
       await p.mouse.move(hb.x + hb.width / 2, hb.y + hb.height - 6); await p.waitForTimeout(120);
       const tip = await ev(() => { const t = document.querySelector('#dashSpend .dash-tip'); return getComputedStyle(t).display + '|' + t.textContent; });
       check('dashboard: hover shows a tooltip with the month and amount', tip.startsWith('block|') && tip.endsWith(': TTD 25.00'), tip);
@@ -326,6 +335,63 @@ function contrastWhite(hex) {
       const E = await ev(() => [...document.querySelectorAll('#screen-home .dash-empty')].length + '|' + document.querySelectorAll('#dashSpend details').length);
       check('dashboard: empty state messages and no empty table', E === '3|0', E);
       await ev(() => { records.splice(0, records.length, ...window.__keep); show('home'); }); await p.waitForTimeout(100);
+    }
+    if (L.look === 'shop') {
+      // Shopping mode (skin v1.0.6.0.6, USE CASES 2.8). Sample records and list
+      // in this look's own browser context only.
+      const ev = (fn, a) => p.evaluate(fn, a);
+      await p.setViewportSize({ width: 1100, height: 850 }); await p.waitForTimeout(150);
+      await p.click('nav [data-screen=home]'); await p.waitForTimeout(150);
+      const big = () => ev(() => [...document.querySelectorAll('#screen-home .shop-store [data-go]')].map(b => b.dataset.go).join(','));
+      check('shop: four big in-store tiles: Receipt, Add, List, Compare', await big() === 'receipt,add,list,compare', await big());
+      check('shop: the other 7 screens follow as compact tiles', await ev(() => [...document.querySelectorAll('#screen-home .shop-more [data-go]')].map(b => b.dataset.go).join(',')) === 'records,history,spending,basket,stores,data,settings');
+      check('shop: wide screen: the four big tiles share one row', await ev(() => new Set([...document.querySelectorAll('#screen-home .shop-big')].map(b => Math.round(b.getBoundingClientRect().top))).size === 1));
+      check('shop: bigger text (17 px)', await ev(() => getComputedStyle(document.body).fontSize === '17px'));
+      check('shop: empty list explains what to do', await ev(() => !document.querySelector('#shopList .shop-row') && document.querySelector('#shopList').textContent.includes('The list is empty')));
+      await ev(() => {
+        const R = (id, product, store_name, price) => ({ id, product, store_name, date: '2026-12-1' + id.slice(1), price, quantity: 1, unit: 'kg', qty_bought: 0 });
+        records.splice(0, records.length, R('s1', 'Rice', 'Alpha', 10), R('s2', 'Rice', 'Beta', 8), R('s3', 'Milk', 'Gamma', 6), R('s4', 'Milk', 'Alpha', 7));
+        meta.list = [['Rice', 2, false], ['Milk', 1, false], ['Toothpaste', 1, false], ['Bread', 1, true]].map(([name, qty, done], i) => ({ id: 'L' + i, name, key: keyForName(name), qty, done }));
+        show('home');
+      });
+      await p.waitForTimeout(150);
+      const S = await ev(() => ({ sub: document.querySelector('#shopList .shop-sub').textContent,
+        rows: [...document.querySelectorAll('#shopList .shop-row')].map(r => r.querySelector('.sn').textContent.replace(/\s+/g, ' ').trim() + ' | ' + r.querySelector('.sb').textContent + (r.classList.contains('done') ? ' | done' : '')) }));
+      check('shop: list summary counts what is left and what you got', S.sub === '3 to buy · 1 got', S.sub);
+      check('shop: items to buy first, each with its cheapest store (List screen rule)', S.rows.join(' / ') === 'Rice × 2 | Cheapest: Beta · TTD 8.00 / Milk × 1 | Cheapest: Gamma · TTD 6.00 / Toothpaste × 1 | No price yet / Bread × 1 | No price yet | done', S.rows.join(' / '));
+      await p.setViewportSize({ width: 390, height: 800 }); await p.waitForTimeout(150);
+      const Z = await ev(() => ({ rowH: Math.min(...[...document.querySelectorAll('#shopList .shop-row')].map(r => r.getBoundingClientRect().height)),
+        box: Math.min(...[...document.querySelectorAll('#shopList input[type=checkbox]')].map(c => c.getBoundingClientRect().height)),
+        tileH: Math.min(...[...document.querySelectorAll('#screen-home .shop-big')].map(b => b.getBoundingClientRect().height)),
+        cols: new Set([...document.querySelectorAll('#screen-home .shop-big')].map(b => Math.round(b.getBoundingClientRect().left))).size }));
+      check('shop: phone: big tiles in 2 columns, at least 130 px tall', Z.cols === 2 && Z.tileH >= 130, JSON.stringify(Z));
+      check('shop: phone: list rows at least 56 px tall, tick boxes 28 px', Z.rowH >= 56 && Z.box >= 28, JSON.stringify(Z));
+      check('shop: no sideways scroll at 390 px with a list', await ev(() => document.documentElement.scrollWidth <= 391));
+      await p.setViewportSize({ width: 1100, height: 850 }); await p.waitForTimeout(150);
+      await p.click('#shopList [data-shop-done=L1]'); await p.waitForTimeout(300);
+      const K = await ev(() => ({ done: meta.list.find(i => i.id === 'L1').done, sub: document.querySelector('#shopList .shop-sub').textContent, focus: document.activeElement && document.activeElement.dataset.shopDone }));
+      check('shop: ticking an item on Home marks it got and keeps the focus on it', K.done === true && K.sub === '2 to buy · 2 got' && K.focus === 'L1', JSON.stringify(K));
+      await p.click('#shopList [data-shop-go=list]'); await p.waitForTimeout(250);
+      check('shop: Open goes to the List screen, which shows the tick', await ev(() => currentScreen === 'list' && document.querySelector('#lTable [data-done=L1]').checked));
+      await p.reload(); await p.waitForTimeout(700);
+      check('shop: the tick is saved like the List screen (after reload)', await ev(() => (meta.list.find(i => i.id === 'L1') || {}).done === true));
+      check('shop: Home still has 11 screen tiles and one list Open button', await ev(() => document.querySelectorAll('#screen-home [data-go]').length === 11 && document.querySelectorAll('#screen-home [data-shop-go]').length === 1));
+      const hasWake = await ev(() => 'wakeLock' in navigator);
+      if (hasWake) {
+        const w0 = await ev(() => document.querySelector('#shopAwake').getAttribute('aria-pressed'));
+        await p.click('#shopAwake'); await p.waitForTimeout(300);
+        const w1 = await ev(() => ({ on: document.querySelector('#shopAwake').getAttribute('aria-pressed'), toast: (document.querySelector('#toast') || {}).textContent || '' }));
+        check('shop: Keep screen on turns on, or says the browser would not', w0 === 'false' && (w1.on === 'true' || w1.toast.includes('would not keep the screen on')), JSON.stringify(w1));
+        if (w1.on === 'true') { await p.click('#shopAwake'); await p.waitForTimeout(200); }
+        check('shop: Keep screen on can be turned off again', await ev(() => document.querySelector('#shopAwake').getAttribute('aria-pressed') === 'false'));
+      } else {
+        check('shop: no Keep screen on button where the browser has no wake lock', await ev(() => !document.querySelector('#shopAwake')));
+      }
+      if (L.contrast) {
+        const H = await ev(() => { const c = getComputedStyle(document.querySelector('#shopList')), sb = getComputedStyle(document.querySelector('#shopList .sb'));
+          return { b: c.borderLeftWidth, t: c.borderTopWidth, sb: sb.color, ink: getComputedStyle(document.body).color }; });
+        check('shop high contrast: list card has 3 px borders, an 8 px top and ink text', H.b === '3px' && H.t === '8px' && H.sb === H.ink, JSON.stringify(H));
+      }
     }
     check('no page errors', errs.length === 0, errs.join(' | '));
     await ctx.close();
@@ -373,6 +439,6 @@ function contrastWhite(hex) {
   process.exit(failed ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
 // ============================================================================
-// FILE END: 2026-12-20T13:25:14Z
+// FILE END: 2026-12-20T14:41:43Z
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // ============================================================================

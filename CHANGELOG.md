@@ -2,6 +2,24 @@
 # Changelog
 All times are UTC (ISO 8601). Brief = "Shopping-Price-Tracker-Tiles-ProjectSpecifications-Brief-[AlwaysUpdated]". Version = primary app version + look + variation (brief 4.1).
 
+## 1.0.6.6.1 and 1.0.6.6.2 — 2026-12-20T14:41:43Z (Shopping mode and Shopping mode, high contrast, app 1.0.6)
+### Added
+- **1.0.6.6.1 Shopping mode** (`v1.0.6.6.1/`): a new look 6, for use in the store with one hand (proposal USE CASES [2.8]).
+  - **Bottom bar** (as look 4) with Home, Add, Receipt, Compare and List; More opens the other 7 screens. On wide screens all 12 fit in the bar.
+  - **Home** starts with four big in-store tiles: Receipt (scan), Add, List and Compare.
+  - **Your list** on Home: what is left to buy, each item with its cheapest store and price (the List screen's own rule). Tick items off right there; the tick is saved like on the List screen.
+  - The other screens follow as compact tiles.
+  - **Bigger text** (17 px) and controls (52 px), 26–28 px tick boxes, 56 px list rows.
+  - **Keep screen on** button (Screen Wake Lock), shown only where the browser supports it; let go when pressed again or when you leave the app.
+- **1.0.6.6.2 Shopping mode, high contrast** (`v1.0.6.6.2/`): the same look with high contrast on by default; solid list card borders, ink text, outlined tick boxes, dashed hover.
+- **Skin `v1.0.6.0.6`**, shared by both (released together): skin v1.0.6.0.5 plus the Shopping mode look. The bottom bar rules of look 4 are shared with it through `:is()`, with the same selector strength, so the Bottom bar looks keep their own skins unchanged.
+- Release copies of both in `releases/`.
+- **Launcher 1.0.6.0.9**: two tiles.
+- **Tile tests 1.0.6.0.6**: the bottom bar checks now also run on Shopping mode, plus 16 new Shopping mode checks. The dashboard tooltip check now measures again if Home was just redrawn (it failed once on timing).
+- Proposal USE CASES [2.8] (Shopping mode) done.
+### Not changed
+- Every earlier look folder, `releases/` and the earlier skins: rebuilt byte-for-byte identical.
+
 ## 1.0.4.5.1 and 1.0.4.5.2 — 2026-12-20T14:04:26Z (Dashboard and Dashboard, high contrast, app 1.0.4)
 ### Added
 - **1.0.4.5.1 Dashboard** (`v1.0.4.5.1/`): look 5 on app 1.0.4, the same as 1.0.6.5.1. Home opens with three chart cards (Spent this month with a 6-month bar chart, Latest prices, Cheapest store), each with hover tooltips, a table view and an Open button. App 1.0.4 has the same price, currency and standard-unit helpers as 1.0.6, so the charts follow the same rules.
