@@ -2,6 +2,17 @@
 # Changelog
 All times are UTC (ISO 8601). Brief = "Shopping-Price-Tracker-Tiles-ProjectSpecifications-Brief-[AlwaysUpdated]". Version = primary app version + look + variation (brief 4.1).
 
+## 1.0.4.8.1 and 1.0.4.8.2 — 2026-12-20T19:52:54Z (My tiles and My tiles, high contrast, app 1.0.4)
+### Added
+- **1.0.4.8.1 My tiles** (`v1.0.4.8.1/`): look 8 on the source app 1.0.4, the same rules as 1.0.6.8.1 (proposal USE CASES [2.9]). Large tiles layout; **Customise Home** editor with a Show tick box, ↑ and ↓, and drag and drop per screen; **Reset to standard** and **Done**; saved on this device (`spt_tiles_home`).
+- **1.0.4.8.2 My tiles, high contrast** (`v1.0.4.8.2/`): the same with high contrast on by default.
+- **Skin `v1.0.4.0.8`**, shared by both: skin v1.0.4.0.7 plus the My tiles code of skin v1.0.6.0.8, copied unchanged.
+- `tools/looks.json` 1.0.6.0.14; launcher 1.0.6.0.14 (two tiles after Shopping mode in the 1.0.4 group).
+- Release copies of both in `releases/`.
+- The tile tests run their My tiles checks on these looks too.
+### Not changed
+- Every earlier look folder, `releases/` and the earlier skins: rebuilt byte-for-byte identical. Look 8 stays the last look for both apps (variations .1 and .2).
+
 ## 1.0.6.8.1 and 1.0.6.8.2 — 2026-12-20T18:55:31Z (My tiles and My tiles, high contrast, app 1.0.6)
 ### Added
 - **1.0.6.8.1 My tiles** (`v1.0.6.8.1/`): a new look 8, Home the way you want it (proposal USE CASES [2.9]). Large tiles layout.

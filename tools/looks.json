@@ -2,8 +2,9 @@
   "_file_start": "2026-12-19T15:21:26Z",
   "_copyright": "Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)",
   "_about": "Look definitions: the one list that tools/build-looks.js, the tests, index.html and the Pages workflow all read. Version = <primary app version>.<look number>.<variation>. Each look names the source app version it is built on (primary) and its skin folder. Add a new look or variation here, then run npm run build.",
-  "_version": "1.0.6.0.13",
+  "_version": "1.0.6.0.14",
   "_version_history": [
+    "1.0.6.0.14 (2026-12-20T19:52:54Z) My tiles on app 1.0.4: looks 1.0.4.8.1 My tiles and 1.0.4.8.2 My tiles, high contrast (\"custom\": true, skin v1.0.4.0.8).",
     "1.0.6.0.13 (2026-12-20T18:55:31Z) Look 8, My tiles (USE CASES 2.9): 1.0.6.8.1 My tiles and 1.0.6.8.2 My tiles, high contrast (\"custom\": true, Large tiles layout, skin v1.0.6.0.8); storage.home_key.",
     "1.0.6.0.12 (2026-12-20T18:14:28Z) Main app on app 1.0.4: looks 1.0.4.7.1 Main app and 1.0.4.7.2 Main app, high contrast (\"main\": true, skin v1.0.4.0.7).",
     "1.0.6.0.11 (2026-12-20T17:27:28Z) Main app (brief 1.7): looks 1.0.6.7.1 Main app and 1.0.6.7.2 Main app, high contrast (\"main\": true); storage.default_key and default_look (the look the site opens by default).",
@@ -308,6 +309,29 @@
       "contrast": "high"
     },
     {
+      "version": "1.0.4.8.1",
+      "folder": "v1.0.4.8.1",
+      "look": "large",
+      "short_name": "My tiles",
+      "description": "Home the way you want it (USE CASES 2.9): Large tiles, showing only the screens you choose, in your order. Customise Home opens an editor on Home with one row per screen: a Show tick box, up and down buttons, and drag and drop with a mouse. Every change is saved on this device at once; Reset to standard shows all 11 in the menu order. Hidden screens stay in the menu, so nothing is lost. Light / dark / system themes. Built on the source app 1.0.4 (same rules as 1.0.6.8.1).",
+      "released": "2026-12-20T19:52:54Z",
+      "primary": "1.0.4",
+      "skin": "skin/v1.0.4.0.8",
+      "custom": true
+    },
+    {
+      "version": "1.0.4.8.2",
+      "folder": "v1.0.4.8.2",
+      "look": "large",
+      "short_name": "My tiles, high contrast",
+      "description": "My tiles (1.0.4.8.1) with the high contrast theme on by default: black on white (or white on black in dark mode), thick borders, solid colours, no shadows, underlined links and a heavy focus ring. In the Customise Home editor the rows have 3 px borders, hidden screens are dashed as well as struck through, tick boxes are outlined and the drop target has a 4 px outline. Tile colours reach WCAG AAA (7:1). Contrast switch: High / Normal / Device. Built on the source app 1.0.4 (same rules as 1.0.6.8.2).",
+      "released": "2026-12-20T19:52:54Z",
+      "primary": "1.0.4",
+      "skin": "skin/v1.0.4.0.8",
+      "custom": true,
+      "contrast": "high"
+    },
+    {
       "version": "1.0.6.5.1",
       "folder": "v1.0.6.5.1",
       "look": "dash",
@@ -396,5 +420,5 @@
       "contrast": "high"
     }
   ],
-  "_file_end": "2026-12-20T18:55:31Z"
+  "_file_end": "2026-12-20T19:52:54Z"
 }
