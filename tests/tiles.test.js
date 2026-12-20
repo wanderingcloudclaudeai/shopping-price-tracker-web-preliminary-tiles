@@ -1,10 +1,13 @@
 // ============================================================================
 // FILE START: 2026-12-19T16:54:39Z
 // tests/tiles.test.js — browser tests for the tile skin (every look)
-// Version 1.0.6.0.1
+// Version 1.0.6.0.2
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // Run:  node tests/tiles.test.js        (npm test runs it after the app suite)
 // VERSION HISTORY
+// - 1.0.6.0.2 (2026-12-20T02:01:02Z) Side menu with high contrast (1.0.6.3.2): side bar edge,
+//         hover by outline only (not the current screen's fill), current screen
+//         stripe and fill, drawer edge and an 85 % shade on phones.
 // - 1.0.6.0.1 (2026-12-20T00:58:21Z) Looks built on the source app 1.0.6: each look links only
 //         to the looks of its own source version and to its own baseline; 1.0.6
 //         tile texts (OCR scan) and "v1.0.6 baseline" link; high contrast OCR
@@ -144,6 +147,24 @@ function contrastWhite(hex) {
       await pm.goto(url(`${CFG.looks[0].folder}/shopping_price_checker.html`)); await pm.waitForTimeout(300);
       check('opening 1.0.4.1.1 leaves the contrast choice alone and shows no contrast switch', await pm.evaluate(() => localStorage.getItem('spt_tiles_contrast') === 'high' && !document.querySelector('#contrastBtn') && !document.documentElement.dataset.contrast));
       await mc.close();
+      if (L.look === 'side') {
+        // Side menu with high contrast (skin v1.0.6.0.2)
+        await p.click('#tilesContrastSeg [data-contrast=high]'); await p.waitForTimeout(100);
+        const nav = () => ev(() => { const n = document.querySelector('#menu'), cur = n.querySelector('[aria-current=page]'), cs = getComputedStyle(n), cc = getComputedStyle(cur);
+          return { edge: cs.borderRightWidth + ' ' + cs.borderRightStyle, stripe: cc.borderLeftWidth, curBg: cc.backgroundColor, weight: cc.fontWeight }; });
+        const n0 = await nav();
+        check('side high contrast: side bar has a solid 3 px edge', n0.edge === '3px solid', n0.edge);
+        check('side high contrast: current screen is yellow, bold, with an 8 px colour stripe', n0.curBg === 'rgb(255, 255, 0)' && n0.stripe === '8px' && Number(n0.weight) >= 700, JSON.stringify(n0));
+        await p.hover('#menu [data-screen=stores]'); await p.waitForTimeout(100);
+        const hv = await ev(() => { const cs = getComputedStyle(document.querySelector('#menu [data-screen=stores]')); return { bg: cs.backgroundColor, ol: cs.outlineStyle, w: cs.outlineWidth }; });
+        check('side high contrast: hover is a dashed outline, not the current screen fill', hv.ol === 'dashed' && hv.w === '3px' && hv.bg === 'rgb(255, 255, 255)', JSON.stringify(hv));
+        await p.mouse.move(700, 500);
+        await p.setViewportSize({ width: 390, height: 780 }); await p.waitForTimeout(150);
+        await p.click('#drawerBtn'); await p.waitForTimeout(350);
+        const sh = await ev(() => ({ shade: getComputedStyle(document.body, '::after').backgroundColor, edge: getComputedStyle(document.querySelector('#menu')).borderRightWidth }));
+        check('side high contrast: phone drawer has an edge and an almost solid shade (85 %)', sh.shade === 'rgba(0, 0, 0, 0.85)' && sh.edge === '3px', JSON.stringify(sh));
+        await p.keyboard.press('Escape'); await p.setViewportSize({ width: 1100, height: 850 }); await p.waitForTimeout(200);
+      }
       await p.click('nav [data-screen=home]');
     } else {
       check('no contrast switch in this look', await p.evaluate(() => !document.querySelector('#contrastBtn')));
@@ -209,6 +230,6 @@ function contrastWhite(hex) {
   process.exit(failed ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
 // ============================================================================
-// FILE END: 2026-12-20T00:58:21Z
+// FILE END: 2026-12-20T02:01:02Z
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // ============================================================================

@@ -2,6 +2,22 @@
 # Changelog
 All times are UTC (ISO 8601). Brief = "Shopping-Price-Tracker-Tiles-ProjectSpecifications-Brief-[AlwaysUpdated]". Version = primary app version + look + variation (brief 4.1).
 
+## 1.0.6.3.2 — 2026-12-20T02:01:02Z (Side menu, high contrast)
+### Added
+- **1.0.6.3.2** (`v1.0.6.3.2/`): the Side menu look (1.0.6.3.1) with the high contrast theme on by default. Light: black on white; dark: white on black. Thick borders, solid colours, no shadows, AAA tile colours, and a Contrast switch (High / Normal / Device). A release copy is in `releases/`.
+- **Skin `v1.0.6.0.2`**, used only by 1.0.6.3.2. It adds high contrast rules for the side menu:
+  - the side bar has a 3 px edge
+  - hover is a dashed outline only, so it never looks like the current screen
+  - the current screen keeps its yellow fill, outline and underline, and gets back its 8 px colour stripe
+  - menu labels are bold
+  - on phones, the drawer has an edge and the shade behind it is 85 % instead of 45 %
+- **Launcher 1.0.6.0.2**: a tile for 1.0.6.3.2.
+- **Tile tests 1.0.6.0.2**: 4 new side menu high contrast checks.
+### Why a new skin
+- A draft built with skin v1.0.6.0.1 showed three problems that only occur in the side menu look: hover had the same yellow fill as the current screen, the side bar had no edge against the page, and on phones the page showed through the drawer's shade.
+### Not changed
+- Every earlier look folder, `releases/` and the skins v1.0.4.0.1, v1.0.4.0.2 and v1.0.6.0.1: rebuilt byte-for-byte identical.
+
 ## 1.0.6.x — 2026-12-20T00:58:21Z (rebuilt on the source app 1.0.6)
 ### Added
 - **Five 1.0.6 looks**, one for each 1.0.4 look, built on the source app 1.0.6 (2026-12-19T21:57:31Z):

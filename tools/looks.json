@@ -2,8 +2,9 @@
   "_file_start": "2026-12-19T15:21:26Z",
   "_copyright": "Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)",
   "_about": "Look definitions: the one list that tools/build-looks.js, the tests, index.html and the Pages workflow all read. Version = <primary app version>.<look number>.<variation>. Each look names the source app version it is built on (primary) and its skin folder. Add a new look or variation here, then run npm run build.",
-  "_version": "1.0.6.0.1",
+  "_version": "1.0.6.0.2",
   "_version_history": [
+    "1.0.6.0.2 (2026-12-20T02:01:02Z) Look 1.0.6.3.2 (Side menu, high contrast), using the new skin v1.0.6.0.2 (side menu high contrast rules).",
     "1.0.6.0.1 (2026-12-20T00:58:21Z) Rebuilt on the source app 1.0.6: \"primaries\" replaces \"primary\" and \"baseline\" (one entry per source version, each with its own baseline); every look names its primary. New looks 1.0.6.1.1, 1.0.6.1.2, 1.0.6.2.1, 1.0.6.2.2, 1.0.6.3.1 (skin v1.0.6.0.1) and the v1.0.6 baseline. The 1.0.4 looks are unchanged.",
     "1.0.4.0.3 (2026-12-19T23:37:31Z) Look 1.0.4.2.2 (Large tiles, high contrast), using skin v1.0.4.0.2 unchanged.",
     "1.0.4.0.2 (2026-12-19T16:54:39Z) Look 1.0.4.1.2 (Small tiles, high contrast); every look names its skin folder; contrast_key.",
@@ -162,7 +163,18 @@
       "released": "2026-12-20T00:58:21Z",
       "primary": "1.0.6",
       "skin": "skin/v1.0.6.0.1"
+    },
+    {
+      "version": "1.0.6.3.2",
+      "folder": "v1.0.6.3.2",
+      "look": "side",
+      "short_name": "Side menu, high contrast",
+      "description": "Side menu (1.0.6.3.1) with the high contrast theme on by default: black on white (or white on black in dark mode), thick borders, solid colours, no shadows or see-through layers, underlined links and a heavy focus ring. The side bar has a 3 px edge; the current screen is yellow with an outline, underline and an 8 px colour stripe; hover is a dashed outline only; on phones the drawer has an edge and an almost solid shade behind it. Tile colours reach WCAG AAA (7:1). Contrast switch: High / Normal / Device. Built on the source app 1.0.6: OCR receipt scan (on-device or Claude AI vision with your own key), product search on History, similar products / synonyms, undo and snapshot levels.",
+      "released": "2026-12-20T02:01:02Z",
+      "primary": "1.0.6",
+      "skin": "skin/v1.0.6.0.2",
+      "contrast": "high"
     }
   ],
-  "_file_end": "2026-12-20T00:58:21Z"
+  "_file_end": "2026-12-20T02:01:02Z"
 }
