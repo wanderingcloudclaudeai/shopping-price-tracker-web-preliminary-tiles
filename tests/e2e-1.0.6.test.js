@@ -1,10 +1,13 @@
 // ============================================================================
 // FILE START: 2026-12-20T00:58:21Z
 // tests/e2e-1.0.6.test.js — the source app 1.0.6 browser tests, run against one tile look
-// Version 1.0.6.0.1  (source suite 1.0.6; brief 2.1 / 3.1: same functionality)
+// Version 1.0.6.0.2  (source suite 1.0.6; brief 2.1 / 3.1: same functionality)
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // Run:  node tests/e2e-1.0.6.test.js v1.0.6.1.1    (folder of the look; npm test runs every 1.0.6 look)
 // VERSION HISTORY
+// - 1.0.6.0.2 (2026-12-20T04:13:14Z) Bottom bar look (1.0.6.4.1): in the Android test, on a
+//         phone the Data screen is under More, so More is opened first (as a
+//         person would). No other change; the checks are the same.
 // - 1.0.6.0.1 (2026-12-20T00:58:21Z) Tiles repository: the source suite 1.0.6, unchanged except
 //         that the look folder comes from the command line; the footer line shows
 //         the tiles version; the v1.0.2–v1.0.5 baseline checks (those folders live
@@ -510,6 +513,8 @@ function check(name, cond, detail = '') {
       check('Android: permission granted → file linked and written', r.n === 1 && r.linked === 'prices.csv' && r.writes >= 1, JSON.stringify(r));
       // Side menu look on a phone: the menu is in the ☰ drawer, so open it first (as a person would)
       if (await ap.evaluate(() => document.documentElement.dataset.look === 'side' && getComputedStyle(document.getElementById('drawerBtn')).display !== 'none')) { await ap.click('#drawerBtn'); await ap.waitForTimeout(300); }
+      // Bottom bar look on a phone: Data is under More, so open More first
+      if (await ap.evaluate(() => document.documentElement.dataset.look === 'bottom' && getComputedStyle(document.getElementById('moreBtn')).display !== 'none')) { await ap.click('#moreBtn'); await ap.waitForTimeout(300); }
       await ap.click('nav [data-screen=data]');
       check('Android: Data screen explains the fallback', (await ap.textContent('#fileInfo')).includes('Android:'));
     } else check('Android: permission refused → explained, data loaded without linking', r.n === 1 && r.linked === '', JSON.stringify(r));
@@ -542,6 +547,6 @@ function check(name, cond, detail = '') {
   process.exit(failed ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
 // ============================================================================
-// FILE END: 2026-12-20T00:58:21Z
+// FILE END: 2026-12-20T04:13:14Z
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // ============================================================================

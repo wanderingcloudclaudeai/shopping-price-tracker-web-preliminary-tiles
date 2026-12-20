@@ -1,10 +1,16 @@
 // ============================================================================
 // FILE START: 2026-12-19T16:54:39Z
 // tests/tiles.test.js — browser tests for the tile skin (every look)
-// Version 1.0.6.0.2
+// Version 1.0.6.0.3
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // Run:  node tests/tiles.test.js        (npm test runs it after the app suite)
 // VERSION HISTORY
+// - 1.0.6.0.3 (2026-12-20T04:13:14Z) Bottom bar look (1.0.6.4.1): bar fixed to the bottom on
+//         phones and wide screens, 5 screens plus More on a phone (the other 7
+//         hidden), More opens and closes (screen choice, Escape, tap outside),
+//         More marked for a screen under it, 44 px buttons, footer and toast
+//         clear of the bar, all 12 screens in the bar on a wide screen; More is
+//         outside #menu so the Home screen still has 11 tiles.
 // - 1.0.6.0.2 (2026-12-20T02:01:02Z) Side menu with high contrast (1.0.6.3.2): side bar edge,
 //         hover by outline only (not the current screen's fill), current screen
 //         stripe and fill, drawer edge and an 85 % shade on phones.
@@ -184,6 +190,36 @@ function contrastWhite(hex) {
       await p.setViewportSize({ width: 1100, height: 850 }); await p.waitForTimeout(200);
       check('side bar shows on a wide screen', await inView() && await p.evaluate(() => getComputedStyle(document.querySelector('#menu')).position === 'fixed'));
     }
+    if (L.look === 'bottom') {
+      const vis = () => p.evaluate(() => [...document.querySelectorAll('#menu button')].filter(b => b.offsetParent).map(b => b.dataset.screen).join(','));
+      const barAtBottom = () => p.evaluate(() => { const r = document.querySelector('#menu').getBoundingClientRect(); return getComputedStyle(document.querySelector('#menu')).position === 'fixed' && Math.abs(r.bottom - innerHeight) < 1; });
+      const open = () => p.evaluate(() => document.documentElement.classList.contains('more-open') && document.querySelector('#moreBtn').getAttribute('aria-expanded') === 'true');
+      check('bottom bar is fixed to the bottom on a phone', await barAtBottom());
+      check('phone bar shows Home, Add, Receipt, Records, List', await vis() === 'home,add,receipt,records,list', await vis());
+      check('More button shows, outside the menu', await p.evaluate(() => { const m = document.querySelector('#moreBtn'); return getComputedStyle(m).display !== 'none' && !m.closest('#menu') && m.getAttribute('aria-controls') === 'menu'; }));
+      check('bar buttons are at least 44 px tall', await p.evaluate(() => [...document.querySelectorAll('#menu button, #moreBtn')].filter(b => getComputedStyle(b).display !== 'none').every(b => b.getBoundingClientRect().height >= 44)));
+      await p.click('#moreBtn'); await p.waitForTimeout(250);
+      check('More opens the other 7 screens', await open() && (await vis()).split(',').length === 12);
+      check('opened rows sit above the bar row', await p.evaluate(() => document.querySelector('#menu [data-screen=history]').getBoundingClientRect().bottom <= document.querySelector('#menu [data-screen=home]').getBoundingClientRect().top + 1));
+      await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+      check('Escape closes More', !(await open()));
+      await p.click('#moreBtn'); await p.waitForTimeout(200);
+      await p.mouse.click(180, 150); await p.waitForTimeout(200);
+      check('a tap outside closes More', !(await open()));
+      await p.click('#moreBtn'); await p.waitForTimeout(200);
+      await p.click('#menu [data-screen=stores]'); await p.waitForTimeout(300);
+      check('choosing a screen under More opens it and closes More', !(await open()) && await p.evaluate(() => currentScreen === 'stores'));
+      check('More is marked while that screen is open', await p.evaluate(() => document.querySelector('#moreBtn').classList.contains('has-current')));
+      await p.evaluate(() => scrollTo(0, 1e6)); await p.waitForTimeout(150);
+      check('footer stays clear of the bar', await p.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('footer.copyright')); return r.getBoundingClientRect().bottom <= document.querySelector('#menu').getBoundingClientRect().top + 1; }));
+      check('messages (toast) sit above the bar', await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('#toast')).bottom) >= document.querySelector('#menu').getBoundingClientRect().height));
+      await p.click('#menu [data-screen=home]'); await p.waitForTimeout(200);
+      check('More not marked on a bar screen', await p.evaluate(() => !document.querySelector('#moreBtn').classList.contains('has-current')));
+      await p.setViewportSize({ width: 1100, height: 850 }); await p.waitForTimeout(200);
+      check('wide screen: all 12 screens in the bar, no More', (await vis()).split(',').length === 12 && await p.evaluate(() => getComputedStyle(document.querySelector('#moreBtn')).display === 'none') && await barAtBottom());
+      check('wide screen: the bar is one row', await p.evaluate(() => new Set([...document.querySelectorAll('#menu button')].map(b => Math.round(b.getBoundingClientRect().top))).size === 1));
+      check('Home still has 11 screen tiles', await p.locator('#screen-home [data-go]').count() === 11);
+    }
     check('no page errors', errs.length === 0, errs.join(' | '));
     await ctx.close();
   }
@@ -230,6 +266,6 @@ function contrastWhite(hex) {
   process.exit(failed ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
 // ============================================================================
-// FILE END: 2026-12-20T02:01:02Z
+// FILE END: 2026-12-20T04:13:14Z
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // ============================================================================

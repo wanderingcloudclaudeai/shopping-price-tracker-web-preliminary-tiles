@@ -2,6 +2,21 @@
 # Changelog
 All times are UTC (ISO 8601). Brief = "Shopping-Price-Tracker-Tiles-ProjectSpecifications-Brief-[AlwaysUpdated]". Version = primary app version + look + variation (brief 4.1).
 
+## 1.0.6.4.1 — 2026-12-20T04:13:14Z (Bottom bar, app 1.0.6)
+### Added
+- **1.0.6.4.1** (`v1.0.6.4.1/`): a new look 4, the menu as a bar fixed to the bottom of the screen like a phone app. Each screen is an icon over a short label; the current screen has a coloured line on top. A release copy is in `releases/`.
+  - wide screens (900 px and up): all 12 screens in one row
+  - phones: Home, Add, Receipt, Records and List, plus **More**, which opens the other 7 screens in rows above the bar. It closes on a screen choice, Escape or a tap outside, and is marked when the open screen is one of the 7
+  - the page, footer and messages stay clear of the bar; safe-area padding for phones with a home indicator
+- **Skin `v1.0.6.0.3`**: skin v1.0.6.0.2 plus the bottom bar rules and the More button. Only 1.0.6.4.1 uses it. It also holds basic high contrast rules for the bar, ready for a later 1.0.6.4.2.
+- **Launcher 1.0.6.0.4**: a tile for 1.0.6.4.1.
+- **Tile tests 1.0.6.0.3**: 16 bottom bar checks.
+- **1.0.6 suite 1.0.6.0.2**: on a phone, the Android step opens More before the Data screen (as a person would). The checks are the same.
+### Why More is outside the menu
+- The app sends every click inside `#menu` to `show()`. More sits next to the menu, so the app code stays unchanged and the Home screen still shows 11 tiles.
+### Not changed
+- Every earlier look folder, `releases/` and the earlier skins: rebuilt byte-for-byte identical.
+
 ## 1.0.4.3.2 — 2026-12-20T02:36:24Z (Side menu, high contrast, app 1.0.4)
 ### Added
 - **1.0.4.3.2** (`v1.0.4.3.2/`): the Side menu look on app 1.0.4 with high contrast on by default, matching 1.0.6.3.2. A release copy is in `releases/`.

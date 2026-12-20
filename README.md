@@ -13,6 +13,7 @@ Site (once GitHub Pages is on): `https://wanderingcloudclaudeai.github.io/shoppi
 | 1.0.6.2.2 | Large tiles, high contrast (app 1.0.6) | `v1.0.6.2.2/shopping_price_checker.html` | As 1.0.4.2.2, with the 1.0.6 features |
 | 1.0.6.3.1 | Side menu (app 1.0.6) | `v1.0.6.3.1/shopping_price_checker.html` | As 1.0.4.3.1, with the 1.0.6 features |
 | 1.0.6.3.2 | Side menu, high contrast (app 1.0.6) | `v1.0.6.3.2/shopping_price_checker.html` | Side menu with high contrast on by default: a solid side bar edge, current screen clearly marked, hover by outline only |
+| 1.0.6.4.1 | Bottom bar (app 1.0.6) | `v1.0.6.4.1/shopping_price_checker.html` | Menu bar at the bottom like a phone app; on phones five screens plus More for the other seven |
 | 1.0.6 | Baseline (revision backup) | `v1.0.6/shopping_price_checker.html` | The source app 1.0.6 without tiles, with its own data |
 | 1.0.4.1.1 | Small tiles | `v1.0.4.1.1/shopping_price_checker.html` | Small square Home tiles; menu as a strip of coloured tiles |
 | 1.0.4.1.2 | Small tiles, high contrast | `v1.0.4.1.2/shopping_price_checker.html` | Small tiles with high contrast on by default (black/white, thick borders, AAA colours); switch High / Normal / Device |
@@ -34,7 +35,7 @@ Site (once GitHub Pages is on): `https://wanderingcloudclaudeai.github.io/shoppi
 ## How the looks are built
 Each source release is kept unchanged in `upstream/` and listed in `tools/looks.json` "primaries"; each look names the one it is built on. `tools/build-looks.js` copies it into each look folder and adds:
 - `skin/v<skin version>/tiles.css`: themes, colours and the rules for each look (`html[data-look=…]`, `html[data-contrast=high]`)
-- `skin/v<skin version>/tiles.js`: Home screen, menu tiles, theme and contrast switches, drawer, Appearance card
+- `skin/v<skin version>/tiles.js`: Home screen, menu tiles, theme and contrast switches, drawer, More button (bottom bar), Appearance card
 - Each look names its skin folder in `tools/looks.json`. A new look gets a new skin version, so released looks never change.
 - its own storage name, service worker cache (`sptt-<version>`) and manifest
 
@@ -49,7 +50,7 @@ npm run build
 ```bash
 npm test
 ```
-`npm test` runs, on every look, the source app's suite for that look's version: `tests/e2e.test.js` for 1.0.4 (120 checks) and `tests/e2e-1.0.6.test.js` for 1.0.6 (176 checks). Then it runs `tests/tiles.test.js` (387 checks).
+`npm test` runs, on every look, the source app's suite for that look's version: `tests/e2e.test.js` for 1.0.4 (120 checks) and `tests/e2e-1.0.6.test.js` for 1.0.6 (176 checks). Then it runs `tests/tiles.test.js` (429 checks).
 
 To redo all this for a new primary version, follow `docs/Tiles-Prompt-Summary_v1.0.6.0.1_2026-12-20T005821Z.md` (brief 1.6).
 
@@ -69,10 +70,10 @@ One-time setup: **Settings → Pages → Build and deployment → Source: GitHub
 ## Files
 - `index.html`: launcher
 - `starter_v1.0.0.html`, `css/`, `js/`, `archive/`, `.nojekyll`: starter page from PR #1 and its backup
-- `v1.0.6.1.1/` … `v1.0.6.3.2/` and `v1.0.4.1.1/` … `v1.0.4.3.2/`: the looks (built, committed, published)
+- `v1.0.6.1.1/` … `v1.0.6.4.1/` and `v1.0.4.1.1/` … `v1.0.4.3.2/`: the looks (built, committed, published)
 - `v1.0.6/`, `v1.0.4/`: source baselines (revision backups)
 - `upstream/`: the untouched source releases (1.0.4 and 1.0.6)
-- `skin/v1.0.4.0.1/`, `skin/v1.0.4.0.2/`, `skin/v1.0.4.0.3/`, `skin/v1.0.6.0.1/`, `skin/v1.0.6.0.2/`, `tools/build-looks.js`, `tools/looks.json`: the build
+- `skin/v1.0.4.0.1/`, `skin/v1.0.4.0.2/`, `skin/v1.0.4.0.3/`, `skin/v1.0.6.0.1/`, `skin/v1.0.6.0.2/`, `skin/v1.0.6.0.3/`, `tools/build-looks.js`, `tools/looks.json`: the build
 - `tools/checksums.js`, `CHECKSUMS.sha256`: file checksums
 - `releases/`: single-file copies of each look
 - `tests/`: browser tests
@@ -84,4 +85,4 @@ Known limits are those of the source app (see its README): cloud backup needs yo
 ## Copyright
 Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 
-<!-- FILE END: 2026-12-20T02:36:24Z · Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic) -->
+<!-- FILE END: 2026-12-20T04:13:14Z · Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic) -->
