@@ -2,9 +2,13 @@
 // FILE START: 2026-12-19T15:21:26Z
 // tools/build-looks.js — builds every tile look (and the source baseline)
 // from the untouched source app in upstream/
-// Version 1.0.6.0.2
+// Version 1.0.6.0.3
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // VERSION HISTORY
+// - 1.0.6.0.3 (2026-12-20T18:55:31Z) My tiles look (USE CASES 2.9, 1.0.6.8.1 and 1.0.6.8.2): a look
+//             with "custom": true also gets TILES.custom and homeKey
+//             (storage.home_key), where its Home tile choice and order are
+//             saved. Every other look's TILES is unchanged.
 // - 1.0.6.0.2 (2026-12-20T17:27:28Z) Main app look (brief 1.7, 1.0.6.7.1 and 1.0.6.7.2): a look
 //             with "main": true also gets TILES.main, allLooks (every look of
 //             both source versions released by its date), baselines,
@@ -150,6 +154,9 @@ function buildLook(L) {
       .map(({ version, folder, look, short_name, primary, contrast }) => ({ version, folder, look, short_name, primary, contrast: contrast || 'normal' }));
     conf.baselines = CFG.primaries.map(P2 => ({ version: P2.version, folder: P2.baseline.folder }));
   }
+  // My tiles look (USE CASES 2.9): Home tiles chosen and ordered by the user,
+  // saved on the device. Only looks marked "custom" get these fields.
+  if (L.custom) { conf.custom = true; conf.homeKey = CFG.storage.home_key; }
   let h = storage(source, CFG.storage.indexeddb, CFG.storage.settings_key);
   h = baselineLinks(h, P);
   h = once(h, '<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + banner(`FILE START: ${L.released}`, [
@@ -210,6 +217,6 @@ CFG.looks.forEach(buildLook);
 CFG.primaries.forEach(buildBaseline);
 console.log(`Built ${CFG.looks.length} looks (${CFG.looks.map(l => l.version).join(', ')}) and the ${CFG.primaries.map(P => P.baseline.folder).join(', ')} baselines from ${CFG.primaries.map(P => P.source_file).join(', ')}`);
 // ============================================================================
-// FILE END: 2026-12-20T17:27:28Z
+// FILE END: 2026-12-20T18:55:31Z
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // ============================================================================

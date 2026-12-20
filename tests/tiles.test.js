@@ -1,10 +1,16 @@
 // ============================================================================
 // FILE START: 2026-12-19T16:54:39Z
 // tests/tiles.test.js — browser tests for the tile skin (every look)
-// Version 1.0.6.0.7
+// Version 1.0.6.0.8
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // Run:  node tests/tiles.test.js        (npm test runs it after the app suite)
 // VERSION HISTORY
+// - 1.0.6.0.8 (2026-12-20T18:55:31Z) My tiles (USE CASES 2.9, 1.0.6.8.1 and 1.0.6.8.2): Customise Home
+//             button, editor with one row per screen and focus on its heading,
+//             hiding a tile (menu keeps it, focus stays), ↑ / ↓ (first and last
+//             disabled, focus stays), drag and drop, saved after reload, every
+//             tile hidden shows a note, Reset to standard, Done; high contrast
+//             rows have 3 px borders.
 // - 1.0.6.0.7 (2026-12-20T17:27:28Z) Main app (brief 1.7, 1.0.6.7.1 and 1.0.6.7.2): its Appearance card
 //             keeps theme and contrast only, and the "App Look and Version" card
 //             links every look of both apps and both baselines (files exist);
@@ -412,6 +418,46 @@ function contrastWhite(hex) {
         check('shop high contrast: list card has 3 px borders, an 8 px top and ink text', H.b === '3px' && H.t === '8px' && H.sb === H.ink, JSON.stringify(H));
       }
     }
+    if (L.custom) {
+      // My tiles (USE CASES 2.9): choose and order the Home tiles
+      await p.click('nav [data-screen=home]'); await p.waitForTimeout(2200);   // past the first redraws
+      const order = () => p.evaluate(() => [...document.querySelectorAll('#screen-home .tiles-grid [data-go]')].map(t => t.dataset.go).join(','));
+      const STD = await p.evaluate(() => [...document.querySelectorAll('#menu button')].map(b => b.dataset.screen).filter(x => x !== 'home').join(','));
+      check('custom: Home starts with all 11 tiles in the menu order', await order() === STD);
+      check('custom: Customise Home button, closed', await p.getAttribute('#tilesEditBtn', 'aria-expanded') === 'false');
+      await p.click('#tilesEditBtn'); await p.waitForTimeout(100);
+      check('custom: the editor opens with one row per screen (11), focus on its heading', await p.locator('#tilesEdit .te-row').count() === 11 &&
+        await p.evaluate(() => document.activeElement === document.querySelector('#tilesEdit h2')) && await p.getAttribute('#tilesEditBtn', 'aria-expanded') === 'true');
+      check('custom: first ↑ and last ↓ are disabled', await p.evaluate(() => { const r = document.querySelectorAll('.te-row'); return r[0].querySelector('[data-te-up]').disabled && r[r.length - 1].querySelector('[data-te-down]').disabled; }));
+      await p.uncheck('[data-te-show=basket]'); await p.waitForTimeout(100);
+      check('custom: unticking hides the tile (10 left), focus stays on the tick box', !(await order()).includes('basket') && (await order()).split(',').length === 10 &&
+        await p.evaluate(() => document.activeElement.dataset.teShow === 'basket'));
+      check('custom: a hidden screen stays in the menu', await p.locator('#menu [data-screen=basket]').count() === 1);
+      await p.click('[data-te-up=list]'); await p.click('[data-te-up=list]'); await p.waitForTimeout(100);
+      check('custom: ↑ moves a tile up, focus stays on ↑', (await order()).split(',').indexOf('list') === STD.split(',').indexOf('list') - 2 && await p.evaluate(() => document.activeElement.dataset.teUp === 'list'));
+      await p.click('[data-te-down=add]'); await p.waitForTimeout(100);
+      check('custom: ↓ moves a tile down, focus stays on ↓', (await order()).startsWith('receipt,add') && await p.evaluate(() => document.activeElement.dataset.teDown === 'add'));
+      await p.setViewportSize({ width: 1100, height: 1900 });
+      await p.dragAndDrop('.te-row[data-te=settings]', '.te-row[data-te=receipt]'); await p.waitForTimeout(150);
+      check('custom: drag and drop puts a tile before the one it is dropped on', (await order()).startsWith('settings,receipt'), await order());
+      await p.setViewportSize({ width: 1100, height: 850 });
+      const saved = await order();
+      await p.reload(); await p.waitForTimeout(500);
+      check('custom: the choice and order are kept after reload, editor closed', await order() === saved && await p.locator('#tilesEdit').count() === 0);
+      check('custom: the bar says how many are shown', (await p.textContent('#screen-home .te-bar')).includes('10 of 11 tiles shown'));
+      await p.click('#tilesEditBtn'); await p.waitForTimeout(2200);
+      for (const x of STD.split(',')) { if (await p.isChecked(`[data-te-show=${x}]`)) await p.uncheck(`[data-te-show=${x}]`); }
+      check('custom: with every tile hidden Home says so', await p.locator('#screen-home .tiles-grid[aria-label=Screens]').count() === 0 && (await p.textContent('#screen-home')).includes('All tiles are hidden'));
+      await p.click('#tilesEditReset'); await p.waitForTimeout(100);
+      check('custom: Reset to standard shows all 11 in the menu order', await order() === STD);
+      if (L.contrast === 'high') {
+        await p.evaluate(() => document.querySelector('#tilesContrastSeg [data-contrast=high]').click());
+        check('custom high contrast: editor rows have 3 px borders', await p.evaluate(() => getComputedStyle(document.querySelector('.te-row')).borderTopWidth) === '3px');
+      }
+      await p.click('#tilesEditDone'); await p.waitForTimeout(100);
+      check('custom: Done closes the editor, focus back on Customise Home', await p.locator('#tilesEdit').count() === 0 && await p.evaluate(() => document.activeElement.id === 'tilesEditBtn'));
+      check('custom: Home still has 11 [data-go] tiles', await p.locator('#screen-home [data-go]').count() === 11);
+    }
     if (L.main) {
       // Main app (brief 1.7): one interface and the App Look and Version section
       await p.click('nav [data-screen=home]'); await p.waitForTimeout(100);
@@ -502,6 +548,6 @@ function contrastWhite(hex) {
   process.exit(failed ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
 // ============================================================================
-// FILE END: 2026-12-20T17:27:28Z
+// FILE END: 2026-12-20T18:55:31Z
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // ============================================================================

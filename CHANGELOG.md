@@ -2,6 +2,24 @@
 # Changelog
 All times are UTC (ISO 8601). Brief = "Shopping-Price-Tracker-Tiles-ProjectSpecifications-Brief-[AlwaysUpdated]". Version = primary app version + look + variation (brief 4.1).
 
+## 1.0.6.8.1 and 1.0.6.8.2 — 2026-12-20T18:55:31Z (My tiles and My tiles, high contrast, app 1.0.6)
+### Added
+- **1.0.6.8.1 My tiles** (`v1.0.6.8.1/`): a new look 8, Home the way you want it (proposal USE CASES [2.9]). Large tiles layout.
+  - **Customise Home** opens an editor on Home: one row per screen with a Show tick box, ↑ and ↓ buttons, and drag and drop with a mouse.
+  - Every change is saved on this device at once (`spt_tiles_home`) and focus stays on the control you used.
+  - **Reset to standard** shows all 11 in the menu order; **Done** closes the editor.
+  - Hidden screens stay in the menu. If every tile is hidden, Home says so.
+- **1.0.6.8.2 My tiles, high contrast** (`v1.0.6.8.2/`): the same with high contrast on by default; editor rows with 3 px borders, hidden rows dashed, outlined tick boxes, a 4 px drop outline.
+- **Skin `v1.0.6.0.8`**, shared by both: skin v1.0.6.0.7 plus the My tiles editor (`TILES.custom`).
+- **Build 1.0.6.0.3**: looks marked `"custom": true` also get `TILES.custom` and `homeKey`. Other looks' build is unchanged.
+- `tools/looks.json` 1.0.6.0.13: `storage.home_key`.
+- Release copies of both in `releases/`.
+- **Launcher 1.0.6.0.13**: two tiles after Shopping mode.
+- **Tile tests 1.0.6.0.8**: My tiles checks (editor, hiding, ↑ ↓, drag and drop, saved after reload, all hidden, reset, Done, high contrast rows).
+- Proposal USE CASES [2.9] done.
+### Not changed
+- Every earlier look folder, `releases/` and the earlier skins: rebuilt byte-for-byte identical. The Main apps' App Look and Version lists are frozen at their release, so they do not list look 8 yet.
+
 ## 1.0.4.7.1 and 1.0.4.7.2 — 2026-12-20T18:14:28Z (Main app and Main app, high contrast, app 1.0.4; brief 1.7)
 ### Added
 - **1.0.4.7.1 Main app** (`v1.0.4.7.1/`): look 7 on app 1.0.4, the same as 1.0.6.7.1. Home has the 11 screen tiles and the App Look and Version button. The App Look and Version card lists all 28 looks of both apps and both baselines, each with a radio button to make it the default and an Open link.

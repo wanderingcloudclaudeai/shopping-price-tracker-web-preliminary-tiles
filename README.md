@@ -21,6 +21,8 @@ Site (once GitHub Pages is on): `https://wanderingcloudclaudeai.github.io/shoppi
 | 1.0.6.5.2 | Dashboard, high contrast (app 1.0.6) | `v1.0.6.5.2/shopping_price_checker.html` | Dashboard with high contrast on by default: bars in the text colour, bold chart labels |
 | 1.0.6.6.1 | Shopping mode (app 1.0.6) | `v1.0.6.6.1/shopping_price_checker.html` | For use in the store: bottom bar with Add, Receipt, List, Compare; big in-store tiles; tick your list off on Home; Keep screen on |
 | 1.0.6.6.2 | Shopping mode, high contrast (app 1.0.6) | `v1.0.6.6.2/shopping_price_checker.html` | Shopping mode with high contrast on by default |
+| 1.0.6.8.1 | My tiles (app 1.0.6) | `v1.0.6.8.1/shopping_price_checker.html` | Large tiles; choose which screens show on Home and in what order (USE CASES 2.9), saved on the device |
+| 1.0.6.8.2 | My tiles, high contrast (app 1.0.6) | `v1.0.6.8.2/shopping_price_checker.html` | My tiles with high contrast on by default |
 | 1.0.6 | Baseline (revision backup) | `v1.0.6/shopping_price_checker.html` | The source app 1.0.6 without tiles, with its own data |
 | 1.0.4.1.1 | Small tiles | `v1.0.4.1.1/shopping_price_checker.html` | Small square Home tiles; menu as a strip of coloured tiles |
 | 1.0.4.1.2 | Small tiles, high contrast | `v1.0.4.1.2/shopping_price_checker.html` | Small tiles with high contrast on by default (black/white, thick borders, AAA colours); switch High / Normal / Device |
@@ -65,7 +67,7 @@ npm run build
 ```bash
 npm test
 ```
-`npm test` runs, on every look, the source app's suite for that look's version: `tests/e2e.test.js` for 1.0.4 (120 checks) and `tests/e2e-1.0.6.test.js` for 1.0.6 (176 checks). Then it runs `tests/tiles.test.js` (1227 checks).
+`npm test` runs, on every look, the source app's suite for that look's version: `tests/e2e.test.js` for 1.0.4 (120 checks) and `tests/e2e-1.0.6.test.js` for 1.0.6 (176 checks). Then it runs `tests/tiles.test.js` (1322 checks).
 
 To redo all this for a new primary version, follow `docs/Tiles-Prompt-Summary_v1.0.6.0.1_2026-12-20T005821Z.md` (brief 1.6).
 
@@ -85,10 +87,10 @@ One-time setup: **Settings → Pages → Build and deployment → Source: GitHub
 ## Files
 - `index.html`: launcher
 - `starter_v1.0.0.html`, `css/`, `js/`, `archive/`, `.nojekyll`: starter page from PR #1 and its backup
-- `v1.0.6.1.1/` … `v1.0.6.7.2/` and `v1.0.4.1.1/` … `v1.0.4.7.2/`: the looks (built, committed, published)
+- `v1.0.6.1.1/` … `v1.0.6.8.2/` and `v1.0.4.1.1/` … `v1.0.4.7.2/`: the looks (built, committed, published)
 - `v1.0.6/`, `v1.0.4/`: source baselines (revision backups)
 - `upstream/`: the untouched source releases (1.0.4 and 1.0.6)
-- `skin/v1.0.4.0.1/`, `skin/v1.0.4.0.2/`, `skin/v1.0.4.0.3/`, `skin/v1.0.4.0.4/`, `skin/v1.0.4.0.5/`, `skin/v1.0.4.0.6/`, `skin/v1.0.4.0.7/`, `skin/v1.0.6.0.1/`, `skin/v1.0.6.0.2/`, `skin/v1.0.6.0.3/`, `skin/v1.0.6.0.4/`, `skin/v1.0.6.0.5/`, `skin/v1.0.6.0.6/`, `skin/v1.0.6.0.7/`, `tools/build-looks.js`, `tools/looks.json`: the build
+- `skin/v1.0.4.0.1/`, `skin/v1.0.4.0.2/`, `skin/v1.0.4.0.3/`, `skin/v1.0.4.0.4/`, `skin/v1.0.4.0.5/`, `skin/v1.0.4.0.6/`, `skin/v1.0.4.0.7/`, `skin/v1.0.6.0.1/`, `skin/v1.0.6.0.2/`, `skin/v1.0.6.0.3/`, `skin/v1.0.6.0.4/`, `skin/v1.0.6.0.5/`, `skin/v1.0.6.0.6/`, `skin/v1.0.6.0.7/`, `skin/v1.0.6.0.8/`, `tools/build-looks.js`, `tools/looks.json`: the build
 - `tools/checksums.js`, `CHECKSUMS.sha256`: file checksums
 - `releases/`: single-file copies of each look
 - `tests/`: browser tests
@@ -100,4 +102,4 @@ Known limits are those of the source app (see its README): cloud backup needs yo
 ## Copyright
 Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 
-<!-- FILE END: 2026-12-20T18:14:28Z · Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic) -->
+<!-- FILE END: 2026-12-20T18:55:31Z · Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic) -->
