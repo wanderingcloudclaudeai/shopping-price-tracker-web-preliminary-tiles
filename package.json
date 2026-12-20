@@ -1,10 +1,10 @@
 {
   "name": "shopping-price-tracker-web-tiles",
   "version": "1.0.6",
-  "_tiles_version": "1.0.6.0.10",
+  "_tiles_version": "1.0.6.0.11",
   "_file_start": "2026-12-19T15:21:26Z",
   "private": true,
-  "description": "Shopping Price Tracker — tile looks built from the source app: 1.0.6.1.1, 1.0.6.1.2, 1.0.6.2.1, 1.0.6.2.2, 1.0.6.3.1, 1.0.6.3.2, 1.0.6.4.1, 1.0.6.4.2, 1.0.6.5.1, 1.0.6.5.2, 1.0.6.6.1, 1.0.6.6.2 (source 1.0.6) and 1.0.4.1.1, 1.0.4.1.2, 1.0.4.2.1, 1.0.4.2.2, 1.0.4.3.1, 1.0.4.3.2, 1.0.4.4.1, 1.0.4.4.2, 1.0.4.5.1, 1.0.4.5.2, 1.0.4.6.1, 1.0.4.6.2 (source 1.0.4)",
+  "description": "Shopping Price Tracker — tile looks built from the source app: 1.0.6.1.1, 1.0.6.1.2, 1.0.6.2.1, 1.0.6.2.2, 1.0.6.3.1, 1.0.6.3.2, 1.0.6.4.1, 1.0.6.4.2, 1.0.6.5.1, 1.0.6.5.2, 1.0.6.6.1, 1.0.6.6.2, 1.0.6.7.1 (Main app, default), 1.0.6.7.2 (source 1.0.6) and 1.0.4.1.1, 1.0.4.1.2, 1.0.4.2.1, 1.0.4.2.2, 1.0.4.3.1, 1.0.4.3.2, 1.0.4.4.1, 1.0.4.4.2, 1.0.4.5.1, 1.0.4.5.2, 1.0.4.6.1, 1.0.4.6.2 (source 1.0.4)",
   "scripts": {
     "build": "node tools/build-looks.js",
     "test": "node tests/run-all.js",
@@ -17,5 +17,5 @@
   "author": "Naresh Seegobin (www.nareshseegobin.com)",
   "license": "UNLICENSED",
   "_copyright": "Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)",
-  "_file_end": "2026-12-20T15:37:02Z"
+  "_file_end": "2026-12-20T17:27:28Z"
 }

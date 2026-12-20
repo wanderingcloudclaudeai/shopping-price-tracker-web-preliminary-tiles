@@ -2,6 +2,24 @@
 # Changelog
 All times are UTC (ISO 8601). Brief = "Shopping-Price-Tracker-Tiles-ProjectSpecifications-Brief-[AlwaysUpdated]". Version = primary app version + look + variation (brief 4.1).
 
+## 1.0.6.7.1 and 1.0.6.7.2 — 2026-12-20T17:27:28Z (Main app and Main app, high contrast, app 1.0.6; brief 1.7)
+The brief (now headed 1.0.6.1.x) adds 1.7: clean up the main app page to one interface, Small tiles, as the default opening page, with a sub section "App Look and Version" where every look, earlier versions included, can be chosen, and a radio button to make one the new default. Look 7 is that main app.
+### Added
+- **1.0.6.7.1 Main app** (`v1.0.6.7.1/`): Small tiles, the page the site opens by default.
+  - **Home** keeps the 11 screen tiles; the "Other looks" grid is gone. In its place one **App Look and Version** button names the current default and opens the section.
+  - **App Look and Version** (a card in Settings, below Appearance): every look of both apps (1.0.6 and 1.0.4) and both source baselines (earlier versions), grouped by app. Each row has a radio button to make it the default, its name, version and contrast, and an Open link. The current look and the default are marked in words. "Use the standard default" goes back to the Main app. The choice is saved on the device (`spt_tiles_default`).
+  - Appearance keeps the theme and contrast switches only.
+- **1.0.6.7.2 Main app, high contrast** (`v1.0.6.7.2/`): the same with high contrast on by default; 24 px radio buttons with a 3 px outline, 3 px row borders (5 px for the default).
+- **Site main page** (`index.html`, launcher 1.0.6.0.11): opens the default look (the saved choice, else the Main app). The list of all looks is shown at `index.html#looks`, when opened from a look's "All looks" link, or without script. New "Open the app" button names the default; two Main app tiles first in the 1.0.6 group.
+- **Skin `v1.0.6.0.7`**: skin v1.0.6.0.6 plus the main app (`TILES.main`).
+- **Build 1.0.6.0.2**: looks marked `"main": true` also get every look of both apps, the baselines and the default key. Other looks' build is unchanged.
+- `tools/looks.json` 1.0.6.0.11: `storage.default_key` and `default_look`.
+- Release copies of both in `releases/`.
+- **Tile tests 1.0.6.0.7**: main app checks (Home, the section, radios, saving, reset, high contrast radios) and the main page checks (opens the Main app, opens the saved default, ignores an unknown value, `#looks` shows all looks).
+- Brief 1.7 done. Proposal USE CASES [2.11] (the launcher remembers a look) is covered by the default look.
+### Not changed
+- Every earlier look folder, `releases/` and the earlier skins: rebuilt byte-for-byte identical. Their "All looks" link (`../index.html`) still shows all looks, because it comes from a look on the same site.
+
 ## 1.0.4.6.1 and 1.0.4.6.2 — 2026-12-20T15:37:02Z (Shopping mode and Shopping mode, high contrast, app 1.0.4)
 ### Added
 - **1.0.4.6.1 Shopping mode** (`v1.0.4.6.1/`): look 6 on app 1.0.4, the same as 1.0.6.6.1. Bottom bar with Home, Add, Receipt, Compare and List; four big in-store tiles; Your list on Home with each item's cheapest store, ticked off and saved like the List screen; bigger text and controls; Keep screen on where the browser supports it. App 1.0.4 has the same list and price helpers as 1.0.6.

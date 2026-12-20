@@ -3,10 +3,12 @@
 
 Tile looks for the [Shopping Price Tracker](https://github.com/wanderingcloudclaudeai/shopping-price-tracker-web-preliminary) app, built on its versions 1.0.6 (newest) and 1.0.4. Every look has the same features as the source version it is built on. The looks only change how it looks and how you move around.
 
-Site (once GitHub Pages is on): `https://wanderingcloudclaudeai.github.io/shopping-price-tracker-web-preliminary-tiles/`. It opens a launcher with one tile per look.
+Site (once GitHub Pages is on): `https://wanderingcloudclaudeai.github.io/shopping-price-tracker-web-preliminary-tiles/`. It opens the default look: the **Main app 1.0.6.7.1** (brief 1.7), or the look chosen as default in the app's **App Look and Version** section (Settings). The launcher with one tile per look is at `index.html#looks` (and opens from every look's "All looks" link).
 
 | Version | Look | Folder / address | What it is |
 |---|---|---|---|
+| 1.0.6.7.1 | Main app (app 1.0.6, default) | `v1.0.6.7.1/shopping_price_checker.html` | Brief 1.7: one interface (Small tiles), the page the site opens by default; App Look and Version lists every look and earlier version, with a radio button to make one the default |
+| 1.0.6.7.2 | Main app, high contrast (app 1.0.6) | `v1.0.6.7.2/shopping_price_checker.html` | Main app with high contrast on by default |
 | 1.0.6.1.1 | Small tiles (app 1.0.6) | `v1.0.6.1.1/shopping_price_checker.html` | As 1.0.4.1.1, with the 1.0.6 features: OCR receipt scan, product search on History, synonyms |
 | 1.0.6.1.2 | Small tiles, high contrast (app 1.0.6) | `v1.0.6.1.2/shopping_price_checker.html` | As 1.0.4.1.2, with the 1.0.6 features |
 | 1.0.6.2.1 | Large tiles (app 1.0.6) | `v1.0.6.2.1/shopping_price_checker.html` | As 1.0.4.2.1, with the 1.0.6 features |
@@ -61,7 +63,7 @@ npm run build
 ```bash
 npm test
 ```
-`npm test` runs, on every look, the source app's suite for that look's version: `tests/e2e.test.js` for 1.0.4 (120 checks) and `tests/e2e-1.0.6.test.js` for 1.0.6 (176 checks). Then it runs `tests/tiles.test.js` (1041 checks).
+`npm test` runs, on every look, the source app's suite for that look's version: `tests/e2e.test.js` for 1.0.4 (120 checks) and `tests/e2e-1.0.6.test.js` for 1.0.6 (176 checks). Then it runs `tests/tiles.test.js` (1141 checks).
 
 To redo all this for a new primary version, follow `docs/Tiles-Prompt-Summary_v1.0.6.0.1_2026-12-20T005821Z.md` (brief 1.6).
 
@@ -81,10 +83,10 @@ One-time setup: **Settings → Pages → Build and deployment → Source: GitHub
 ## Files
 - `index.html`: launcher
 - `starter_v1.0.0.html`, `css/`, `js/`, `archive/`, `.nojekyll`: starter page from PR #1 and its backup
-- `v1.0.6.1.1/` … `v1.0.6.6.2/` and `v1.0.4.1.1/` … `v1.0.4.6.2/`: the looks (built, committed, published)
+- `v1.0.6.1.1/` … `v1.0.6.7.2/` and `v1.0.4.1.1/` … `v1.0.4.6.2/`: the looks (built, committed, published)
 - `v1.0.6/`, `v1.0.4/`: source baselines (revision backups)
 - `upstream/`: the untouched source releases (1.0.4 and 1.0.6)
-- `skin/v1.0.4.0.1/`, `skin/v1.0.4.0.2/`, `skin/v1.0.4.0.3/`, `skin/v1.0.4.0.4/`, `skin/v1.0.4.0.5/`, `skin/v1.0.4.0.6/`, `skin/v1.0.6.0.1/`, `skin/v1.0.6.0.2/`, `skin/v1.0.6.0.3/`, `skin/v1.0.6.0.4/`, `skin/v1.0.6.0.5/`, `skin/v1.0.6.0.6/`, `tools/build-looks.js`, `tools/looks.json`: the build
+- `skin/v1.0.4.0.1/`, `skin/v1.0.4.0.2/`, `skin/v1.0.4.0.3/`, `skin/v1.0.4.0.4/`, `skin/v1.0.4.0.5/`, `skin/v1.0.4.0.6/`, `skin/v1.0.6.0.1/`, `skin/v1.0.6.0.2/`, `skin/v1.0.6.0.3/`, `skin/v1.0.6.0.4/`, `skin/v1.0.6.0.5/`, `skin/v1.0.6.0.6/`, `skin/v1.0.6.0.7/`, `tools/build-looks.js`, `tools/looks.json`: the build
 - `tools/checksums.js`, `CHECKSUMS.sha256`: file checksums
 - `releases/`: single-file copies of each look
 - `tests/`: browser tests
@@ -96,4 +98,4 @@ Known limits are those of the source app (see its README): cloud backup needs yo
 ## Copyright
 Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 
-<!-- FILE END: 2026-12-20T15:37:02Z · Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic) -->
+<!-- FILE END: 2026-12-20T17:27:28Z · Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic) -->

@@ -2,9 +2,15 @@
 // FILE START: 2026-12-19T15:21:26Z
 // tools/build-looks.js — builds every tile look (and the source baseline)
 // from the untouched source app in upstream/
-// Version 1.0.6.0.1
+// Version 1.0.6.0.2
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // VERSION HISTORY
+// - 1.0.6.0.2 (2026-12-20T17:27:28Z) Main app look (brief 1.7, 1.0.6.7.1 and 1.0.6.7.2): a look
+//             with "main": true also gets TILES.main, allLooks (every look of
+//             both source versions released by its date), baselines,
+//             defaultKey (storage.default_key) and defaultFolder (default_look)
+//             for its "App Look and Version" section. Every other look's
+//             TILES is unchanged, so released looks build byte-for-byte as before.
 // - 1.0.6.0.1 (2026-12-20T00:58:21Z) More than one source version: looks.json "primaries"
 //             lists each source app version (file, SHA-256, its own baseline)
 //             and every look names the one it is built on. A look links only
@@ -134,6 +140,16 @@ function buildLook(L) {
   const conf = { version: L.version, look: L.look, shortName: L.short_name, primary: P.version, themeKey: CFG.storage.theme_key,
     baselineFolder: P.baseline.folder, looks: known.map(({ version, folder, look, short_name }) => ({ version, folder, look, short_name })) };
   if (L.contrast) { conf.contrastKey = CFG.storage.contrast_key; conf.contrastDefault = L.contrast; }
+  // Main app look (brief 1.7): the "App Look and Version" section lists every look of
+  // every source version released by this look's date, and both baselines. Only
+  // looks marked "main" get these fields, so every other look builds as before.
+  if (L.main) {
+    conf.main = true;
+    conf.defaultKey = CFG.storage.default_key; conf.defaultFolder = CFG.default_look;
+    conf.allLooks = CFG.looks.filter(o => o.released <= L.released)
+      .map(({ version, folder, look, short_name, primary, contrast }) => ({ version, folder, look, short_name, primary, contrast: contrast || 'normal' }));
+    conf.baselines = CFG.primaries.map(P2 => ({ version: P2.version, folder: P2.baseline.folder }));
+  }
   let h = storage(source, CFG.storage.indexeddb, CFG.storage.settings_key);
   h = baselineLinks(h, P);
   h = once(h, '<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + banner(`FILE START: ${L.released}`, [
@@ -194,6 +210,6 @@ CFG.looks.forEach(buildLook);
 CFG.primaries.forEach(buildBaseline);
 console.log(`Built ${CFG.looks.length} looks (${CFG.looks.map(l => l.version).join(', ')}) and the ${CFG.primaries.map(P => P.baseline.folder).join(', ')} baselines from ${CFG.primaries.map(P => P.source_file).join(', ')}`);
 // ============================================================================
-// FILE END: 2026-12-20T00:58:21Z
+// FILE END: 2026-12-20T17:27:28Z
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // ============================================================================

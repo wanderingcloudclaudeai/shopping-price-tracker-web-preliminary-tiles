@@ -1,10 +1,19 @@
 // ============================================================================
 // FILE START: 2026-12-19T16:54:39Z
 // tests/tiles.test.js — browser tests for the tile skin (every look)
-// Version 1.0.6.0.6
+// Version 1.0.6.0.7
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // Run:  node tests/tiles.test.js        (npm test runs it after the app suite)
 // VERSION HISTORY
+// - 1.0.6.0.7 (2026-12-20T17:27:28Z) Main app (brief 1.7, 1.0.6.7.1 and 1.0.6.7.2): its Appearance card
+//             keeps theme and contrast only, and the "App Look and Version" card
+//             links every look of both apps and both baselines (files exist);
+//             new main checks: no "Other looks" grid on Home, the App Look and
+//             Version button opens the card with focus on its heading, one radio
+//             per look and baseline, the standard default checked, choosing one
+//             saves it and marks it, reset, 24 px radios in high contrast. Root
+//             page: opens the Main app by default, opens the saved default,
+//             ignores an unknown value, and #looks shows the launcher.
 // - 1.0.6.0.6 (2026-12-20T14:41:43Z) Shopping mode (1.0.6.6.1, 1.0.6.6.2): the bottom bar
 //             checks and the high contrast bottom bar checks also run on look
 //             "shop" (bar: Home, Add, Receipt, Compare, List); new shop checks:
@@ -118,13 +127,23 @@ function contrastWhite(hex) {
     check('Settings has an Appearance card with the theme pressed', await p.evaluate(() => document.querySelector('#tilesThemeSeg [data-theme=dark]').getAttribute('aria-pressed') === 'true'));
     await p.click('#tilesThemeSeg [data-theme=system]');
     check('Appearance → System removes the forced theme', await p.evaluate(() => !document.documentElement.dataset.theme && localStorage.getItem('spt_tiles_theme') === 'system'));
+    if (L.main) {
+      const links = await p.evaluate(() => [...document.querySelectorAll('#tilesLooks a.lk-open')].map(a => a.getAttribute('href')));
+      check('Main app: Appearance has no look links (they are in App Look and Version)', await p.locator('#tilesAppearance a').count() === 0);
+      check('App Look and Version links every other look of both apps and both baselines, and the files exist',
+        links.length === CFG.looks.filter(o => o.released <= L.released).length - 1 + CFG.primaries.length &&
+        CFG.primaries.every(P => links.includes(`../${P.baseline.folder}/shopping_price_checker.html`)) &&
+        links.every(h => fs.existsSync(path.join(ROOT, L.folder, h))), links.join(' '));
+    } else {
     const links = await p.evaluate(() => [...document.querySelectorAll('#tilesAppearance a')].map(a => a.getAttribute('href')));
     check('Appearance links to the other looks and the baseline, and the files exist',
       links.length === CFG.looks.filter(o => o.primary === L.primary && o.released <= L.released).length &&
       links.includes(`../v${L.primary}/shopping_price_checker.html`) &&
       links.every(h => fs.existsSync(path.join(ROOT, L.folder, h))), links.join(' '));
+    }
     if (L.primary === '1.0.6') {
-      check('1.0.6: Appearance names the v1.0.6 baseline', await p.evaluate(() => [...document.querySelectorAll('#tilesAppearance a')].some(a => a.textContent.trim() === 'v1.0.6 baseline')));
+      check('1.0.6: Settings names the v1.0.6 baseline', await p.evaluate(main => main ? document.querySelector('#tilesLooks').textContent.includes('v1.0.6 baseline')
+        : [...document.querySelectorAll('#tilesAppearance a')].some(a => a.textContent.trim() === 'v1.0.6 baseline'), !!L.main));
       check('1.0.6: Settings still has the Receipt scan (OCR) card', await p.evaluate(() => !!document.querySelector('#sOcrMode') && !!document.querySelector('#sOcrKey')));
       await p.click('nav [data-screen=home]'); await p.waitForTimeout(100);
       check('1.0.6: Receipt tile mentions the scan', (await p.textContent('#screen-home [data-go=receipt]')).includes('Scan'));
@@ -393,6 +412,35 @@ function contrastWhite(hex) {
         check('shop high contrast: list card has 3 px borders, an 8 px top and ink text', H.b === '3px' && H.t === '8px' && H.sb === H.ink, JSON.stringify(H));
       }
     }
+    if (L.main) {
+      // Main app (brief 1.7): one interface and the App Look and Version section
+      await p.click('nav [data-screen=home]'); await p.waitForTimeout(100);
+      check('main: Home has no "Other looks" grid', await p.locator('#screen-home a.tile[data-screen=looks]').count() === 0 && !(await p.textContent('#screen-home')).includes('Other looks'));
+      check('main: Home has the App Look and Version button (not a screen tile)', await p.locator('#screen-home #tilesLooksGo:not([data-go])').count() === 1);
+      await p.click('#tilesLooksGo'); await p.waitForTimeout(200);
+      check('main: the button opens Settings at App Look and Version, focus on its heading', await p.evaluate(() => currentScreen === 'settings' && document.activeElement === document.querySelector('#tilesLooks h2') && document.activeElement.textContent.includes('App Look and Version')));
+      const nRows = CFG.looks.filter(o => o.released <= L.released).length + CFG.primaries.length;
+      check('main: one radio button per look and earlier version (' + nRows + ')', await p.locator('#tilesLooks input[type=radio][name=defaultLook]').count() === nRows);
+      check('main: every radio has a label with the look name', await p.evaluate(() => [...document.querySelectorAll('#tilesLooks input[name=defaultLook]')].every(r => r.labels.length === 1 && r.labels[0].querySelector('b').textContent.trim())));
+      check('main: the standard default (Main app 1.0.6.7.1) is checked and marked', await p.evaluate(d => document.querySelector('#tilesLooks input[name=defaultLook]:checked').value === d &&
+        document.querySelector('#tilesLooks .lk-row.is-default').textContent.includes('Default'), CFG.default_look));
+      check('main: this look is marked in words', (await p.textContent('#tilesLooks .lk-row.is-current')).includes('This look'));
+      check('main: both apps and the earlier versions are listed', await p.evaluate(() => { const t = document.querySelector('#tilesLooks').textContent; return t.includes('App 1.0.6 looks') && t.includes('App 1.0.4 looks') && t.includes('Earlier versions') && t.includes('v1.0.4 baseline'); }));
+      await p.check('#tilesLooks input[value="v1.0.4.2.1"]'); await p.waitForTimeout(150);
+      check('main: choosing a radio saves it as the default', await p.evaluate(() => localStorage.getItem('spt_tiles_default')) === 'v1.0.4.2.1');
+      check('main: the new default is marked, focus stays on its radio', await p.evaluate(() => document.querySelector('#tilesLooks .lk-row.is-default input').value === 'v1.0.4.2.1' && document.activeElement.value === 'v1.0.4.2.1'));
+      check('main: "Opens with" names the new default', (await p.textContent('#tilesLooksNow')).includes('Large tiles 1.0.4.2.1'));
+      await p.reload(); await p.waitForTimeout(400);
+      check('main: the default is remembered after reload', await p.evaluate(() => document.querySelector('#tilesLooks input[name=defaultLook]:checked').value) === 'v1.0.4.2.1');
+      check('main: Home names the default', (await p.textContent('#tilesLooksGo')).includes('Large tiles 1.0.4.2.1'));
+      await p.click('nav [data-screen=settings]'); await p.click('#tilesLooksReset'); await p.waitForTimeout(150);
+      check('main: "Use the standard default" goes back to the Main app', await p.evaluate(d => localStorage.getItem('spt_tiles_default') === null && document.querySelector('#tilesLooks input[name=defaultLook]:checked').value === d, CFG.default_look));
+      if (L.contrast === 'high') {
+        await p.click('#tilesContrastSeg [data-contrast=high]'); await p.waitForTimeout(100);
+        const rb = await p.evaluate(() => { const r = document.querySelector('#tilesLooks input[name=defaultLook]'), cs = getComputedStyle(r); return r.getBoundingClientRect().width + ' ' + cs.outlineStyle + ' ' + cs.outlineWidth; });
+        check('main high contrast: 24 px radio buttons with a 3 px outline', rb === '24 solid 3px', rb);
+      }
+    }
     check('no page errors', errs.length === 0, errs.join(' | '));
     await ctx.close();
   }
@@ -420,7 +468,8 @@ function contrastWhite(hex) {
 
   console.log('Launcher page (index.html)');
   const lc = await browser.newContext(); const l = await lc.newPage(); const lerr = []; l.on('pageerror', e => lerr.push(e.message));
-  await l.goto(url('index.html')); await l.waitForTimeout(200);
+  await l.goto(url('index.html') + '#looks'); await l.waitForTimeout(200);
+  check('#looks shows the launcher (all looks)', l.url().endsWith('index.html#looks') && await l.locator('a.look').count() > 0);
   const hrefs = await l.evaluate(() => [...document.querySelectorAll('a.look')].map(a => a.getAttribute('href')));
   check('launcher links every look and the baseline', CFG.looks.every(L => hrefs.includes(`${L.folder}/shopping_price_checker.html`)) && CFG.primaries.every(P => hrefs.includes(`${P.baseline.folder}/shopping_price_checker.html`)), hrefs.join(' '));
   check('every launcher link points to a file that exists', hrefs.every(h => fs.existsSync(path.join(ROOT, h))), hrefs.filter(h => !fs.existsSync(path.join(ROOT, h))).join(' '));
@@ -428,6 +477,20 @@ function contrastWhite(hex) {
   check('launcher shows the copyright', (await l.textContent('footer')).includes('Copyright © 2026 Naresh Seegobin'));
   check('launcher has no page errors', lerr.length === 0, lerr.join(' | '));
   await lc.close();
+
+  console.log('Main address opens the default look (brief 1.7)');
+  const rc = await browser.newContext(); await block(rc); const r = await rc.newPage();
+  await r.goto(url('index.html')); await r.waitForTimeout(400);
+  check('the main page opens the Main app by default', r.url().endsWith(`${CFG.default_look}/shopping_price_checker.html`), r.url());
+  await r.evaluate(() => localStorage.setItem('spt_tiles_default', 'v1.0.6.3.1'));
+  await r.goto(url('index.html')); await r.waitForTimeout(400);
+  check('the main page opens the default chosen in App Look and Version', r.url().endsWith('v1.0.6.3.1/shopping_price_checker.html'), r.url());
+  await r.goto(url('index.html') + '#looks'); await r.waitForTimeout(200);
+  check('the launcher "Open the app" button names the chosen default', (await r.textContent('#openDefault')).includes('Side menu 1.0.6.3.1') && (await r.getAttribute('#openDefault', 'href')) === 'v1.0.6.3.1/shopping_price_checker.html');
+  await r.evaluate(() => localStorage.setItem('spt_tiles_default', '../evil'));
+  await r.goto(url('index.html')); await r.waitForTimeout(400);
+  check('an unknown saved value falls back to the Main app', r.url().endsWith(`${CFG.default_look}/shopping_price_checker.html`), r.url());
+  await rc.close();
 
   console.log('Copyright notices (6.2)');
   const files = [...new Set(CFG.looks.map(L => L.skin))].flatMap(sk => [`${sk}/tiles.css`, `${sk}/tiles.js`]).concat(['tools/build-looks.js', 'index.html']).concat([ ...CFG.looks.flatMap(L => [`${L.folder}/shopping_price_checker.html`, `${L.folder}/sw.js`])]).concat(CFG.primaries.flatMap(P => [`${P.baseline.folder}/shopping_price_checker.html`, `${P.baseline.folder}/sw.js`]));
@@ -439,6 +502,6 @@ function contrastWhite(hex) {
   process.exit(failed ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
 // ============================================================================
-// FILE END: 2026-12-20T14:41:43Z
+// FILE END: 2026-12-20T17:27:28Z
 // Copyright © 2026 Naresh Seegobin · www.nareshseegobin.com · All rights reserved · Developed with AI assistance from Claude (Anthropic)
 // ============================================================================
